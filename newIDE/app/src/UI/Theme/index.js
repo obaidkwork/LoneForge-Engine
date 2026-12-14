@@ -1,7 +1,8 @@
 // @flow
 import { createMuiTheme } from '@material-ui/core/styles';
 import { isLtr } from '../../Utils/i18n/RtlLanguages';
-import DefaultLightTheme from './DefaultLightTheme';
+import LoneForgeLightTheme from './LoneForgeLightTheme';
+import { DEFAULT_THEME, normalizeThemeName } from './ThemePreference';
 import { themes } from './ThemeRegistry';
 import { rtlMuiOverrides, smallScreenMuiOverrides } from './CreateTheme';
 
@@ -15,13 +16,13 @@ import './Global/Scrollbar.css';
 import './Global/Mosaic.css';
 import './Global/Table.css';
 import './Global/Font.css';
+import './Global/LoneForgeSkin.css';
 
 import { loadPreferencesFromLocalStorage } from '../../MainFrame/Preferences/PreferencesProvider';
 
-type Theme = $Exact<typeof DefaultLightTheme>;
-export type GDevelopTheme = typeof DefaultLightTheme.gdevelopTheme;
+type Theme = $Exact<typeof LoneForgeLightTheme>;
+export type GDevelopTheme = typeof LoneForgeLightTheme.gdevelopTheme;
 type FullTheme = {| gdevelopTheme: GDevelopTheme, muiTheme: Object |};
-const defaultThemeName = 'GDevelop default Dark';
 
 export function getFullTheme({
   themeName,
@@ -32,14 +33,7 @@ export function getFullTheme({
   language: string,
   isMobile: boolean,
 |}): FullTheme {
-  let theme: Theme = themes[themeName];
-
-  if (!theme) {
-    console.warn(
-      `Theme '${themeName}' is unavailable; '${defaultThemeName}' is used`
-    );
-    theme = themes[defaultThemeName];
-  }
+  const theme: Theme = themes[normalizeThemeName(themeName)];
 
   const ltr = isLtr(language);
   const { gdevelopTheme, muiThemeOptions } = theme;
@@ -57,7 +51,7 @@ export function getFullTheme({
 
 /**
  * Return the window background color from the user's preferred theme
- * stored in localStorage. Falls back to a light gray if preferences
+ * stored in localStorage. Falls back to the default theme if preferences
  * can't be read.
  */
 export function getThemeWindowBackgroundColor(): string {
@@ -72,5 +66,5 @@ export function getThemeWindowBackgroundColor(): string {
       return theme.gdevelopTheme.surface.window.backgroundColor;
     }
   } catch {}
-  return '#f0f0f0';
+  return themes[DEFAULT_THEME].gdevelopTheme.surface.window.backgroundColor;
 }

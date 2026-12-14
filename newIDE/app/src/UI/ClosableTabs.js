@@ -261,12 +261,12 @@ export function ClosableTab({
           scrollMarginRight: 20,
           scrollMarginLeft: 20,
           // Style:
-          borderTopRightRadius: 8,
-          borderTopLeftRadius: 8,
+          borderTopRightRadius: 0,
+          borderTopLeftRadius: 0,
           borderTop: '1px solid black',
           borderRight: '1px solid black',
           borderLeft: '1px solid black',
-          borderBottom: 'none',
+          borderBottom: active ? '2px solid' : '2px solid transparent',
           borderColor: active
             ? gdevelopTheme.closableTabs.selectedBorderColor
             : gdevelopTheme.closableTabs.backgroundColor,

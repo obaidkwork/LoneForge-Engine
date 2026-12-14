@@ -212,12 +212,12 @@ export function getMuiOverrides({
     },
     MuiPaper: {
       rounded: {
-        borderRadius: 8,
+        borderRadius: 0,
       },
     },
     MuiButton: {
       root: {
-        borderRadius: 8,
+        borderRadius: 0,
         textTransform: 'none',
         fontWeight: 600,
         letterSpacing: '0.3px',
@@ -477,11 +477,13 @@ export function createGdevelopTheme({
   rootClassNameIdentifier,
   paletteType,
   gdevelopIconsCSSFilter,
+  logoSrc = 'res/GD-logo-big.png',
 }: {
   styles: any,
   rootClassNameIdentifier: string,
   paletteType: string,
   gdevelopIconsCSSFilter: ?string,
+  logoSrc?: string,
 }): any {
   return {
     gdevelopTheme: {
@@ -688,7 +690,7 @@ export function createGdevelopTheme({
       },
       uiRootClassName: rootClassNameIdentifier,
       logo: {
-        src: 'res/GD-logo-big.png',
+        src: logoSrc,
       },
       gdevelopIconsCSSFilter,
       chart: {
@@ -713,6 +715,7 @@ export function createGdevelopTheme({
       },
     },
     muiThemeOptions: {
+      shape: { borderRadius: 0 },
       typography: {
         fontFamily: styles['GdevelopModernFontFamily'],
       },

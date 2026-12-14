@@ -36,7 +36,12 @@
 
 .mosaic-gd-theme .mosaic-tile {
   margin: 1px;
-  border-radius: 4px;
+  border-radius: 0;
+}
+
+#scene-editor .mosaic-gd-theme.opaque .mosaic-tile {
+  /* A small visual inset; use the existing Mosaic drag, split and dock logic. */
+  margin: 3px;
 }
 
 .mosaic-gd-theme .draggable .mosaic-window-title {

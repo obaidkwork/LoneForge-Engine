@@ -13,7 +13,6 @@ import Dialog from '../../UI/Dialog';
 import { Column, Line, marginsSize } from '../../UI/Grid';
 import { homepageDesktopMenuBarWidth } from '../EditorContainers/HomePage/HomePageMenuBar';
 import { themes } from '../../UI/Theme/ThemeRegistry';
-import { getAllThemes } from '../../CodeEditor/Theme';
 import Window from '../../Utils/Window';
 import optionalRequire from '../../Utils/OptionalRequire';
 import PreferencesContext, {
@@ -31,7 +30,6 @@ import ShortcutsList, {
   getShortcutSections,
   normalizeForSearch,
 } from '../../KeyboardShortcuts/ShortcutsList';
-import Link from '../../UI/Link';
 import {
   commandAreas,
   getDisplayedCommandAreaNames,
@@ -409,7 +407,6 @@ const PreferencesDialog = ({
   const {
     values,
     setThemeName,
-    setCodeEditorThemeName,
     setAutoDownloadUpdates,
     showAllAlertMessages,
     showAllTutorialHints,
@@ -710,47 +707,7 @@ const PreferencesDialog = ({
                 </div>
               ),
             },
-            {
-              id: 'code-editor-theme',
-              label: i18n._(t`Code editor Theme`),
-              renderControl: () => (
-                <div style={styles.fullWidthControl}>
-                  <CompactSelectField
-                    value={values.codeEditorThemeName}
-                    onChange={(value: string) => setCodeEditorThemeName(value)}
-                  >
-                    {getAllThemes().map(codeEditorTheme => (
-                      <SelectOption
-                        value={codeEditorTheme.themeName}
-                        label={codeEditorTheme.name}
-                        key={codeEditorTheme.themeName}
-                      />
-                    ))}
-                  </CompactSelectField>
-                </div>
-              ),
-            },
           ],
-          renderFooter: () => (
-            <Text color="secondary">
-              <Trans>
-                You can contribute and{' '}
-                <Link
-                  href={
-                    'https://github.com/4ian/GDevelop/blob/master/newIDE/README-themes.md'
-                  }
-                  onClick={() =>
-                    Window.openExternalURL(
-                      'https://github.com/4ian/GDevelop/blob/master/newIDE/README-themes.md'
-                    )
-                  }
-                >
-                  create your own themes
-                </Link>
-                .
-              </Trans>
-            </Text>
-          ),
         };
       case 'layouts':
         return {

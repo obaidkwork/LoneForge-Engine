@@ -21,12 +21,19 @@ const registry = readThemeRegistry();
 
 for (let registration of registry) {
   const theme = registration.id;
+  const upstreamBase = {
+    LoneForgeDarkTheme: 'DefaultDarkTheme',
+    LoneForgeLightTheme: 'DefaultLightTheme',
+  }[theme];
   style
     .extend({
-      source: [
-        `${__dirname}/../src/UI/Theme/Global/styles.json`, // Global styles
-        `${__dirname}/../src/UI/Theme/${theme}/theme.json`, // Theme specific overrides
+      include: [
+        `${__dirname}/../src/UI/Theme/Global/styles.json`,
+        ...(upstreamBase
+          ? [`${__dirname}/../src/UI/Theme/${upstreamBase}/theme.json`]
+          : []),
       ],
+      source: [`${__dirname}/../src/UI/Theme/${theme}/theme.json`],
       platforms: {
         css: {
           theme,

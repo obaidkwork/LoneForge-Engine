@@ -1,0 +1,9 @@
+/* Shape overrides for native controls and Material UI surfaces. */
+:is(.LoneForgeDarkTheme, .LoneForgeLightTheme)
+  :is(button, select, input:not([type="checkbox"]):not([type="radio"]), textarea, [role="tab"], [role="menu"], [role="listbox"], [role="dialog"]) {
+  border-radius: 0 !important;
+}
+
+.LoneForgeLightTheme :is(.MuiButton-textPrimary, .MuiButton-outlinedPrimary, .MuiTypography-colorPrimary) {
+  color: var(--theme-link-color);
+}

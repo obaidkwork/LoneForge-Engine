@@ -1,0 +1,308 @@
+{
+  "theme": {
+    "primary": {
+      "dark": {
+        "value": "#E88716"
+      },
+      "color": {
+        "value": "#FBA02A"
+      },
+      "light": {
+        "value": "#FFBD62"
+      },
+      "text-contrast-color": {
+        "value": "#202020"
+      }
+    },
+    "surface": {
+      "toolbar": {
+        "background-color": {
+          "value": "#EFEEEB"
+        }
+      },
+      "window": {
+        "background-color": {
+          "value": "#F5F5F5"
+        }
+      },
+      "canvas": {
+        "background-color": {
+          "value": "#E8E6E2"
+        }
+      },
+      "alternate-canvas": {
+        "background-color": {
+          "value": "#EFEEEB"
+        }
+      },
+      "alternate-canvas-light": {
+        "background-color": {
+          "value": "#E9E7E3"
+        }
+      }
+    },
+    "dialog": {
+      "background-color": {
+        "value": "#FFFFFF"
+      },
+      "separator": {
+        "color": {
+          "value": "#CBC7C1"
+        }
+      }
+    },
+    "selection": {
+      "background-color": {
+        "value": "#F1DFCA"
+      },
+      "color": {
+        "value": "#202020"
+      }
+    },
+    "text": {
+      "default": {
+        "color": {
+          "value": "#202020"
+        }
+      },
+      "secondary": {
+        "color": {
+          "value": "#5E5B56"
+        }
+      },
+      "disabled": {
+        "color": {
+          "value": "#77736D"
+        }
+      },
+      "contrast": {
+        "color": {
+          "value": "#202020"
+        }
+      }
+    },
+    "link": {
+      "color": {
+        "value": "#8A4A00"
+      },
+      "hover-color": {
+        "value": "#693800"
+      }
+    },
+    "hover": {
+      "background-color": {
+        "value": "rgba(32, 32, 32, 0.06)"
+      }
+    },
+    "closable-tabs": {
+      "default": {
+        "background-color": {
+          "value": "#EFEEEB"
+        },
+        "color": {
+          "value": "#5E5B56"
+        }
+      },
+      "selected": {
+        "background-color": {
+          "value": "#FFFFFF"
+        },
+        "color": {
+          "value": "#202020"
+        },
+        "borderColor": {
+          "value": "#FBA02A"
+        }
+      }
+    },
+    "tabs": {
+      "text-color": {
+        "value": "#5E5B56"
+      },
+      "selected": {
+        "text-color": {
+          "value": "#202020"
+        },
+        "background-color": {
+          "value": "#F1DFCA"
+        }
+      },
+      "background-color": {
+        "value": "#EFEEEB"
+      },
+      "indicator-color": {
+        "value": "#FBA02A"
+      },
+      "separator-color": {
+        "value": "#CBC7C1"
+      }
+    },
+    "toolbar-separator": {
+      "color": {
+        "value": "#CBC7C1"
+      }
+    },
+    "list-item": {
+      "separator": {
+        "color": {
+          "value": "#CBC7C1"
+        }
+      }
+    },
+    "home": {
+      "separator": {
+        "color": {
+          "value": "#CBC7C1"
+        }
+      }
+    },
+    "text-field": {
+      "default": {
+        "background-color": {
+          "value": "#EFEEEB"
+        }
+      },
+      "active": {
+        "border-color": {
+          "value": "#8A4A00"
+        },
+        "caret-color": {
+          "value": "#8A4A00"
+        }
+      },
+      "placeholder": {
+        "color": {
+          "value": "#5E5B56"
+        }
+      },
+      "hover": {
+        "border-color": {
+          "value": "#CBC7C1"
+        }
+      }
+    }
+  },
+  "mosaic": {
+    "layout": {
+      "background-color": {
+        "value": "#FFFFFF"
+      },
+      "border-color": {
+        "value": "#CBC7C1"
+      }
+    },
+    "toolbar": {
+      "background-color": {
+        "value": "#E9E7E3"
+      },
+      "border-color-hover": {
+        "value": "#8A4A00"
+      }
+    },
+    "title": {
+      "color": {
+        "value": "#202020"
+      }
+    }
+  },
+  "gdevelop": {
+    "modern-font-family": {
+      "value": "'Segoe UI', system-ui, sans-serif"
+    }
+  },
+  "input": {
+    "border-bottom": {
+      "color": {
+        "value": "#CBC7C1"
+      }
+    }
+  },
+  "event-sheet": {
+    "event-tree": {
+      "background-color": {
+        "value": "#F5F5F5"
+      }
+    },
+    "rst": {
+      "row-contents": {
+        "background-color": {
+          "value": "#FFFFFF"
+        },
+        "color": {
+          "value": "#202020"
+        }
+      },
+      "move-handle": {
+        "background-color": {
+          "value": "#CBC7C1"
+        }
+      },
+      "move-handle-hover": {
+        "background-color": {
+          "value": "#8A4A00"
+        }
+      },
+      "line": {
+        "background-color": {
+          "value": "#CBC7C1"
+        }
+      }
+    },
+    "conditions-actions-container": {
+      "border-color": {
+        "value": "#CBC7C1"
+      }
+    },
+    "conditions": {
+      "background-color": {
+        "value": "#FFFFFF"
+      },
+      "color": {
+        "value": "#202020"
+      },
+      "border-color": {
+        "value": "#CBC7C1"
+      },
+      "border-right-color": {
+        "value": "#CBC7C1"
+      },
+      "border-bottom-color": {
+        "value": "#CBC7C1"
+      }
+    },
+    "actions": {
+      "background-color": {
+        "value": "#EFEEEB"
+      },
+      "color": {
+        "value": "#202020"
+      }
+    },
+    "selectable": {
+      "border": {
+        "value": "1px #CBC7C1 solid"
+      },
+      "selected-border": {
+        "value": "1px #8A4A00 dashed"
+      }
+    },
+    "events": {
+      "highlighted": {
+        "background-color": {
+          "value": "#F1DFCA"
+        },
+        "color": {
+          "value": "#202020"
+        }
+      }
+    },
+    "sub-instructions": {
+      "border-color": {
+        "value": "#CBC7C1"
+      },
+      "border": {
+        "value": "1px #CBC7C1 solid"
+      }
+    }
+  }
+}

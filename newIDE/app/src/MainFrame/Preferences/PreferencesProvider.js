@@ -27,6 +27,7 @@ import defaultShortcuts from '../../KeyboardShortcuts/DefaultShortcuts';
 import { type CommandName } from '../../CommandPalette/CommandsList';
 import { setLanguageInDOM } from '../../Utils/Language';
 import { EDITOR_LANGUAGE } from '../../Utils/i18n/EditorLanguage';
+import { getCodeEditorThemeName, normalizeThemeName } from '../../UI/Theme/ThemePreference';
 import { type GamesDashboardOrderBy } from '../../GameDashboard/GamesList';
 import { isWebGL2Supported } from '../../Utils/WebGL';
 import {
@@ -65,12 +66,8 @@ export const loadPreferencesFromLocalStorage = (): ?PreferencesValues => {
       }
     }
 
-    // Migrate renamed themes.
-    if (values.themeName === 'GDevelop default') {
-      values.themeName = 'GDevelop default Light';
-    } else if (values.themeName === 'Dark') {
-      values.themeName = 'Blue Dark';
-    }
+    values.themeName = normalizeThemeName(values.themeName);
+    values.codeEditorThemeName = getCodeEditorThemeName(values.themeName);
 
     if (typeof values.showDeprecatedInstructionWarning === 'boolean') {
       values.showDeprecatedInstructionWarning = values.showDeprecatedInstructionWarning
@@ -652,12 +649,14 @@ export default class PreferencesProvider extends React.Component<Props, State> {
     );
   }
 
-  _setThemeName(themeName: string) {
+  _setThemeName(requestedThemeName: string) {
+    const themeName = normalizeThemeName(requestedThemeName);
     this.setState(
       state => ({
         values: {
           ...state.values,
           themeName,
+          codeEditorThemeName: getCodeEditorThemeName(themeName),
         },
       }),
       () => this._persistValuesToLocalStorage(this.state)

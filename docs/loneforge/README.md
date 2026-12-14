@@ -10,6 +10,12 @@ The editor uses English for the interface and built-in labels, even when the ope
 
 On Obaid-VM, the focused locale tests passed for non-English browser settings and for older profiles. This change is not a Windows release.
 
+## Editor appearance
+
+The editor theme menu offers Dark and Light only. Dark uses graphite and amber; Light uses a warm neutral base and the same amber for primary actions. Both use upstream theme infrastructure with local token overrides, the supplied LoneForge logo variants, and a code editor appearance that follows the app theme. Older Light selections migrate to Light; unsupported themes fall back to Dark.
+
+This first skin pass squares the main controls, tabs, and Mosaic panels, and adds a small inset to the docked 2D panels without changing their drag or dock behavior. A full icon replacement, native packaging, and a screen-by-screen corner audit are not part of this commit.
+
 ## Development direction
 
 1. **Baseline:** Pin a stable upstream tag, retain its tag and history locally, and verify a clean Windows baseline on Obaid-VM.
