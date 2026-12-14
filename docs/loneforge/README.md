@@ -4,6 +4,12 @@
 
 The repository contains the clean upstream application baseline. The staged changes below are goals, not features of this source snapshot. No Windows package or new release is part of the first source push.
 
+## Editor language
+
+The editor uses English for the interface and built-in labels, even when the operating system uses a different language or an existing editor profile carries a different UI locale. Home, Preferences, and the application menu no longer offer a language selector. Project text and imported content are not restricted. The upstream language sources remain in the repository for now; the editor only loads the English editor and extension catalogs.
+
+On Obaid-VM, the focused locale tests passed for non-English browser settings and for older profiles. This change is not a Windows release.
+
 ## Development direction
 
 1. **Baseline:** Pin a stable upstream tag, retain its tag and history locally, and verify a clean Windows baseline on Obaid-VM.

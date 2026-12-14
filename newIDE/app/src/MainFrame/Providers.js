@@ -78,7 +78,7 @@ const Providers = ({
           <PreferencesProvider disableCheckForUpdates={disableCheckForUpdates}>
             <PreferencesContext.Consumer>
               {({ values }) => (
-                <GDI18nProvider language={values.language.replace('_', '-')}>
+                <GDI18nProvider>
                   <FullThemeProvider>
                     <ErrorBoundary
                       componentTitle={<Trans>GDevelop app</Trans>}

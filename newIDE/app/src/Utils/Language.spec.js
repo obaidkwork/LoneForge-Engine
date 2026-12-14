@@ -1,106 +1,50 @@
 // @flow
+import {
+  getInitialPreferences,
+  loadPreferencesFromLocalStorage,
+} from '../MainFrame/Preferences/PreferencesProvider';
+import { getBrowserLanguageOrLocale } from './Language';
 
-import { getInitialPreferences } from '../MainFrame/Preferences/PreferencesProvider';
+jest.mock('./Language', () => ({
+  ...jest.requireActual('./Language'),
+  getBrowserLanguageOrLocale: jest.fn(() => 'es_ES'),
+}));
 
-jest.mock('../locales/LocalesMetadata', () => [
-  {
-    languageCode: 'pt_PT',
-    translationRatio: 0.46,
-  },
-  {
-    languageCode: 'pt_BR',
-    translationRatio: 0.95,
-  },
-  {
-    languageCode: 'en',
-    translationRatio: 0.04,
-  },
-  {
-    languageCode: 'es_ES',
-    translationRatio: 0.97,
-  },
-  {
-    languageCode: 'fr_FR',
-    translationRatio: 0.35,
-  },
-  {
-    languageCode: 'fr_CA',
-    translationRatio: 0.17,
-  },
-]);
+describe('LoneForge editor language', () => {
+  test('starts in English without looking up the browser locale', () => {
+    expect(getInitialPreferences().language).toBe('en');
+    expect(getBrowserLanguageOrLocale).not.toHaveBeenCalled();
+  });
 
-// $FlowFixMe[underconstrained-implicit-instantiation]
-const mockGetBrowserLanguageOrLocale = jest.fn();
-
-jest.mock('./Language', () => {
-  // $FlowFixMe[underconstrained-implicit-instantiation]
-  const originalModule = jest.requireActual('./Language');
-
-  return {
-    __esModule: true,
-    ...originalModule,
-    getBrowserLanguageOrLocale: () => mockGetBrowserLanguageOrLocale(),
-  };
-});
-
-describe('PreferencesProvider', () => {
-  describe('getInitialPreferences', () => {
-    describe('Browser with language', () => {
-      test('return the only translated locale for this language, if good enough', () => {
-        mockGetBrowserLanguageOrLocale.mockReturnValue('es');
-        const preferences = getInitialPreferences();
-        expect(preferences.language).toBe('es_ES');
-      });
-
-      test('return the best translated locale among the possible locales for this language, if good enough', () => {
-        mockGetBrowserLanguageOrLocale.mockReturnValue('pt');
-        const preferences = getInitialPreferences();
-        expect(preferences.language).toBe('pt_BR');
-      });
-
-      test('return default if the best translated locale is not good enough', () => {
-        mockGetBrowserLanguageOrLocale.mockReturnValue('fr');
-        const preferences = getInitialPreferences();
-        expect(preferences.language).toBe('en');
-      });
-
-      test('return default if there is no matching language or locale', () => {
-        mockGetBrowserLanguageOrLocale.mockReturnValue('zh');
-        const preferences = getInitialPreferences();
-        expect(preferences.language).toBe('en');
-      });
+  test('migrates an older locale without clearing other preferences', () => {
+    const originalStorage = Object.getOwnPropertyDescriptor(
+      global,
+      'localStorage'
+    );
+    const getItem = jest.fn(() =>
+      JSON.stringify({
+        language: 'fr_FR',
+        use3DEditor: false,
+        eventsSheetZoomLevel: 2,
+      })
+    );
+    Object.defineProperty(global, 'localStorage', {
+      configurable: true,
+      value: { getItem },
     });
-
-    describe('Browser with locale', () => {
-      test('return locale if exact match exists and if translation ratio is good enough', () => {
-        mockGetBrowserLanguageOrLocale.mockReturnValue('es_ES');
-        const preferences = getInitialPreferences();
-        expect(preferences.language).toBe('es_ES');
+    try {
+      expect(loadPreferencesFromLocalStorage()).toMatchObject({
+        language: 'en',
+        use3DEditor: false,
+        eventsSheetZoomLevel: 2,
       });
-
-      test('return locale if language match exists and if translation ratio is good enough', () => {
-        mockGetBrowserLanguageOrLocale.mockReturnValue('es_US');
-        const preferences = getInitialPreferences();
-        expect(preferences.language).toBe('es_ES');
-      });
-
-      test('return default if language match exists but translation ratio is not good enough', () => {
-        mockGetBrowserLanguageOrLocale.mockReturnValue('fr_BE');
-        const preferences = getInitialPreferences();
-        expect(preferences.language).toBe('en');
-      });
-
-      test('return default if exact match exists but translation ratio is not good enough', () => {
-        mockGetBrowserLanguageOrLocale.mockReturnValue('pt_PT');
-        const preferences = getInitialPreferences();
-        expect(preferences.language).toBe('en');
-      });
-
-      test('return default if there is no matching locale', () => {
-        mockGetBrowserLanguageOrLocale.mockReturnValue('zh_CN');
-        const preferences = getInitialPreferences();
-        expect(preferences.language).toBe('en');
-      });
-    });
+      expect(getItem).toHaveBeenCalledWith('gd-preferences');
+    } finally {
+      if (originalStorage) {
+        Object.defineProperty(global, 'localStorage', originalStorage);
+      } else {
+        Reflect.deleteProperty(global, 'localStorage');
+      }
+    }
   });
 });

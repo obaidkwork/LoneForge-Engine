@@ -31,7 +31,6 @@ import ShortcutsList, {
   getShortcutSections,
   normalizeForSearch,
 } from '../../KeyboardShortcuts/ShortcutsList';
-import { LanguageSelectField } from './LanguageSelector';
 import Link from '../../UI/Link';
 import {
   commandAreas,
@@ -407,9 +406,6 @@ const PreferencesDialog = ({
     setCurrentShortcutArea,
   ] = React.useState<CommandArea>('GENERAL');
   const [searchText, setSearchText] = React.useState<string>('');
-  const [languageDidChange, setLanguageDidChange] = React.useState<boolean>(
-    false
-  );
   const {
     values,
     setThemeName,
@@ -667,17 +663,6 @@ const PreferencesDialog = ({
       case 'general':
         return {
           settings: [
-            {
-              id: 'language',
-              label: i18n._(t`Choose GDevelop language`),
-              renderControl: () => (
-                <div style={styles.fullWidthControl}>
-                  <LanguageSelectField
-                    onLanguageChanged={() => setLanguageDidChange(true)}
-                  />
-                </div>
-              ),
-            },
             {
               id: 'show-create-section-by-default',
               label: i18n._(
@@ -1561,7 +1546,7 @@ const PreferencesDialog = ({
           key="close"
           label={<Trans>Close</Trans>}
           primary={false}
-          onClick={() => onClose({ languageDidChange })}
+          onClick={() => onClose({ languageDidChange: false })}
         />,
       ]}
       secondaryActions={[
@@ -1594,7 +1579,7 @@ const PreferencesDialog = ({
           />
         ) : null,
       ]}
-      onRequestClose={() => onClose({ languageDidChange })}
+      onRequestClose={() => onClose({ languageDidChange: false })}
       open
       fullHeight
       flexColumnBody

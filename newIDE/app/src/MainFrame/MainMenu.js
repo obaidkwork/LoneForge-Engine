@@ -401,10 +401,6 @@ export const buildMainMenuDeclarativeTemplate = ({
           label: i18n._(t`Preferences`),
           onClickSendEvent: 'main-menu-open-preferences',
         },
-        {
-          label: i18n._(t`Language`),
-          onClickSendEvent: 'main-menu-open-language',
-        },
         { type: 'separator' },
         { role: 'services', submenu: [] },
         { type: 'separator' },

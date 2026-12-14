@@ -25,11 +25,8 @@ import { type EditorMosaicNode } from '../../UI/EditorMosaic';
 import { type FileMetadataAndStorageProviderName } from '../../ProjectsStorage';
 import defaultShortcuts from '../../KeyboardShortcuts/DefaultShortcuts';
 import { type CommandName } from '../../CommandPalette/CommandsList';
-import {
-  getBrowserLanguageOrLocale,
-  setLanguageInDOM,
-  selectLanguageOrLocale,
-} from '../../Utils/Language';
+import { setLanguageInDOM } from '../../Utils/Language';
+import { EDITOR_LANGUAGE } from '../../Utils/i18n/EditorLanguage';
 import { type GamesDashboardOrderBy } from '../../GameDashboard/GamesList';
 import { isWebGL2Supported } from '../../Utils/WebGL';
 import {
@@ -86,7 +83,7 @@ export const loadPreferencesFromLocalStorage = (): ?PreferencesValues => {
       values.use3DEditor = false;
     }
 
-    return values;
+    return { ...values, language: EDITOR_LANGUAGE };
   } catch (e) {
     return null;
   }
@@ -160,15 +157,7 @@ export const getInitialPreferences = (): {
   userShortcutMap: {},
   watchProjectFolderFilesForLocalProjects: boolean,
 } => {
-  let languageOrLocale = 'en';
-  const browserLanguageOrLocale = getBrowserLanguageOrLocale();
-  if (browserLanguageOrLocale)
-    languageOrLocale = selectLanguageOrLocale(
-      browserLanguageOrLocale,
-      languageOrLocale
-    );
-
-  return { ...initialPreferences.values, language: languageOrLocale };
+  return { ...initialPreferences.values, language: EDITOR_LANGUAGE };
 };
 
 const getPreferences = (): PreferencesValues => {
@@ -501,7 +490,8 @@ export default class PreferencesProvider extends React.Component<Props, State> {
     );
   }
 
-  _setLanguage(language: string) {
+  _setLanguage() {
+    const language = EDITOR_LANGUAGE;
     setLanguageInDOM(language);
     this.setState(
       state => ({

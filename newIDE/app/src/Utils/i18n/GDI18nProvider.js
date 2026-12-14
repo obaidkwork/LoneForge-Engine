@@ -3,6 +3,7 @@ import * as React from 'react';
 import { I18nProvider } from '@lingui/react';
 import { setupI18n } from '@lingui/core';
 import { getTranslationFunction } from './getTranslationFunction';
+import { EDITOR_LANGUAGE } from './EditorLanguage';
 import { type I18n as I18nType } from '@lingui/core';
 const gd = global.gd;
 
@@ -12,7 +13,6 @@ type Catalogs = {
 };
 
 type Props = {|
-  language: string,
   children: React.Node,
 |};
 
@@ -24,19 +24,13 @@ type State = {
 
 export default class GDI18nProvider extends React.Component<Props, State> {
   state: State = {
-    language: 'en',
+    language: EDITOR_LANGUAGE,
     catalogs: {},
     i18n: null,
   };
 
   componentDidMount() {
-    this._loadLanguage(this.props.language);
-  }
-
-  componentDidUpdate(prevProps: Props) {
-    if (prevProps.language !== this.props.language) {
-      this._loadLanguage(this.props.language);
-    }
+    this._loadLanguage(EDITOR_LANGUAGE);
   }
 
   _loadCatalog = async (language: string): Promise<Catalogs> => {
@@ -45,10 +39,9 @@ export default class GDI18nProvider extends React.Component<Props, State> {
     }
 
     try {
-      const languageFolder = language.replace('-', '_');
       const [editorCatalog, extensionCatalog] = await Promise.all([
-        import(/* webpackMode: "lazy", webpackChunkName: "locales-[request]" */ `../../locales/${languageFolder}/messages`),
-        import(/* webpackMode: "lazy", webpackChunkName: "extension-locales-[request]" */ `../../locales/${languageFolder}/extension-messages`),
+        import(/* webpackChunkName: "locales-en" */ '../../locales/en/messages'),
+        import(/* webpackChunkName: "extension-locales-en" */ '../../locales/en/extension-messages'),
       ]);
       const catalog = {
         languageData: editorCatalog.languageData,
@@ -84,10 +77,6 @@ export default class GDI18nProvider extends React.Component<Props, State> {
   }
 
   render(): any {
-    // Use language from the state, as it is synchronized with the catalogs,
-    // while the language from props is the "target language", and sometime
-    // can be a language for which the catalog is not loaded yet (which would
-    // create warning and a "flash" effect when changing language).
     const { i18n, catalogs, language } = this.state;
     const { children } = this.props;
 
