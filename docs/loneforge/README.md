@@ -49,6 +49,14 @@ Preview, gameplay tests, and export refuse to run projects that still use either
 
 On Obaid-VM, the offline scratch project still saved, reopened, previewed, and exported to HTML5, Electron source, and Cordova source. A legacy copy containing Multiplayer and P2P actions opened in the Event Sheet. Preview and Export showed the single-player warning and left the file unchanged. The HTML5 export played from localhost.
 
+## Community catalog and offline use
+
+On December 15, 2026, Obaid-VM reached the live extension, behavior, and asset listings without an account. The two samples were the reviewed Flash object extension (including its Flash visibility behavior) and the CC0 Bronze Coin sprite.
+
+The public files were downloaded directly and used in a disposable project with the sprite stored locally, the Flash behavior attached, and an event that calls Flash. The project round-tripped through the engine. With external requests blocked, the native Windows command-line exporter built HTML5; the export included the byte-identical sprite and generated Flash code. Playing the export from localhost loaded both locally and rendered a 1280 x 720 canvas.
+
+This verifies offline use of these downloaded samples, not every catalog item. The native catalog install buttons were not verified in this run: the isolated Windows editor stalled during startup. The exported project was assembled from the public payloads, not from a successful click-through import. Background analytics and account/store requests were blocked during the test and were not needed for export or playback.
+
 ## Development direction
 
 1. **Baseline:** Pin a stable upstream tag, retain its tag and history locally, and verify a clean Windows baseline on Obaid-VM.
