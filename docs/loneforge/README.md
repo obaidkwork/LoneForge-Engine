@@ -81,6 +81,17 @@ The offline edition does not initialize the upstream account provider, analytics
 
 On Obaid-VM, the unpackaged Electron build verified the native app name and window title, Preferences, About and credits, the community extension folder label, and the loading-screen settings for a scratch project. The CC0 Bronze Coin imported without sign-in. The project reopened, previewed and exported to HTML5 with external requests blocked. The monitored workflow did not attempt the targeted analytics, account, AI, or commercial listing endpoints. The production build check and 18 focused tests passed. Packaging, installer verification, and publication remain separate.
 
+## Windows installer checkpoint
+
+The first local Windows x64 NSIS installer was built from source revision `2261934483feb004a1918b14113dc890f717107c` and the already verified production renderer. It is an unsigned QA artifact, not a release. Its display version is the pinned upstream 5.6.289; the filename identifies the exact LoneForge source revision. Automatic updates and publishing were off.
+
+- On Obaid-VM, a silent per-user install in a dedicated folder registered the app and supplied the packaged renderer, GDJS files, preview dependencies, and upstream notices.
+- The installed app opened a scratch project with the free Bronze Coin sprite, ran native Preview, and exported HTML5 offline. The export contained the byte-identical local PNG.
+- Uninstall removed the temporary executable and its Windows registration. No existing projects were modified.
+- Installer SHA-256: `763a051d8567f0321220503ab248a982fcc9721c7293cdd28f54cec324f3e9f0`. The interactive wizard, Authenticode signing, and the update path were not verified in this pass.
+
+Packaging used Electron 45.2.3 and electron-builder 26.4.0 with publishing disabled. On a standard Windows account, the vendor resource tool archive tried to extract irrelevant macOS symbolic links. Populating a separate cache with the Windows files from the same pinned archive allowed packaging without changing Windows privileges. Review the pinned dependency warnings and validate signing before a release.
+
 ## Development direction
 
 1. **Baseline:** Pin a stable upstream tag, retain its tag and history locally, and verify a clean Windows baseline on Obaid-VM.
