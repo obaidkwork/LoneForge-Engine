@@ -120,9 +120,7 @@
       </StackPanel>
       <StackPanel x:Name="FinishPanel" Visibility="Collapsed">
        <CheckBox x:Name="Desktop" Style="{StaticResource Check}" Content="Create a desktop shortcut"/>
-       <CheckBox x:Name="Pin" Style="{StaticResource Check}" Content="Pin to Start"/>
        <CheckBox x:Name="Launch" Style="{StaticResource Check}" Content="Launch LoneForge Engine" IsChecked="True"/>
-       <TextBlock Text="Setup will show the Windows steps for pinning." Foreground="#C4BEB7" FontSize="12"/>
       </StackPanel>
      </Grid>
      <TextBlock x:Name="Notice" Grid.Row="4" Foreground="#FBA02A" FontSize="12" TextWrapping="Wrap"/>

@@ -20,7 +20,6 @@ Var LFEdit
 Var LFPreview
 Var LFError
 Var LFDesktop
-Var LFPin
 Var LFLaunch
 Var LFLogo
 Var LFBitmap
@@ -138,7 +137,6 @@ FunctionEnd
 !insertmacro LF_ClickLabel LF_ClickOwn $LFOwn
 !insertmacro LF_ClickLabel LF_ClickAll $LFAll
 !insertmacro LF_ClickLabel LF_ClickDesktop $LFDesktop
-!insertmacro LF_ClickLabel LF_ClickPin $LFPin
 !insertmacro LF_ClickLabel LF_ClickLaunch $LFLaunch
 
 Function LF_Scope
@@ -443,18 +441,12 @@ Function LF_Done
   SendMessage $LFDesktop ${WM_SETFONT} $LFBody 1
   SetCtlColors $LFDesktop "${LF_FG}" "${LF_BG}"
   !insertmacro LF_ClickableLabel 78u "Create a desktop shortcut" LF_ClickDesktop
-  ${NSD_CreateCheckbox} 108u 100u 11u 14u "Pin to Start"
-  Pop $LFPin
-  SendMessage $LFPin ${WM_SETFONT} $LFBody 1
-  SetCtlColors $LFPin "${LF_FG}" "${LF_BG}"
-  !insertmacro LF_ClickableLabel 100u "Pin to Start" LF_ClickPin
-  ${NSD_CreateCheckbox} 108u 122u 11u 14u "Launch LoneForge Engine"
+  ${NSD_CreateCheckbox} 108u 100u 11u 14u "Launch LoneForge Engine"
   Pop $LFLaunch
   SendMessage $LFLaunch ${WM_SETFONT} $LFBody 1
   SetCtlColors $LFLaunch "${LF_FG}" "${LF_BG}"
-  !insertmacro LF_ClickableLabel 122u "Launch LoneForge Engine" LF_ClickLaunch
+  !insertmacro LF_ClickableLabel 100u "Launch LoneForge Engine" LF_ClickLaunch
   ${NSD_Check} $LFLaunch
-  !insertmacro LF_Text 108u 149u 200u 19u "Setup will show the Windows steps for pinning." "${LF_MUTED}" "${LF_BG}" ""
   !insertmacro LF_Show
 FunctionEnd
 
@@ -469,12 +461,6 @@ Function LF_LeaveDone
     ${Else}
       WinShell::SetLnkAUMI "$newDesktopLink" "${APP_ID}"
     ${EndIf}
-  ${EndIf}
-  ${NSD_GetState} $LFPin $0
-  ${If} $0 == ${BST_CHECKED}
-    ; The current unpackaged Win32 build has no supported automatic Start pin
-    ; integration. Do not touch Start policy, layout, or undocumented shell verbs.
-    MessageBox MB_OK|MB_ICONINFORMATION "Open Windows Start, search for LoneForge Engine, right-click the result, and select Pin to Start.$\r$\n$\r$\nWindows may hide this option on managed PCs."
   ${EndIf}
   ${NSD_GetState} $LFLaunch $0
   ${If} $0 == ${BST_CHECKED}

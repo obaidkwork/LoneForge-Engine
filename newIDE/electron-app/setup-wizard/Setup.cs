@@ -481,9 +481,6 @@ internal sealed class Setup
         try
         {
             if (Find<CheckBox>("Desktop").IsChecked == true) CreateShortcut();
-            if (Find<CheckBox>("Pin").IsChecked == true)
-                MessageBox.Show(window, "Open Windows Start, search for LoneForge Engine, right-click the result, and choose Pin to Start.\n\nWindows may hide this option on managed PCs.",
-                    "Pin to Start", MessageBoxButton.OK, MessageBoxImage.Information);
             bool launch = Find<CheckBox>("Launch").IsChecked == true;
             if (launch && machineChild) Application.Current.Shutdown(LaunchFromOriginalAccount);
             else
