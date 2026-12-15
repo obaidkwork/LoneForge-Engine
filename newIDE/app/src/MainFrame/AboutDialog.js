@@ -4,6 +4,7 @@ import { Trans } from '@lingui/macro';
 import React from 'react';
 import { List, ListItem } from '../UI/List';
 import Dialog from '../UI/Dialog';
+import GDevelopThemeContext from '../UI/Theme/GDevelopThemeContext';
 import FlatButton from '../UI/FlatButton';
 import { Tabs } from '../UI/Tabs';
 import { Column, Line } from '../UI/Grid';
@@ -41,7 +42,7 @@ const styles = {
   logo: {
     width: '100%',
     aspectRatio: '16 / 5',
-    objectFit: 'cover',
+    objectFit: 'contain',
   },
 };
 
@@ -254,6 +255,7 @@ const contributors = [
 ];
 
 const AboutDialog = ({ onClose, updateStatus }: Props) => {
+  const theme = React.useContext(GDevelopThemeContext);
   const openContributePage = React.useCallback(() => {
     Window.openExternalURL('https://gdevelop.io/page/contribute/');
   }, []);
@@ -284,14 +286,8 @@ const AboutDialog = ({ onClose, updateStatus }: Props) => {
 
   return (
     <Dialog
-      title={<Trans>About GDevelop</Trans>}
+      title={<Trans>About LoneForge Engine</Trans>}
       actions={[
-        <FlatButton
-          key="website"
-          label={<Trans>GDevelop Website</Trans>}
-          primary={false}
-          onClick={() => Window.openExternalURL('https://gdevelop.io')}
-        />,
         <FlatButton
           key="close"
           label={<Trans>Close</Trans>}
@@ -316,14 +312,14 @@ const AboutDialog = ({ onClose, updateStatus }: Props) => {
       maxWidth="sm"
       fixedContent={
         <ColumnStackLayout noMargin>
-          <img src="res/GD-logo.png" alt="GDevelop logo" style={styles.logo} />
+          <img src={theme.logo.src} alt="LoneForge Engine" style={styles.logo} />
           <Tabs
             value={currentTab}
             onChange={setCurrentTab}
             options={[
-              { value: 'about', label: <Trans>About GDevelop</Trans> },
-              { value: 'changelog', label: <Trans>What's new?</Trans> },
-              { value: 'contributors', label: <Trans>Contributors</Trans> },
+              { value: 'about', label: <Trans>About LoneForge Engine</Trans> },
+              { value: 'changelog', label: <Trans>Upstream release notes</Trans> },
+              { value: 'contributors', label: <Trans>Upstream credits</Trans> },
             ]}
           />
         </ColumnStackLayout>
@@ -335,14 +331,12 @@ const AboutDialog = ({ onClose, updateStatus }: Props) => {
             <ColumnStackLayout>
               <Text>
                 <Trans>
-                  GDevelop is a full-featured, open-source game engine. Build
-                  and publish games for any mobile, desktop or web game store.
-                  It's super fast, easy to learn and powered by a community
-                  making it better every day.
+                  LoneForge Engine is a game editor based on the open-source
+                  GDevelop engine. Use it to build 2D and 3D games.
                 </Trans>
               </Text>
               <Text allowSelection>
-                <Trans>This version of GDevelop is:</Trans> {getIDEVersion()}{' '}
+                <Trans>Upstream version:</Trans> {getIDEVersion()}{' '}
                 (editor full version: {getIDEVersionWithHash()}, core version:{' '}
                 {getGDCoreVersion()})
               </Text>

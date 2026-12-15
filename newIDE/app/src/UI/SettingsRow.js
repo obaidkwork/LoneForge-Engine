@@ -20,7 +20,7 @@ const styles = {
     alignItems: 'center',
     boxSizing: 'border-box',
     padding: `${marginsSize / 2}px ${marginsSize}px`,
-    borderRadius: 4,
+    borderRadius: 0,
   },
   // On mobile, the control is displayed on its own line, below the label.
   rowOnMobile: {

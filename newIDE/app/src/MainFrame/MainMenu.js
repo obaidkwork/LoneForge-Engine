@@ -361,7 +361,7 @@ export const buildMainMenuDeclarativeTemplate = ({
         : [
             { type: 'separator' },
             {
-              label: i18n._(t`About GDevelop`),
+              label: i18n._(t`About LoneForge Engine`),
               onClickSendEvent: 'main-menu-open-about',
             },
           ]),
@@ -389,7 +389,7 @@ export const buildMainMenuDeclarativeTemplate = ({
       label: i18n._(t`GDevelop 5`),
       submenu: [
         {
-          label: i18n._(t`About GDevelop`),
+          label: i18n._(t`About LoneForge Engine`),
           onClickSendEvent: 'main-menu-open-about',
         },
         { type: 'separator' },

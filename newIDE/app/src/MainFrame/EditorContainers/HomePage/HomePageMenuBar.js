@@ -9,7 +9,7 @@ import VerticalTabButton, {
   verticalTabButtonSize,
 } from '../../../UI/VerticalTabButton';
 import Preferences from '../../../UI/CustomSvgIcons/Preferences';
-import GDevelopGLogo from '../../../UI/CustomSvgIcons/GDevelopGLogo';
+import SquaredInfo from '../../../UI/CustomSvgIcons/SquaredInfo';
 import GDevelopThemeContext from '../../../UI/Theme/GDevelopThemeContext';
 import Paper from '../../../UI/Paper';
 import {
@@ -114,11 +114,11 @@ const HomePageMenuBar = ({
       ),
     },
     {
-      label: <Trans>About GDevelop</Trans>,
+      label: <Trans>About LoneForge Engine</Trans>,
       id: 'about-gdevelop',
       onClick: onOpenAbout,
       getIcon: ({ color, fontSize }) => (
-        <GDevelopGLogo fontSize={fontSize} color={color} />
+        <SquaredInfo fontSize={fontSize} color={color} />
       ),
     },
   ];

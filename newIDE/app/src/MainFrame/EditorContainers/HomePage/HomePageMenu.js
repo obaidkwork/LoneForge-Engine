@@ -12,7 +12,7 @@ import ControllerIcon from '../../../UI/CustomSvgIcons/Controller';
 import BookLeafIcon from '../../../UI/CustomSvgIcons/BookLeaf';
 import StoreIcon from '../../../UI/CustomSvgIcons/Store';
 import Preferences from '../../../UI/CustomSvgIcons/Preferences';
-import GDevelopGLogo from '../../../UI/CustomSvgIcons/GDevelopGLogo';
+import SquaredInfo from '../../../UI/CustomSvgIcons/SquaredInfo';
 import GDevelopThemeContext from '../../../UI/Theme/GDevelopThemeContext';
 import HomePageMenuBar from './HomePageMenuBar';
 import {
@@ -166,11 +166,11 @@ export const HomePageMenu = ({
       ),
     },
     {
-      label: <Trans>About GDevelop</Trans>,
+      label: <Trans>About LoneForge Engine</Trans>,
       id: 'about-gdevelop',
       onClick: onOpenAbout,
       getIcon: ({ color, fontSize }) => (
-        <GDevelopGLogo fontSize={fontSize} color={color} />
+        <SquaredInfo fontSize={fontSize} color={color} />
       ),
     },
   ];
