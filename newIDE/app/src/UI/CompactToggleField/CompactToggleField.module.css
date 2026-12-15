@@ -23,15 +23,20 @@
   height: 0;
 }
 
+.checkbox:focus-visible + .slider {
+  outline: 1px solid var(--theme-link-color);
+  outline-offset: 2px;
+}
+
 .slider {
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
   bottom: 0;
-  background-color: var(--theme-toggle-field-default-background-color);
+  background-color: var(--theme-switch-default-track-color);
   transition: 0.2s;
-  border-radius: 16px;
+  border-radius: 0;
 }
 .handle {
   position: absolute;
@@ -40,9 +45,9 @@
   width: 12px;
   left: 3px;
   bottom: 3px;
-  background-color: var(--theme-toggle-field-default-slider-color);
+  background-color: var(--theme-switch-default-thumb-color);
   transition: 0.2s;
-  border-radius: 50%;
+  border-radius: 0;
   z-index: 2;
 }
 .handleContainer {
@@ -53,13 +58,13 @@
   left: -1px;
   bottom: -1px;
   background-color: none;
-  border-radius: 50%;
+  border-radius: 0;
   z-index: 1;
   transition: 0.2s;
 }
 
 .slider:hover .handleContainer:not(.disabled) {
-  background-color: var(--theme-toggle-field-hover-slider-aura-color);
+  background-color: var(--theme-hover-background-color);
 }
 
 .handleContainer.checked {
@@ -67,15 +72,15 @@
 }
 
 .slider.checked {
-  background-color: var(--theme-toggle-field-active-background-color);
+  background-color: var(--theme-switch-toggled-track-color);
 }
 .handle.checked {
-  background-color: var(--theme-toggle-field-active-slider-color);
+  background-color: var(--theme-switch-toggled-thumb-color);
 }
 
 .slider.disabled {
-  background-color: var(--theme-toggle-field-disabled-background-color);
+  background-color: var(--theme-switch-disabled-track-color);
 }
 .handle.disabled {
-  background-color: var(--theme-toggle-field-disabled-slider-color);
+  background-color: var(--theme-switch-disabled-thumb-color);
 }

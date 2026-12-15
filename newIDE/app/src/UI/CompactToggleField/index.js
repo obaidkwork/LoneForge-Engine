@@ -70,7 +70,8 @@ export const CompactToggleField = (props: Props): React.MixedElement => {
           id={props.inputId}
           aria-labelledby={props.ariaLabelledBy}
           className={classes.checkbox}
-          onChange={() => props.onCheck(!props.checked)}
+          checked={props.checked}
+          onChange={event => props.onCheck(event.target.checked)}
           disabled={props.disabled}
         />
         <span
