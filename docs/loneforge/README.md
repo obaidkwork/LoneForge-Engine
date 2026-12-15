@@ -57,6 +57,14 @@ The public files were downloaded directly and used in a disposable project with 
 
 This verifies offline use of these downloaded samples, not every catalog item. The native catalog install buttons were not verified in this run: the isolated Windows editor stalled during startup. The exported project was assembled from the public payloads, not from a successful click-through import. Background analytics and account/store requests were blocked during the test and were not needed for export or playback.
 
+### Windows startup and catalog follow-up
+
+On Obaid-VM, the offline trace reached the Projects screen in 472 seconds while older headless QA browser sessions were running. Eighteen abandoned QA profiles were identified and their verified browser processes targeted for cleanup; available memory rose from about 0.9 GiB to 2.7 GiB. Repeating the same offline trace in a fresh profile reached Projects in 6.3 seconds without a source change. This was a VM/test-environment result, not a production performance guarantee. Future browser tests should close their own disposable browser sessions after every run.
+
+A separate fresh native session reached Projects in 6.1 seconds before opening public catalog access. Without signing in, the editor's extension picker installed the reviewed Flash extension. The object editor attached its Flash visibility behavior to a blank Sprite, and the scratch project's saved JSON contained both the extension and the behavior. This verifies the native extension and behavior path, not every catalog item.
+
+The Bronze Coin could not be installed through the asset picker in the public-downloads-only test. The asset search showed an error with shop requests blocked, and the asset provider currently waits for commercial pack listings before it publishes free asset results. Treat public assets as a separate load path in a later pass and then retest an actual free asset import. The earlier direct-download and offline-export results remain valid. No installer was built or released in this pass.
+
 ## Development direction
 
 1. **Baseline:** Pin a stable upstream tag, retain its tag and history locally, and verify a clean Windows baseline on Obaid-VM.
