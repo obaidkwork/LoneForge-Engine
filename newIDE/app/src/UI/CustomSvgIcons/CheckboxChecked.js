@@ -1,3 +1,5 @@
-import createFilledIcon from './createFilledIcon';
+import createPhosphorIcon from './createPhosphorIcon';
 
-export default createFilledIcon('CheckboxChecked', 'M3 3H21V21H3ZM6.5 12.4 10.1 16 17.5 8.6 16.1 7.2 10.1 13.2 7.9 11Z');
+export default createPhosphorIcon('CheckboxChecked', 'check-square', [
+  ["M208,32H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32Zm-34.34,77.66-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32Z"],
+]);

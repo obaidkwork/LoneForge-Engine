@@ -1,3 +1,5 @@
-import createFilledIcon from './createFilledIcon';
+import createPhosphorIcon from './createPhosphorIcon';
 
-export default createFilledIcon('Computer', 'M2 4H22V17H14V19H18V21H6V19H10V17H2ZM4 6V15H20V6Z');
+export default createPhosphorIcon('Computer', 'monitor', [
+  ["M232,64V176a24,24,0,0,1-24,24H48a24,24,0,0,1-24-24V64A24,24,0,0,1,48,40H208A24,24,0,0,1,232,64ZM160,216H96a8,8,0,0,0,0,16h64a8,8,0,0,0,0-16Z"],
+]);

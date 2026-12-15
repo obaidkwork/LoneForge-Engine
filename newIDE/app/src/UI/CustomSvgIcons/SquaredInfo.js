@@ -1,6 +1,5 @@
-import createFilledIcon from './createFilledIcon';
+import createPhosphorIcon from './createPhosphorIcon';
 
-export default createFilledIcon(
-  'SquaredInfo',
-  'M3 3H21V21H3ZM11 7V9H13V7ZM11 11V17H13V11Z'
-);
+export default createPhosphorIcon('SquaredInfo', 'info', [
+  ["M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm-4,48a12,12,0,1,1-12,12A12,12,0,0,1,124,72Zm12,112a16,16,0,0,1-16-16V128a8,8,0,0,1,0-16,16,16,0,0,1,16,16v40a8,8,0,0,1,0,16Z"],
+]);

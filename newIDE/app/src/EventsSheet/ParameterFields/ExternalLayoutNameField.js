@@ -7,7 +7,7 @@ import {
   type ParameterFieldInterface,
   type FieldFocusFunction,
 } from './ParameterFieldCommons';
-import Functions from '@material-ui/icons/Functions';
+import Functions from '../../UI/CustomSvgIcons/Expression';
 import SelectField, { type SelectFieldInterface } from '../../UI/SelectField';
 import SelectOption from '../../UI/SelectOption';
 import FlatButton from '../../UI/FlatButton';

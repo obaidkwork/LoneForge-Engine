@@ -51,16 +51,17 @@ describe('LoneForge filled icons', () => {
     const svg = renderToStaticMarkup(
       <Icon className="test-icon" titleAccess="Test icon" />
     );
-    expect(svg).toContain('viewBox="0 0 24 24"');
+    expect(svg).toContain('viewBox="0 0 256 256"');
+    expect(svg).toContain('data-phosphor-icon=');
     expect(svg).toContain('<path');
     expect(svg).not.toContain('stroke=');
     expect(svg).toContain('test-icon');
     expect(svg).toContain('<title>Test icon</title>');
   });
 
-  test('never allows a tree chevron to crop its 24px path', () => {
+  test('never allows a tree chevron to crop the native Phosphor viewBox', () => {
     const svg = renderToStaticMarkup(<ChevronArrowRight viewBox="2 2 12 12" />);
-    expect(svg).toContain('viewBox="0 0 24 24"');
+    expect(svg).toContain('viewBox="0 0 256 256"');
     expect(svg).not.toContain('2 2 12 12');
   });
 

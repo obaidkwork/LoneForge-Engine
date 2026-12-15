@@ -1,7 +1,7 @@
 /* Shape overrides for native controls and Material UI surfaces. */
 :is(.LoneForgeDarkTheme, .LoneForgeLightTheme)
   :is(button, select, input:not([type="checkbox"]):not([type="radio"]), textarea, [role="tab"], [role="menu"], [role="listbox"], [role="dialog"]) {
-  border-radius: 0 !important;
+  border-radius: var(--loneforge-chrome-radius) !important;
 }
 
 .LoneForgeLightTheme :is(.MuiButton-textPrimary, .MuiButton-outlinedPrimary, .MuiTypography-colorPrimary) {
@@ -14,11 +14,12 @@
       .MuiTooltip-tooltip, .MuiMenuItem-root, .MuiListItem-root, .MuiDrawer-paper,
       .MuiInputBase-root, .MuiFilledInput-root, .MuiOutlinedInput-notchedOutline,
       .MuiChip-root, .MuiSkeleton-root, .MuiSnackbarContent-root, .MuiAccordion-root) {
-  border-radius: 0 !important;
+  border-radius: var(--loneforge-chrome-radius) !important;
 }
 
 :is(.LoneForgeDarkTheme, .LoneForgeLightTheme) {
-  --loneforge-chrome-radius: 0px;
+  /* Keep chrome gently softened without pill shapes or layout changes. */
+  --loneforge-chrome-radius: 4px;
   --loneforge-font-family: 'LoneForge Switzer', 'Segoe UI', sans-serif;
   --gdevelop-modern-font-family: var(--loneforge-font-family);
   --gdevelop-classic-font-family: var(--loneforge-font-family);

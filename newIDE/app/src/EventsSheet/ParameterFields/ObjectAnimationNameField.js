@@ -13,7 +13,7 @@ import SelectOption from '../../UI/SelectOption';
 import { TextFieldWithButtonLayout } from '../../UI/Layout';
 import FlatButton from '../../UI/FlatButton';
 import RaisedButton from '../../UI/RaisedButton';
-import Functions from '@material-ui/icons/Functions';
+import Functions from '../../UI/CustomSvgIcons/Expression';
 import TypeCursorSelect from '../../UI/CustomSvgIcons/TypeCursorSelect';
 
 export default (React.forwardRef<ParameterFieldProps, ParameterFieldInterface>(

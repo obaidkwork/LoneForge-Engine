@@ -17,7 +17,7 @@ import { Trans, t } from '@lingui/macro';
 import FlatButton from '../../UI/FlatButton';
 import TypeCursorSelect from '../../UI/CustomSvgIcons/TypeCursorSelect';
 import RaisedButton from '../../UI/RaisedButton';
-import Functions from '@material-ui/icons/Functions';
+import Functions from '../../UI/CustomSvgIcons/Expression';
 
 const gd: libGDevelop = global.gd;
 

@@ -1,3 +1,5 @@
-import createFilledIcon from './createFilledIcon';
+import createPhosphorIcon from './createPhosphorIcon';
 
-export default createFilledIcon('ChevronArrowLeft', 'M15 4.5 7.5 12 15 19.5 16.6 17.9 10.7 12 16.6 6.1Z');
+export default createPhosphorIcon('ChevronArrowLeft', 'caret-left', [
+  ["M168,48V208a8,8,0,0,1-13.66,5.66l-80-80a8,8,0,0,1,0-11.32l80-80A8,8,0,0,1,168,48Z"],
+]);

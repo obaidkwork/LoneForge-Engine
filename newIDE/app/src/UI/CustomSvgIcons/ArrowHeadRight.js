@@ -1,3 +1,5 @@
-import createFilledIcon from './createFilledIcon';
+import createPhosphorIcon from './createPhosphorIcon';
 
-export default createFilledIcon('ArrowHeadRight', 'M9 6 15 12 9 18Z');
+export default createPhosphorIcon('ArrowHeadRight', 'caret-right', [
+  ["M181.66,133.66l-80,80A8,8,0,0,1,88,208V48a8,8,0,0,1,13.66-5.66l80,80A8,8,0,0,1,181.66,133.66Z"],
+]);

@@ -17,7 +17,7 @@ import SelectOption from '../../UI/SelectOption';
 import FlatButton from '../../UI/FlatButton';
 import RaisedButton from '../../UI/RaisedButton';
 import TypeCursorSelect from '../../UI/CustomSvgIcons/TypeCursorSelect';
-import Functions from '@material-ui/icons/Functions';
+import Functions from '../../UI/CustomSvgIcons/Expression';
 import { Trans, t } from '@lingui/macro';
 import { TextFieldWithButtonLayout } from '../../UI/Layout';
 

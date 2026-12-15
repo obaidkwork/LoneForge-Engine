@@ -14,7 +14,7 @@ On Obaid-VM, the focused locale tests passed for non-English browser settings an
 
 The editor theme menu offers Dark and Light only. Dark uses graphite and amber; Light uses a warm neutral base and the same amber for primary actions. Both use upstream theme infrastructure with local token overrides, the supplied LoneForge logo variants, and a code editor appearance that follows the app theme. Older Light selections migrate to Light; unsupported themes fall back to Dark.
 
-The skin squares the main controls, refreshes 66 shared icons, and adds a small inset to the docked 2D panels without changing their drag or dock behavior. Preview, selected toolbar controls, and settings toggles use theme-specific amber tones. The Objects panel uses a compact, labelled add action. A full icon replacement, native packaging, and a screen-by-screen corner audit remain separate.
+The skin uses a subtle 4 px corner radius on main controls and surfaces, uses filled Phosphor icons on shared editor controls and built-in picker glyphs, and adds a small inset to the docked 2D panels without changing their drag or dock behavior. Preview, selected toolbar controls, and settings toggles use theme-specific amber tones. The Objects panel uses a compact, labelled add action. The selected SVGs come from @phosphor-icons/core 2.1.1 and are bundled locally under the MIT license (see newIDE/app/public/res/loneforge-glyphs/LICENSE.phosphor.txt). Existing project art, third-party object art, and LoneForge branding remain unchanged.
 
 ## Local projects
 
@@ -97,7 +97,7 @@ Packaging used Electron 45.2.3 and electron-builder 26.4.0 with publishing disab
 1. **Baseline:** Pin a stable upstream tag, retain its tag and history locally, and verify a clean Windows baseline on Obaid-VM.
 2. **Offline authoring:** Extend the verified scratch-project workflow to representative projects and resources. Remove multiplayer and account/subscription checks from eligible local capabilities without unlocking paid third-party content or hosted services.
 3. **Community library:** Evaluate permitted sources for extensions, behaviours, and assets. Keep local import available and test downloaded compatible content with the network disconnected.
-4. **Identity:** English-only interface; two approved themes named Dark and Light; square corners, refreshed UI icons, and LoneForge branding. Preserve the editor layout and docked panel drag behavior. The thin inset around panels is visual, not a new overlay system.
+4. **Identity:** English-only interface; two approved themes named Dark and Light; subtle 4 px corners, refreshed UI icons, and LoneForge branding. Preserve the editor layout and docked panel drag behavior. The thin inset around panels is visual, not a new overlay system.
 5. **Distribution:** Build and test on Obaid-VM; publish only validated Windows builds through GitHub Releases. No GitHub Actions or cloud builds.
 
 The [upstream sync guide](upstream.md) records the baseline and the update routine. Update this documentation and the root README when a capability is verified or a release is published.

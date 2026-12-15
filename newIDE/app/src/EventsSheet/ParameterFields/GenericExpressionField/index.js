@@ -3,7 +3,7 @@ import * as React from 'react';
 import { I18n } from '@lingui/react';
 import Popper from '@material-ui/core/Popper';
 import muiZIndex from '@material-ui/core/styles/zIndex';
-import Functions from '@material-ui/icons/Functions';
+import Functions from '../../../UI/CustomSvgIcons/Expression';
 import RaisedButton from '../../../UI/RaisedButton';
 import SemiControlledTextField, {
   type SemiControlledTextFieldInterface,

@@ -1,3 +1,5 @@
-import createFilledIcon from './createFilledIcon';
+import createPhosphorIcon from './createPhosphorIcon';
 
-export default createFilledIcon('Visibility', 'M2 12c2.3-4 5.7-6.5 10-6.5S19.7 8 22 12c-2.3 4-5.7 6.5-10 6.5S4.3 16 2 12Zm6.5 0a3.5 3.5 0 1 0 7 0 3.5 3.5 0 0 0-7 0Z');
+export default createPhosphorIcon('Visibility', 'eye', [
+  ["M247.31,124.76c-.35-.79-8.82-19.58-27.65-38.41C194.57,61.26,162.88,48,128,48S61.43,61.26,36.34,86.35C17.51,105.18,9,124,8.69,124.76a8,8,0,0,0,0,6.5c.35.79,8.82,19.57,27.65,38.4C61.43,194.74,93.12,208,128,208s66.57-13.26,91.66-38.34c18.83-18.83,27.3-37.61,27.65-38.4A8,8,0,0,0,247.31,124.76ZM128,168a40,40,0,1,1,40-40A40,40,0,0,1,128,168Z"],
+]);
