@@ -17,7 +17,7 @@ const styles = {
   cardContainer: {
     overflow: 'hidden',
     position: 'relative',
-    borderRadius: 8,
+    borderRadius: 'var(--loneforge-chrome-radius, 8px)',
     width: '100%',
     aspectRatio: '1 / 1',
   },

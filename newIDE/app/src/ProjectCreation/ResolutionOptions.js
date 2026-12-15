@@ -29,7 +29,7 @@ const styles = {
   buttonBase: {
     height: '100%',
     width: '100%',
-    borderRadius: 8,
+    borderRadius: 'var(--loneforge-chrome-radius, 8px)',
     padding: 8,
     cursor: 'default',
     overflow: 'hidden',

@@ -47,7 +47,7 @@ const styles = {
     width: '100%',
     display: 'block',
     objectFit: 'contain',
-    borderRadius: 8,
+    borderRadius: 'var(--loneforge-chrome-radius, 8px)',
     border: '1px solid lightgrey',
     boxSizing: 'border-box', // Take border in account for sizing to avoid cumulative layout shift.
     // Prevent cumulative layout shift by enforcing
@@ -58,7 +58,7 @@ const styles = {
   },
   dataLoadingSkeleton: {
     // Display a skeleton with the same aspect and border as the images:
-    borderRadius: 8,
+    borderRadius: 'var(--loneforge-chrome-radius, 8px)',
     border: '1px solid lightgrey',
     boxSizing: 'border-box', // Take border in account for sizing to avoid cumulative layout shift.
     aspectRatio: '16 / 9',
@@ -101,7 +101,7 @@ const styles = {
     height: 32,
   },
   promoLineContainer: {
-    borderRadius: 8,
+    borderRadius: 'var(--loneforge-chrome-radius, 8px)',
     padding: 2,
     flex: 1,
   },

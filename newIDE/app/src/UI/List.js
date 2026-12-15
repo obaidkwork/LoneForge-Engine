@@ -49,7 +49,7 @@ const styles = {
     height: 10,
     width: 10,
     marginLeft: 10,
-    borderRadius: 5,
+    borderRadius: 'var(--loneforge-chrome-radius, 5px)',
     flexShrink: 0,
   },
 };

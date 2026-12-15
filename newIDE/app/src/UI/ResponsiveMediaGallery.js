@@ -20,7 +20,7 @@ const styles = {
     // the 16:9 ratio.
     aspectRatio: '16 / 9',
     objectFit: 'cover',
-    borderRadius: 8,
+    borderRadius: 'var(--loneforge-chrome-radius, 8px)',
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
@@ -28,17 +28,17 @@ const styles = {
   carouselItem: {
     display: 'inline-block',
     outlineOffset: -1,
-    borderRadius: 4,
+    borderRadius: 'var(--loneforge-chrome-radius, 4px)',
   },
   imageCarouselItem: {
     height: 80,
     aspectRatio: '16 / 9',
     display: 'block',
-    borderRadius: 4,
+    borderRadius: 'var(--loneforge-chrome-radius, 4px)',
   },
   mobileImageCarouselItem: {
     aspectRatio: '16 / 9',
-    borderRadius: 8,
+    borderRadius: 'var(--loneforge-chrome-radius, 8px)',
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',

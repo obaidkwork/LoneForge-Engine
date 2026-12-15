@@ -173,7 +173,7 @@ export const Accordion: React.ComponentType<{
         : `1px solid ${gdevelopTheme.toolbar.separatorColor}`,
     padding: noMargin ? `0px` : undefined,
     margin: noMargin ? `0px` : undefined,
-    borderRadius: kind === 'answer' ? 4 : 0,
+    borderRadius: kind === 'answer' ? 'var(--loneforge-chrome-radius, 4px)' : 0,
   };
 
   return (

@@ -55,7 +55,7 @@ const styles = {
     justifyContent: 'center',
     alignItems: 'center',
     position: 'relative',
-    borderRadius: 8,
+    borderRadius: 'var(--loneforge-chrome-radius, 8px)',
     overflow: 'hidden',
   },
   discountedPrice: { textDecoration: 'line-through', opacity: 0.7 },

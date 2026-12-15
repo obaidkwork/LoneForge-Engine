@@ -71,7 +71,7 @@ export const styles = {
   },
   searchMatchText: {
     backgroundColor: 'rgba(252, 100, 33, 0.25)',
-    borderRadius: 2,
+    borderRadius: 'var(--loneforge-chrome-radius, 2px)',
     padding: '0 2px',
   },
   emptyStateContainer: {

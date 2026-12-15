@@ -38,7 +38,7 @@ const styles = {
   topBarHandle: {
     height: 4,
     width: '40%',
-    borderRadius: 2,
+    borderRadius: 'var(--loneforge-chrome-radius, 2px)',
   },
 };
 

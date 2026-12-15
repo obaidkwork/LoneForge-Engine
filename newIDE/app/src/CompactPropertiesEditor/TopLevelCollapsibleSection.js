@@ -4,8 +4,8 @@ import * as React from 'react';
 import Text from '../UI/Text';
 import { Separator } from '../CompactPropertiesEditor';
 import ShareExternal from '../UI/CustomSvgIcons/ShareExternal';
-import ChevronArrowDownWithRoundedBorder from '../UI/CustomSvgIcons/ChevronArrowDownWithRoundedBorder';
-import ChevronArrowRightWithRoundedBorder from '../UI/CustomSvgIcons/ChevronArrowRightWithRoundedBorder';
+import ChevronArrowBottom from '../UI/CustomSvgIcons/ChevronArrowBottom';
+import ChevronArrowRight from '../UI/CustomSvgIcons/ChevronArrowRight';
 import { Column, Line } from '../UI/Grid';
 import IconButton from '../UI/IconButton';
 import { LineStackLayout } from '../UI/Layout';
@@ -41,9 +41,9 @@ export const TopLevelCollapsibleSection = ({
         <LineStackLayout noMargin alignItems="center">
           <IconButton size="small" onClick={toggleFolded}>
             {isFolded ? (
-              <ChevronArrowRightWithRoundedBorder style={styles.icon} />
+              <ChevronArrowRight style={styles.icon} />
             ) : (
-              <ChevronArrowDownWithRoundedBorder style={styles.icon} />
+              <ChevronArrowBottom style={styles.icon} />
             )}
           </IconButton>
           <Text size="sub-title" noMargin style={textEllipsisStyle}>

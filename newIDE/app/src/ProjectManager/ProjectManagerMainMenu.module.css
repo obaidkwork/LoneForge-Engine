@@ -1,5 +1,5 @@
 .menuItem {
-  border-radius: 6px;
+  border-radius: var(--loneforge-chrome-radius, 6px);
 }
 
 .menuItem:hover:not(.disabled) {

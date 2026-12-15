@@ -140,7 +140,7 @@ const styles = {
   },
   ownedTag: {
     padding: '4px 8px',
-    borderRadius: 4,
+    borderRadius: 'var(--loneforge-chrome-radius, 4px)',
     color: 'black',
   },
 };

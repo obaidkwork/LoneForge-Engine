@@ -22,7 +22,7 @@ const styles = {
     width: '100%',
     aspectRatio: '16 / 9',
     objectFit: 'cover',
-    borderRadius: 8,
+    borderRadius: 'var(--loneforge-chrome-radius, 8px)',
   },
 };
 

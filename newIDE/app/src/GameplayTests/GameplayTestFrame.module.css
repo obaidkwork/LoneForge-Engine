@@ -5,7 +5,7 @@
   flex-direction: column;
   min-width: 240px;
   width: max-content;
-  border-radius: 8px;
+  border-radius: var(--loneforge-chrome-radius, 8px);
   overflow: hidden;
   border: 1px solid var(--theme-dialog-separator-color);
   background-color: var(--theme-dialog-background-color);

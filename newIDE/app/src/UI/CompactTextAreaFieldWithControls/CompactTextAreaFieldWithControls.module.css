@@ -7,7 +7,7 @@
 }
 
 .compactTextAreaField {
-  border-radius: 4px;
+  border-radius: var(--loneforge-chrome-radius, 4px);
   color: var(--theme-text-default-color);
   background-color: var(--theme-text-field-default-background-color);
   transition: box-shadow 0.1s;
@@ -42,7 +42,7 @@
   bottom: 0;
   top: 0;
   content: '';
-  border-radius: 4px;
+  border-radius: var(--loneforge-chrome-radius, 4px);
   pointer-events: none;
 }
 
@@ -95,7 +95,7 @@
 /* Animated corner neon */
 .neonCorner {
   background: var(--theme-text-field-default-background-color);
-  border-radius: 4px;
+  border-radius: var(--loneforge-chrome-radius, 4px);
   position: relative;
   overflow: hidden;
   padding: 2px;
@@ -150,7 +150,7 @@
   right: 1px;
   bottom: 1px;
   background: var(--theme-text-field-default-background-color);
-  border-radius: 3px;
+  border-radius: var(--loneforge-chrome-radius, 3px);
   z-index: 2;
 }
 

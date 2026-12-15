@@ -18,6 +18,7 @@
 }
 
 :is(.LoneForgeDarkTheme, .LoneForgeLightTheme) {
+  --loneforge-chrome-radius: 0px;
   --loneforge-font-family: 'LoneForge Switzer', 'Segoe UI', sans-serif;
   --gdevelop-modern-font-family: var(--loneforge-font-family);
   --gdevelop-classic-font-family: var(--loneforge-font-family);

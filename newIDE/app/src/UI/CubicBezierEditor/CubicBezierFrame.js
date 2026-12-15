@@ -25,7 +25,7 @@ const CubicBezierFrame: React.ComponentType<{
       ref={ref}
       style={{
         border: `${frameBorderWidth}px solid ${gdevelopTheme.dialog.separator}`,
-        borderRadius: 8,
+        borderRadius: 'var(--loneforge-chrome-radius, 8px)',
         padding: framePadding,
         boxSizing: 'border-box',
         backgroundColor: gdevelopTheme.paper.backgroundColor.medium,

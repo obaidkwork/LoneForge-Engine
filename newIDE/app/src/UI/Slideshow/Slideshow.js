@@ -12,21 +12,21 @@ import useOnResize from '../../Utils/UseOnResize';
 import useForceUpdate from '../../Utils/UseForceUpdate';
 
 const styles = {
-  itemSkeleton: { borderRadius: 6 },
+  itemSkeleton: { borderRadius: 'var(--loneforge-chrome-radius, 6px)' },
   slidesContainer: {
     display: 'flex',
     flex: 1,
     position: 'relative',
     overflow: 'hidden',
     width: '100%',
-    borderRadius: 6,
+    borderRadius: 'var(--loneforge-chrome-radius, 6px)',
   },
   slideImage: {
     position: 'absolute',
     width: '100%',
     height: '100%',
     objectFit: 'cover',
-    borderRadius: 6,
+    borderRadius: 'var(--loneforge-chrome-radius, 6px)',
     transition: 'opacity 0.5s ease-in-out, transform 0.3s ease-in-out',
   },
 };

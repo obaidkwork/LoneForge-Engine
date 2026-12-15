@@ -25,7 +25,7 @@ const useStyles = makeStyles({
 // Make dialog paper border radius match the autocomplete one.
 const useStylesForPaper = makeStyles({
   rounded: {
-    borderRadius: 4,
+    borderRadius: 'var(--loneforge-chrome-radius, 4px)',
   },
 });
 

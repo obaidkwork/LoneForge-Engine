@@ -15,7 +15,7 @@ const styles = {
     justifyContent: 'center',
     alignItems: 'center',
     position: 'absolute',
-    borderRadius: 4,
+    borderRadius: 'var(--loneforge-chrome-radius, 4px)',
   },
 };
 

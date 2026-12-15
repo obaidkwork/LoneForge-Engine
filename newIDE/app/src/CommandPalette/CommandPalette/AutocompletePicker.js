@@ -33,7 +33,7 @@ const useStyles = makeStyles(theme => ({
 
 const styles = {
   chip: {
-    borderRadius: 3,
+    borderRadius: 'var(--loneforge-chrome-radius, 3px)',
   },
 };
 

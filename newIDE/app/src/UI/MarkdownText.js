@@ -75,7 +75,7 @@ const makeMarkdownCustomComponents = (
         backgroundColor: 'rgba(179, 179, 179, 0.24)',
         border: '1px solid rgba(145, 145, 145, 0.46)',
         padding: '2px 4px',
-        borderRadius: 4,
+        borderRadius: 'var(--loneforge-chrome-radius, 4px)',
         fontFamily: 'Monaco, "Courier New", monospace',
       }}
       {...props}

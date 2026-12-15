@@ -28,14 +28,14 @@ const styles = {
   color: {
     width: '100%',
     height: '100%',
-    borderRadius: '2px',
+    borderRadius: 'var(--loneforge-chrome-radius, 2px)',
     textAlign: 'center',
     fontSize: '10px',
   },
   swatch: {
     padding: '2px',
     background: '#fff',
-    borderRadius: '4px',
+    borderRadius: 'var(--loneforge-chrome-radius, 4px)',
     boxShadow: '0 0 0 1px rgba(0,0,0,.1)',
     display: 'inline-block',
     cursor: 'pointer',

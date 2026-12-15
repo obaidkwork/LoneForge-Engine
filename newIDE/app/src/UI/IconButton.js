@@ -89,7 +89,7 @@ const useStylesForIconButton = ({
       backgroundColor: selected
         ? theme.iconButton.selectedBackgroundColor
         : undefined,
-      borderRadius: selected ? 4 : undefined,
+      borderRadius: selected ? 'var(--loneforge-chrome-radius, 4px)' : undefined,
     },
   })();
 

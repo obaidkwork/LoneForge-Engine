@@ -36,7 +36,7 @@ const styles = {
   overlay: {
     position: 'absolute',
     background: 'rgba(0, 0, 0, 0.7)',
-    borderRadius: 4,
+    borderRadius: 'var(--loneforge-chrome-radius, 4px)',
     padding: '2px 6px',
   },
   overlayText: {
@@ -49,7 +49,7 @@ const styles = {
     objectFit: 'contain',
     verticalAlign: 'middle',
     width: '100%',
-    borderRadius: 8,
+    borderRadius: 'var(--loneforge-chrome-radius, 8px)',
     border: '1px solid lightgrey',
     boxSizing: 'border-box', // Take border in account for sizing to avoid cumulative layout shift.
     // Prevent cumulative layout shift by enforcing
@@ -59,14 +59,14 @@ const styles = {
   },
   dataLoadingSkeleton: {
     // Display a skeleton with the same aspect and border as the images:
-    borderRadius: 8,
+    borderRadius: 'var(--loneforge-chrome-radius, 8px)',
     aspectRatio: '16 / 9',
   },
   imageLoadingSkeleton: {
     // Display a skeleton with the same aspect and border as the images,
     // and with absolute positioning so that it stays behind the image (until it's loaded).
     position: 'absolute',
-    borderRadius: 8,
+    borderRadius: 'var(--loneforge-chrome-radius, 8px)',
     aspectRatio: '16 / 9',
   },
   lockerImage: { height: 80, width: 80 },

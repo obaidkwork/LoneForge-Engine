@@ -62,7 +62,7 @@ const mobilePadding = 8;
 const desktopPadding = 16;
 
 const styles = {
-  container: { display: 'flex', borderRadius: 8 },
+  container: { display: 'flex', borderRadius: 'var(--loneforge-chrome-radius, 8px)' },
   leftColumn: {
     display: 'flex',
     flex: 1,
@@ -82,7 +82,7 @@ const styles = {
     display: 'flex',
     alignItems: 'center',
     position: 'relative',
-    borderRadius: 8,
+    borderRadius: 'var(--loneforge-chrome-radius, 8px)',
     overflow: 'hidden',
   },
   image: { width: '100%', aspectRatio: '16 / 9' },

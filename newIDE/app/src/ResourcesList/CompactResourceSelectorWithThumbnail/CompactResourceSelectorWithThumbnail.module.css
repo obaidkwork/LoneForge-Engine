@@ -7,7 +7,7 @@
 }
 
 .compactResourceSelector {
-  border-radius: 4px;
+  border-radius: var(--loneforge-chrome-radius, 4px);
   color: var(--theme-text-default-color);
   background-color: var(--theme-text-field-default-background-color);
   transition: box-shadow 0.1s;
@@ -40,7 +40,7 @@
   bottom: 0;
   top: 0;
   content: '';
-  border-radius: 4px;
+  border-radius: var(--loneforge-chrome-radius, 4px);
   pointer-events: none;
 }
 

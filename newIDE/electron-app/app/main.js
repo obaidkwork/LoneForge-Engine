@@ -234,7 +234,7 @@ function createNewWindow(windowArgs = args) {
       backgroundThrottling: false,
     },
     enableLargerThanScreen: true,
-    backgroundColor: '#000',
+    backgroundColor: '#202020',
   };
 
   // First window (windowCounter === 0) uses default storage for backwards compatibility

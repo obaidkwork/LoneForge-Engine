@@ -41,7 +41,7 @@ import { type FileMetadata } from '../../ProjectsStorage';
 
 const styles = {
   buttonBase: {
-    borderRadius: 8,
+    borderRadius: 'var(--loneforge-chrome-radius, 8px)',
     padding: 8,
     flex: 1,
     cursor: 'default',
@@ -70,7 +70,7 @@ const styles = {
   },
   highlightedTag: {
     padding: '2px 6px',
-    borderRadius: 4,
+    borderRadius: 'var(--loneforge-chrome-radius, 4px)',
   },
 };
 

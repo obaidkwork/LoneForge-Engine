@@ -29,7 +29,7 @@ const styles = {
     visibility: 'hidden',
   },
   shortcutChip: {
-    borderRadius: 3,
+    borderRadius: 'var(--loneforge-chrome-radius, 3px)',
     maxWidth: '100%',
   },
 };

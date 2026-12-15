@@ -12,7 +12,7 @@
      out on rows of at most 8, like they are usually read. */
   gap: 2px;
   padding: 2px;
-  border-radius: 4px;
+  border-radius: var(--loneforge-chrome-radius, 4px);
   background-color: var(--theme-text-field-default-background-color);
   /* Keep the toggles at the same size whatever the number of bits, but let
      them shrink rather than overflow in a narrow panel. */
@@ -27,7 +27,7 @@
   height: 20px;
   width: 100%;
   min-width: 0px;
-  border-radius: 3px;
+  border-radius: var(--loneforge-chrome-radius, 3px);
   background-color: transparent;
   color: var(--theme-text-default-color);
   font-family: var(--gdevelop-modern-font-family);

@@ -22,7 +22,7 @@ import CheckCircle from '../../UI/CustomSvgIcons/CheckCircle';
 
 const styles = {
   buttonBase: {
-    borderRadius: 8,
+    borderRadius: 'var(--loneforge-chrome-radius, 8px)',
     padding: 8,
     cursor: 'default',
     overflow: 'hidden',

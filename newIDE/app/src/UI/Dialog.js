@@ -175,12 +175,12 @@ const useStylesForDialogContent = ({
           },
           '&::-webkit-scrollbar-track': {
             background: 'rgba(0, 0, 0, 0.04)',
-            borderRadius: 6,
+            borderRadius: 'var(--loneforge-chrome-radius, 6px)',
           },
           '&::-webkit-scrollbar-thumb': {
             border: '3px solid rgba(0, 0, 0, 0)',
             backgroundClip: 'padding-box',
-            borderRadius: 6,
+            borderRadius: 'var(--loneforge-chrome-radius, 6px)',
           },
         },
       }),

@@ -7,7 +7,7 @@ import { useResponsiveWindowSize } from './Responsive/ResponsiveWindowMeasurer';
 const styles = {
   card: {
     display: 'flex',
-    borderRadius: 10,
+    borderRadius: 'var(--loneforge-chrome-radius, 10px)',
     alignItems: 'center',
     padding: 16,
     maxWidth: 1300,

@@ -1,6 +1,6 @@
 // @flow
 import * as React from 'react';
-import { Trans } from '@lingui/macro';
+import { Trans, t } from '@lingui/macro';
 import {
   ColumnStackLayout,
   ResponsiveLineStackLayout,
@@ -15,6 +15,7 @@ import { type FileMetadataAndStorageProviderName } from '../../../ProjectsStorag
 import { getLocalRecentProjects } from '../../../ProjectCreation/LocalProjectDefaults';
 import SectionContainer, { SectionRow } from './SectionContainer';
 import LocalProjectCard from './LocalProjectCard';
+import useAlertDialog from '../../../UI/Alert/useAlertDialog';
 
 type Props = {|
   canOpen: boolean,
@@ -29,7 +30,18 @@ export default function LocalProjectsSection({
   onOpenNewProjectSetupDialog,
   onOpenProject,
 }: Props): React.Node {
-  const { getRecentProjectFiles } = React.useContext(PreferencesContext);
+  const { getRecentProjectFiles, removeRecentProjectFile } = React.useContext(
+    PreferencesContext
+  );
+  const { showConfirmation } = useAlertDialog();
+  const onRemoveProject = async (project: FileMetadataAndStorageProviderName) => {
+    const confirmed = await showConfirmation({
+      title: t`Remove from Recents?`,
+      message: t`This only removes the shortcut. Your game files stay on disk.`,
+      confirmButtonLabel: t`Remove`,
+    });
+    if (confirmed) removeRecentProjectFile(project);
+  };
   const projects = getLocalRecentProjects(getRecentProjectFiles(null));
   return (
     <SectionContainer flexBody>
@@ -64,6 +76,7 @@ export default function LocalProjectsSection({
                   key={project.fileMetadata.fileIdentifier}
                   file={project.fileMetadata}
                   onOpen={() => onOpenProject(project)}
+                  onRemove={() => onRemoveProject(project)}
                 />
               ))}
             </ul>

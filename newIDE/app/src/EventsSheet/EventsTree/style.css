@@ -146,7 +146,7 @@
     height: var(--icon-size); /*Keep the height of a single-line event, more-or-less*/
     width: 16px; /*Leave space for the line to be visible between the button and the handle*/
     background-color: var(--event-sheet-event-tree-background-color);
-    border-radius: 4px;
+    border-radius: var(--loneforge-chrome-radius, 4px);
 }
 
 .gd-events-sheet .rst__collapseButton:hover:not(:active), .rst__expandButton:hover:not(:active) {
@@ -234,7 +234,7 @@
 
 .gd-events-sheet .global-search-text-match {
     background-color: rgba(252, 100, 33, 0.25);
-    border-radius: 2px;
+    border-radius: var(--loneforge-chrome-radius, 2px);
     padding: 0 1px;
 }
 

@@ -9,6 +9,19 @@ import Grid2d from './Grid2d';
 import Grid3d from './Grid3d';
 import Home from './Home';
 import Preview from './Preview';
+import ChevronArrowRight from './ChevronArrowRight';
+import ChevronArrowBottom from './ChevronArrowBottom';
+import ChevronArrowLeft from './ChevronArrowLeft';
+import ChevronArrowTop from './ChevronArrowTop';
+import ArrowHeadRight from './ArrowHeadRight';
+import ArrowHeadBottom from './ArrowHeadBottom';
+import Behavior from './Behavior';
+import CheckboxChecked from './CheckboxChecked';
+import CheckboxUnchecked from './CheckboxUnchecked';
+import Cloud from './Cloud';
+import Computer from './Computer';
+import Visibility from './Visibility';
+import VisibilityOff from './VisibilityOff';
 
 describe('LoneForge filled icons', () => {
   test.each([
@@ -21,6 +34,19 @@ describe('LoneForge filled icons', () => {
     AddEvent,
     AddSubEvent,
     AddComment,
+    ChevronArrowRight,
+    ChevronArrowBottom,
+    ChevronArrowLeft,
+    ChevronArrowTop,
+    ArrowHeadRight,
+    ArrowHeadBottom,
+    Behavior,
+    CheckboxChecked,
+    CheckboxUnchecked,
+    Cloud,
+    Computer,
+    Visibility,
+    VisibilityOff,
   ])('uses consistent geometry while forwarding control props', Icon => {
     const svg = renderToStaticMarkup(
       <Icon className="test-icon" titleAccess="Test icon" />
@@ -30,6 +56,12 @@ describe('LoneForge filled icons', () => {
     expect(svg).not.toContain('stroke=');
     expect(svg).toContain('test-icon');
     expect(svg).toContain('<title>Test icon</title>');
+  });
+
+  test('never allows a tree chevron to crop its 24px path', () => {
+    const svg = renderToStaticMarkup(<ChevronArrowRight viewBox="2 2 12 12" />);
+    expect(svg).toContain('viewBox="0 0 24 24"');
+    expect(svg).not.toContain('2 2 12 12');
   });
 
   test('keeps the add-event actions visually distinct', () => {

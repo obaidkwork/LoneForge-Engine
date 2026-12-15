@@ -1,6 +1,6 @@
 .loneforge-project-cards {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: 14px;
   margin: 6px 0 0;
   padding: 0;
@@ -9,29 +9,52 @@
 
 .loneforge-project-card {
   display: grid;
-  grid-template-columns: minmax(86px, 36%) minmax(0, 1fr);
-  align-items: center;
-  gap: 14px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: stretch;
   width: 100%;
-  height: 100%;
-  padding: 10px;
+  box-sizing: border-box;
   border: 1px solid var(--theme-dialog-separator-color);
   background: var(--theme-surface-alternate-canvas-background-color);
   color: var(--theme-text-default-color);
-  font-family: inherit;
+}
+
+.loneforge-project-open {
+  display: grid;
+  grid-template-columns: clamp(72px, 18%, 128px) minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  padding: 10px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
   cursor: pointer;
   text-align: start;
 }
 
+.loneforge-project-remove {
+  display: grid;
+  align-items: center;
+  border-inline-start: 1px solid var(--theme-dialog-separator-color);
+  padding-inline: 6px;
+}
+
+.loneforge-project-remove button {
+  min-width: 36px;
+  min-height: 36px;
+  margin: 0;
+}
+
 .loneforge-project-card:hover,
-.loneforge-project-card:focus-visible {
+.loneforge-project-card:focus-within {
   background: var(--theme-selection-background-color);
   border-color: var(--theme-primary-color);
 }
 
-.loneforge-project-card:focus-visible {
+.loneforge-project-card button:focus-visible {
   outline: 2px solid var(--theme-primary-color);
-  outline-offset: 1px;
+  outline-offset: -2px;
 }
 
 .loneforge-project-cover {

@@ -74,7 +74,9 @@ const getStyles = ({
       backgroundColor: disabled
         ? theme.searchBar.backgroundColor.disabled
         : theme.searchBar.backgroundColor.default,
-      borderRadius: aspect === 'integrated-search-bar' ? 0 : 4,
+      borderRadius: aspect === 'integrated-search-bar'
+        ? 0
+        : 'var(--loneforge-chrome-radius, 4px)',
     },
     iconButtonClose: {
       style: {
@@ -192,10 +194,7 @@ const SearchBarContainer = ({
       <Line noMargin>
         <Paper classes={paperStyles} style={styles.root}>
           <div style={styles.iconButtonSearch.container}>
-            <Search
-              style={styles.iconButtonSearch.iconStyle}
-              viewBox="2 2 12 12"
-            />
+            <Search style={styles.iconButtonSearch.iconStyle} />
           </div>
           <div
             style={styles.searchContainer}

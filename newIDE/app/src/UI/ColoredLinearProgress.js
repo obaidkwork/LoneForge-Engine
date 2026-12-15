@@ -19,13 +19,13 @@ function ColoredLinearProgress(props: Props): React.Node {
   const classes = makeStyles({
     root: {
       height: 10,
-      borderRadius: 5,
+      borderRadius: 'var(--loneforge-chrome-radius, 5px)',
     },
     colorPrimary: {
       backgroundColor: gdevelopTheme.paper.backgroundColor.medium,
     },
     bar: {
-      borderRadius: 5,
+      borderRadius: 'var(--loneforge-chrome-radius, 5px)',
       backgroundColor:
         props.value === 100
           ? gdevelopTheme.linearProgress.color.complete

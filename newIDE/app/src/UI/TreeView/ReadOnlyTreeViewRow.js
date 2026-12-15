@@ -133,15 +133,9 @@ const TreeViewRow = <Item: ItemBaseAttributes>(
                       disabled={node.disableCollapse}
                     >
                       {node.collapsed ? (
-                        <ChevronArrowRight
-                          viewBox="2 2 12 12"
-                          fontSize="small"
-                        />
+                        <ChevronArrowRight fontSize="small" />
                       ) : (
-                        <ChevronArrowBottom
-                          viewBox="2 2 12 12"
-                          fontSize="small"
-                        />
+                        <ChevronArrowBottom fontSize="small" />
                       )}
                     </IconButton>
                     {!node.thumbnailSrc ||

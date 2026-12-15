@@ -32,14 +32,10 @@ global.process = global.process || {
   cwd: () => '/',
 };
 
-// Use the user preferred theme to define the loading screen color.
-document.getElementsByTagName('body')[0].style.backgroundColor =
-  getThemeWindowBackgroundColor();
-
 const styles = {
   loadingMessage: {
     position: 'absolute',
-    top: 'calc(50% + 80px)',
+    top: 'calc(50% + min(21vh, 140px) + 16px)',
     left: 15,
     right: 15,
     fontSize: 20,
@@ -124,6 +120,13 @@ class Bootstrapper extends Component<{}, State> {
     }, this.handleEditorLoadError);
   }
 
+  componentDidUpdate() {
+    if (!this.state.App) return;
+    const startupLogo = document.getElementById('loneforge-startup-logo');
+    if (startupLogo) startupLogo.remove();
+    document.body.style.backgroundColor = getThemeWindowBackgroundColor();
+  }
+
   // $FlowFixMe[missing-local-annot]
   handleEditorLoadError = rawError => {
     const message = !electron
@@ -131,10 +134,10 @@ class Bootstrapper extends Component<{}, State> {
       : 'Please restart the application or reinstall the latest version if the problem persists.';
 
     this.setState({
-      loadingMessage: `Unable to load GDevelop. ${message}`,
+      loadingMessage: `Unable to load LoneForge Engine. ${message}`,
     });
     showErrorBox({
-      message: `Unable to load GDevelop. ${message}`,
+      message: `Unable to load LoneForge Engine. ${message}`,
       rawError,
       errorId: 'editor-load-error',
     });

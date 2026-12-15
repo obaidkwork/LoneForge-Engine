@@ -1,6 +1,7 @@
 ; Auto-included by electron-builder (build/installer.nsh).
 ; Adds/removes the install dir in the current user's PATH so the GDevelop CLI
-; works from any shell, without admin rights or a logoff.
+; works from any shell, without admin rights or a logoff. This also refreshes
+; the icon of the Start menu shortcut managed by this installer.
 
 !macro customInstall
   InitPluginsDir
@@ -31,8 +32,18 @@
   FileWrite $9 "[GDevelopCli.NativeMethods]::SendMessageTimeout($$HWND_BROADCAST, $$WM_SETTINGCHANGE, [UIntPtr]::Zero, 'Environment', $$SMTO_ABORTIFHUNG, $$broadcastTimeoutMs, [ref]$$broadcastResult) | Out-Null$\r$\n"
   FileClose $9
   nsExec::Exec 'powershell -NoProfile -ExecutionPolicy Bypass -File "$PLUGINSDIR\gd-add-to-path.ps1"'
-  Pop $9
-  Pop $9
+  Pop $9 ; exit status
+  !ifndef DO_NOT_CREATE_START_MENU_SHORTCUT
+    ${If} ${FileExists} "$newStartMenuLink"
+      File /oname=$PLUGINSDIR\refresh-start-menu-icon.ps1 "${BUILD_RESOURCES_DIR}\refresh-start-menu-icon.ps1"
+      nsExec::Exec '"$SYSDIR\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -NonInteractive -ExecutionPolicy Bypass -File "$PLUGINSDIR\refresh-start-menu-icon.ps1" -ShortcutPath "$newStartMenuLink" -ApplicationPath "$INSTDIR\${APP_EXECUTABLE_FILENAME}"'
+      Pop $9 ; exit status
+      ${If} $9 == 0
+        WinShell::SetLnkAUMI "$newStartMenuLink" "${APP_ID}"
+      ${EndIf}
+    ${EndIf}
+  !endif
+  Pop $9 ; original register value
 !macroend
 
 !macro customUnInstall

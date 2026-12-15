@@ -1,19 +1,3 @@
-import React from 'react';
-import SvgIcon from '@material-ui/core/SvgIcon';
+import createFilledIcon from './createFilledIcon';
 
-export default React.memo(
-  React.forwardRef((props, ref) => (
-    <SvgIcon {...props} ref={ref} width="24" height="24" viewBox="0 0 24 24">
-      <g
-        stroke="currentColor"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth="1.5"
-        fill="none"
-      >
-        <path d="m19.25 12c0 1-1.75 6.25-7.25 6.25s-7.25-5.25-7.25-6.25 1.75-6.25 7.25-6.25 7.25 5.25 7.25 6.25z" />
-        <circle cx="12" cy="12" r="2.25" />
-      </g>
-    </SvgIcon>
-  ))
-);
+export default createFilledIcon('Visibility', 'M2 12c2.3-4 5.7-6.5 10-6.5S19.7 8 22 12c-2.3 4-5.7 6.5-10 6.5S4.3 16 2 12Zm6.5 0a3.5 3.5 0 1 0 7 0 3.5 3.5 0 0 0-7 0Z');

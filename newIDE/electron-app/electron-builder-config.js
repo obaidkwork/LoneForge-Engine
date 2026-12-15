@@ -52,12 +52,20 @@ const config = {
   win: {
     executableName: 'LoneForge Engine',
     icon: 'build/loneforge.ico',
+    extraResources: [
+      {
+        from: 'build/loneforge.ico',
+        // A dedicated icon location updates Windows' cache key on upgrades.
+        to: 'branding/loneforge-start-menu-v2.ico',
+      },
+    ],
     target: [
       { target: 'nsis', arch: ['x64'] },
       { target: 'zip', arch: ['x64'] },
     ],
   },
   nsis: {
+    createStartMenuShortcut: true,
     installerIcon: 'build/loneforge.ico',
     uninstallerIcon: 'build/loneforge.ico',
     oneClick: false,

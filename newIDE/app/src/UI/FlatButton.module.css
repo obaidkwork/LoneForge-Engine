@@ -22,7 +22,7 @@
     position: relative;
     overflow: hidden;
     padding: 2px;
-    border-radius: 10px;
+    border-radius: var(--loneforge-chrome-radius, 10px);
     display: flex;
     flex-shrink: 0;
 }

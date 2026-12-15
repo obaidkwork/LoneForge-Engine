@@ -14,17 +14,24 @@
         margin: 0;
         padding: 0;
         height: 100%;
-        background-color: #000;
+        background-color: #202020;
         transition: background-color 0.5s linear;
       }
 
       body {
-        background-image: url("%PUBLIC_URL%/res/loneforge-symbol.svg");
-        background-size: 108px 108px;
-
-        background-repeat: no-repeat;
-        background-position: center center;
         overscroll-behavior: none;
+      }
+
+      #loneforge-startup-logo {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        width: min(74vw, 340px);
+        height: auto;
+        max-height: 42vh;
+        object-fit: contain;
+        transform: translate(-50%, -50%);
+        pointer-events: none;
       }
 
       @keyframes text-focus-in {
@@ -47,6 +54,7 @@
     <link rel="manifest" href="%PUBLIC_URL%/manifest.json">
   </head>
   <body translate="no">
+    <img id="loneforge-startup-logo" src="%PUBLIC_URL%/res/loneforge-compact-dark.svg" alt="LoneForge Engine" fetchpriority="high" />
     <!-- Root div used for React `Bootstrapper` component rendering-->
     <div id="root"></div>
 

@@ -6,7 +6,7 @@
 }
 
 .compactTextField {
-  border-radius: 4px;
+  border-radius: var(--loneforge-chrome-radius, 4px);
   color: var(--theme-text-default-color);
   background-color: var(--theme-text-field-default-background-color);
   transition: box-shadow 0.1s;
@@ -38,7 +38,7 @@
   bottom: 0;
   top: 0;
   content: '';
-  border-radius: 4px;
+  border-radius: var(--loneforge-chrome-radius, 4px);
   pointer-events: none;
 }
 
@@ -117,7 +117,7 @@ svg.leftIcon {
   height: 17px;
   display: none;
   padding: 1px;
-  border-radius: 4px;
+  border-radius: var(--loneforge-chrome-radius, 4px);
   background-color: unset;
 }
 /* svg tag is needed to be first priority compared to Material UI Custom SVG icon classes*/

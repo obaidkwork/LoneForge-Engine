@@ -79,7 +79,7 @@ const ImageThumbnail = (props: Props): React.MixedElement => {
     width: props.size || 100,
     height: props.size || 100,
     border: `1px solid ${borderColor}`,
-    borderRadius: 4,
+    borderRadius: 'var(--loneforge-chrome-radius, 4px)',
     ...props.style,
   };
 

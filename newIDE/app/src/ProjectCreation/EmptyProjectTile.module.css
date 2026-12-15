@@ -6,7 +6,7 @@
 
 .emptyProject {
   border: 1px solid var(--theme-text-disabled-color);
-  border-radius: 8px;
+  border-radius: var(--loneforge-chrome-radius, 8px);
   height: 100%;
   /* In case the images cannot load, while being offline for instance */
   min-height: 70px;

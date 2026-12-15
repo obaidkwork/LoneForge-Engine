@@ -8,7 +8,7 @@
   icon, or showing a spinner) never moves the layout around it. */
   height: 26px;
   padding: 0 10px 0 6px;
-  border-radius: 999px;
+  border-radius: var(--loneforge-chrome-radius, 999px);
   /* The status color is set by the tones below and used by the icon
   (via currentColor), the label and the translucent background. */
   color: var(--theme-text-default-color);

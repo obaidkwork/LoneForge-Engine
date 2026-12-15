@@ -20,7 +20,7 @@ const styles = {
     alignItems: 'center',
     justifyContent: 'center',
     gap: 4,
-    borderRadius: 8,
+    borderRadius: 'var(--loneforge-chrome-radius, 8px)',
     border: '1px solid',
     boxSizing: 'border-box', // Take border in account for sizing to avoid cumulative layout shift.
   },

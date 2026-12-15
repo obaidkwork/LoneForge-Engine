@@ -11,7 +11,7 @@
   gap: 6px;
   min-width: 0;
   padding: 3px 6px;
-  border-radius: 4px;
+  border-radius: var(--loneforge-chrome-radius, 4px);
   border-left: 2px solid transparent;
 }
 
@@ -51,7 +51,7 @@
   width: 100%;
   aspect-ratio: 16 / 9;
   object-fit: cover;
-  border-radius: 4px;
+  border-radius: var(--loneforge-chrome-radius, 4px);
   border: 1px solid var(--theme-list-item-separator-color);
   background-color: var(--theme-surface-window-background-color);
 }

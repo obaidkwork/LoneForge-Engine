@@ -9,7 +9,7 @@ const styles = {
     display: 'flex',
     backgroundColor: '#F03F18',
     color: 'white',
-    borderRadius: 4,
+    borderRadius: 'var(--loneforge-chrome-radius, 4px)',
     padding: '8px 0',
   },
   // Wrap the units on narrow screens rather than overflowing the page.

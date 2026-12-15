@@ -21,7 +21,7 @@ const useStyles = makeStyles(theme => {
    */
   return {
     container: {
-      borderRadius: 4,
+      borderRadius: 'var(--loneforge-chrome-radius, 4px)',
       padding: '2px 4px',
       backdropFilter: props =>
         props.withOverlay && theme.palette.type === 'light'

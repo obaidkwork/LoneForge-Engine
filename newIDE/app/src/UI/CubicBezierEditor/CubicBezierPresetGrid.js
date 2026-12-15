@@ -66,7 +66,7 @@ const CubicBezierPresetGrid = ({ points, onSelect }: Props): React.Node => {
               ? gdevelopTheme.palette.primary
               : gdevelopTheme.text.color.disabled
           }`,
-          borderRadius: 4,
+          borderRadius: 'var(--loneforge-chrome-radius, 4px)',
           padding: 4,
           margin: 0,
           width: '100%',

@@ -19,7 +19,7 @@ const styles = {
     padding: '0px 8px',
     alignItems: 'center',
     justifyContent: 'space-between',
-    borderRadius: 4,
+    borderRadius: 'var(--loneforge-chrome-radius, 4px)',
     minWidth: 0,
     flex: 1,
   },

@@ -4,7 +4,7 @@ import { CorsAwareImage } from './CorsAwareImage';
 
 export const iconWithBackgroundStyle = {
   background: 'linear-gradient(45deg, #FFFFFF33, #FFFFFF)',
-  borderRadius: 4,
+  borderRadius: 'var(--loneforge-chrome-radius, 4px)',
 };
 
 const styles = {

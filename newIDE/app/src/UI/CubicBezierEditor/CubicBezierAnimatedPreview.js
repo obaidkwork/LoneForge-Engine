@@ -147,7 +147,7 @@ const styles = {
     top: 6,
     width: 16,
     height: 16,
-    borderRadius: 8,
+    borderRadius: 'var(--loneforge-chrome-radius, 8px)',
   },
 };
 

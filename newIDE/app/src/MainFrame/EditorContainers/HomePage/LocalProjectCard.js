@@ -1,5 +1,9 @@
 // @flow
 import * as React from 'react';
+import { t } from '@lingui/macro';
+import { useLingui } from '@lingui/react';
+import IconButton from '../../../UI/IconButton';
+import Trash from '../../../UI/CustomSvgIcons/Trash';
 import { type FileMetadata } from '../../../ProjectsStorage';
 import optionalRequire from '../../../Utils/OptionalRequire';
 import './LocalProjectCard.css';
@@ -11,10 +15,13 @@ const MAX_THUMBNAIL_BYTES = 2 * 1024 * 1024;
 type Props = {|
   file: FileMetadata,
   onOpen: () => Promise<void>,
+  onRemove: () => Promise<void>,
 |};
 
-export default function LocalProjectCard({ file, onOpen }: Props): React.Node {
+export default function LocalProjectCard({ file, onOpen, onRemove }: Props): React.Node {
+  const { i18n } = useLingui();
   const { fileIdentifier, name } = file;
+  const displayName = name || (path ? path.basename(fileIdentifier) : fileIdentifier);
   const [cover, setCover] = React.useState<?string>(null);
 
   React.useEffect(() => {
@@ -39,8 +46,8 @@ export default function LocalProjectCard({ file, onOpen }: Props): React.Node {
   }, [fileIdentifier]);
 
   return (
-    <li>
-      <button className="loneforge-project-card" type="button" onClick={onOpen}>
+    <li className="loneforge-project-card">
+      <button className="loneforge-project-open" type="button" onClick={onOpen}>
         <span className="loneforge-project-cover" aria-hidden="true">
           {cover ? (
             <img src={cover} alt="" onError={() => setCover(null)} />
@@ -53,13 +60,22 @@ export default function LocalProjectCard({ file, onOpen }: Props): React.Node {
         </span>
         <span className="loneforge-project-caption">
           <strong className="loneforge-project-name">
-            {name || (path ? path.basename(fileIdentifier) : fileIdentifier)}
+            {displayName}
           </strong>
           <span className="loneforge-project-path" title={fileIdentifier}>
             {fileIdentifier}
           </span>
         </span>
       </button>
+      <div className="loneforge-project-remove">
+        <IconButton
+          aria-label={i18n._(t`Remove ${displayName} from Recents`)}
+          tooltip={t`Remove ${displayName} from Recents`}
+          onClick={onRemove}
+        >
+          <Trash fontSize="small" />
+        </IconButton>
+      </div>
     </li>
   );
 }

@@ -20,7 +20,7 @@ const styles = {
     display: 'flex',
     alignItems: 'center',
     padding: 4,
-    borderRadius: 6,
+    borderRadius: 'var(--loneforge-chrome-radius, 6px)',
     color: '#111111',
     ...textEllipsisStyle,
   },
@@ -29,7 +29,7 @@ const styles = {
 const useStylesCloseIconButton = makeStyles(theme =>
   createStyles({
     root: {
-      borderRadius: 3,
+      borderRadius: 'var(--loneforge-chrome-radius, 3px)',
       '&:hover': {
         backdropFilter: 'brightness(0.8)',
       },
