@@ -1,4 +1,5 @@
 // @flow
+import { releaseUpdatesEnabled } from './Utils/LoneForgeEdition';
 import * as React from 'react';
 import MainFrame from './MainFrame';
 import Window from './Utils/Window';
@@ -34,10 +35,12 @@ import BrowserLoginProvider from './LoginProvider/BrowserLoginProvider';
 import { isServiceWorkerSupported } from './ServiceWorkerSetup';
 import { ensureBrowserSWPreviewSession } from './ExportAndShare/BrowserExporters/BrowserSWPreviewLauncher/BrowserSWPreviewIndexedDB';
 
-export const create = (authentication: Authentication): React.Node => {
+export const create = (authentication: ?Authentication): React.Node => {
   Window.setUpContextMenu();
-  const loginProvider = new BrowserLoginProvider(authentication.auth);
-  authentication.setLoginProvider(loginProvider);
+  if (authentication) {
+    const loginProvider = new BrowserLoginProvider(authentication.auth);
+    authentication.setLoginProvider(loginProvider);
+  }
 
   let app = null;
   const appArguments = Window.getArguments();
@@ -50,7 +53,9 @@ export const create = (authentication: Authentication): React.Node => {
   app = (
     <Providers
       authentication={authentication}
-      disableCheckForUpdates={!!appArguments['disable-update-check']}
+      disableCheckForUpdates={
+        !releaseUpdatesEnabled || !!appArguments['disable-update-check']
+      }
       makeEventsFunctionCodeWriter={
         canUseBrowserSW
           ? makeBrowserSWEventsFunctionCodeWriter

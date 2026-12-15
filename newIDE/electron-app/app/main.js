@@ -3,6 +3,7 @@ const path = require('path');
 const fs = require('fs');
 const child_process = require('child_process');
 const app = electron.app; // Module to control application life.
+app.setName('LoneForge Engine');
 const BrowserWindow = electron.BrowserWindow; // Module to create native browser window.
 const Menu = electron.Menu;
 const Notification = electron.Notification;
@@ -92,7 +93,7 @@ if (args['mcp'] || args['json']) {
   log.transports.stderr = stderrLogTransport;
 }
 
-log.info('GDevelop Electron app starting...');
+log.info('LoneForge Engine starting...');
 
 // Logs made with electron-logs can be found
 // on Linux: ~/.config/<app name>/log.log
@@ -130,7 +131,7 @@ app.commandLine.appendSwitch('enable-unsafe-swiftshader');
 // Notifications on Microsoft Windows platforms show the app user model id.
 // If not set, defaults to `electron.app.{app.name}`.
 if (process.platform === 'win32') {
-  app.setAppUserModelId('gdevelop.ide');
+  app.setAppUserModelId('com.loneforgegames.engine');
 }
 
 // Single instance lock - prevents multiple Electron processes
@@ -210,6 +211,7 @@ function createNewWindow(windowArgs = args) {
     height: windowArgs.height || 600,
     x: windowArgs.x,
     y: windowArgs.y,
+    icon: path.join(__dirname, 'www', 'res', 'loneforge-symbol.png'),
     titleBarStyle: 'hidden',
     titleBarOverlay: {
       color: '#000000',
@@ -407,7 +409,8 @@ function createNewWindow(windowArgs = args) {
         overrideBrowserWindowOptions: {
           // Use hidden title bar with overlay controls, like the main window,
           // so that ToolbarTitlebar can provide safe margins for window controls.
-          titleBarStyle: 'hidden',
+          icon: path.join(__dirname, 'www', 'res', 'loneforge-symbol.png'),
+    titleBarStyle: 'hidden',
           titleBarOverlay: {
             color: '#000000',
             symbolColor: '#ffffff',
@@ -912,8 +915,11 @@ app.on('ready', async function() {
   // Track whether the current update check was triggered explicitly by the user,
   // so that errors are only surfaced to the user for manual checks.
   let isExplicitUpdateCheck = false;
+  // Enable only after configuring and testing a LoneForge release feed.
+  const releaseUpdateFeedConfigured = false;
 
   ipcMain.on('updates-check-and-download', (event, { explicit } = {}) => {
+    if (!releaseUpdateFeedConfigured) return;
     // This will immediately download an update, then install when the
     // app quits.
     isExplicitUpdateCheck = !!explicit;
@@ -925,6 +931,7 @@ app.on('ready', async function() {
   });
 
   ipcMain.on('updates-check', (event, { explicit } = {}) => {
+    if (!releaseUpdateFeedConfigured) return;
     isExplicitUpdateCheck = !!explicit;
     log.info('Starting check for updates (without auto-download)');
     autoUpdater.autoDownload = false;
@@ -934,6 +941,7 @@ app.on('ready', async function() {
   });
 
   ipcMain.on('updates-install-and-quit', () => {
+    if (!releaseUpdateFeedConfigured) return;
     autoUpdater.quitAndInstall();
   });
 

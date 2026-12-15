@@ -1,4 +1,5 @@
 // @flow
+import { getProjectFolderDisplayName } from '../Utils/LoneForgeBranding';
 import { type I18n as I18nType } from '@lingui/core';
 import { t } from '@lingui/macro';
 import * as React from 'react';
@@ -73,7 +74,10 @@ export class ProjectItemFolderTreeViewItemContent
   }
 
   getName(): string | React.Node {
-    return this.folder.getFolderName();
+    return getProjectFolderDisplayName(
+      this.props.kind.name,
+      this.folder.getFolderName()
+    );
   }
 
   getId(): string {

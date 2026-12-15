@@ -3,7 +3,7 @@
  * @see https://www.electron.build/configuration/configuration
  */
 const config = {
-  appId: 'com.gdevelop-app.ide',
+  appId: 'com.loneforgegames.engine',
   directories: {
     app: 'app',
     buildResources: 'build',
@@ -50,7 +50,8 @@ const config = {
       'Contents/Resources/app.asar.unpacked/node_modules/steamworks.js/dist/osx/steamworksjs.darwin-*.node',
   },
   win: {
-    executableName: 'GDevelop',
+    executableName: 'LoneForge Engine',
+    icon: 'build/loneforge.ico',
     target: [
       { target: 'nsis', arch: ['x64'] },
       { target: 'zip', arch: ['x64'] },
@@ -60,31 +61,9 @@ const config = {
     oneClick: false,
     allowToChangeInstallationDirectory: true,
   },
-  appx: {
-    publisherDisplayName: 'GDevelop game engine',
-    displayName: 'GDevelop',
-    publisher: 'CN=B13CB8D3-97AA-422C-A394-0EE51B9ACAD3',
-    identityName: 'GDevelopgameengine.GDevelop',
-    backgroundColor: '#524F9C',
-    languages: [
-      'EN-US',
-      'ZH-HANS',
-      'DE',
-      'IT',
-      'JA',
-      'PT-BR',
-      'RU',
-      'ES',
-      'FR',
-      'SL',
-    ],
-  },
   afterSign: 'scripts/electron-builder-after-sign.js',
-  publish: [
-    {
-      provider: 'github',
-    },
-  ],
+  // Private pre-release builds never publish or target an upstream feed.
+  publish: null,
 };
 
 if (process.env.GD_PORTABLE_BUILD === 'true') {

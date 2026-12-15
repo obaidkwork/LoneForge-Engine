@@ -1,4 +1,5 @@
 // @flow
+import { releaseUpdatesEnabled } from './Utils/LoneForgeEdition';
 import React from 'react';
 import MainFrame from './MainFrame';
 import Window from './Utils/Window';
@@ -30,10 +31,12 @@ import LocalLoginProvider from './LoginProvider/LocalLoginProvider';
 
 const gd: libGDevelop = global.gd;
 
-export const create = (authentication: Authentication): React.Node => {
+export const create = (authentication: ?Authentication): React.Node => {
   Window.setUpContextMenu();
-  const loginProvider = new LocalLoginProvider(authentication.auth);
-  authentication.setLoginProvider(loginProvider);
+  if (authentication) {
+    const loginProvider = new LocalLoginProvider(authentication.auth);
+    authentication.setLoginProvider(loginProvider);
+  }
 
   const appArguments = Window.getArguments();
   const isDev = Window.isDev();
@@ -41,7 +44,9 @@ export const create = (authentication: Authentication): React.Node => {
   return (
     <Providers
       authentication={authentication}
-      disableCheckForUpdates={!!appArguments['disable-update-check']}
+      disableCheckForUpdates={
+        !releaseUpdatesEnabled || !!appArguments['disable-update-check']
+      }
       makeEventsFunctionCodeWriter={makeLocalEventsFunctionCodeWriter}
       // $FlowFixMe[incompatible-type]
       // $FlowFixMe[incompatible-exact]

@@ -1,4 +1,5 @@
 // @flow
+import { applyLoneForgeBrandingDefaults } from '../Utils/LoneForgeBranding';
 import { t } from '@lingui/macro';
 import { type StorageProvider, type FileMetadata } from '../ProjectsStorage';
 import { getExample } from '../Utils/GDevelopServices/Example';
@@ -103,6 +104,7 @@ export const createNewEmptyProject = ({
   creationSource: NewProjectCreationSource,
 |}): NewProjectSource => {
   const project: gdProject = gd.ProjectHelper.createNewGDJSProject();
+  applyLoneForgeBrandingDefaults(project);
   // Projects loaded from a file get these folders when they don't have any.
   project.addDefaultEventsFunctionsExtensionsFolders();
 

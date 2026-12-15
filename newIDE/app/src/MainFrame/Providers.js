@@ -2,6 +2,11 @@
 import * as React from 'react';
 import DragAndDropContextProvider from '../UI/DragAndDrop/DragAndDropContextProvider';
 import AuthenticatedUserProvider from '../Profile/AuthenticatedUserProvider';
+import AuthenticatedUserContext, {
+  initialAuthenticatedUser,
+  authenticatedUserLoggedOutAttributes,
+} from '../Profile/AuthenticatedUserContext';
+import { hostedEditorServicesEnabled } from '../Utils/LoneForgeEdition';
 import { PublicProfileProvider } from '../Profile/PublicProfileContext';
 import Authentication from '../Utils/GDevelopServices/Authentication';
 import PreferencesProvider from './Preferences/PreferencesProvider';
@@ -49,7 +54,7 @@ import { LiveMcpServerProvider } from '../LiveMcpServer/LiveMcpServerContext';
 import ExtensionChangesToKeepProvider from '../AssetStore/ExtensionStore/ExtensionChangesToKeep/ExtensionChangesToKeepProvider';
 
 type Props = {|
-  authentication: Authentication,
+  authentication: ?Authentication,
   disableCheckForUpdates: boolean,
   makeEventsFunctionCodeWriter: EventsFunctionCodeWriterCallbacks => ?EventsFunctionCodeWriter,
   eventsFunctionsExtensionWriter: ?EventsFunctionsExtensionWriter,
@@ -58,6 +63,34 @@ type Props = {|
     i18n: I18nType,
   |}) => React.Node,
 |};
+
+const offlineUser = {
+  ...initialAuthenticatedUser,
+  ...authenticatedUserLoggedOutAttributes,
+};
+
+const EditorAccountProvider = ({ authentication, preferencesValues, children }) =>
+  authentication ? (
+    <AuthenticatedUserProvider
+      authentication={authentication}
+      preferencesValues={preferencesValues}
+    >
+      {children}
+    </AuthenticatedUserProvider>
+  ) : (
+    <AuthenticatedUserContext.Provider value={offlineUser}>
+      {children}
+    </AuthenticatedUserContext.Provider>
+  );
+
+const OfflineProvider = ({ children }) => <>{children}</>;
+const OptionalSubscriptionProvider = hostedEditorServicesEnabled ? SubscriptionProvider : OfflineProvider;
+const OptionalCreditsPackageStoreStateProvider = hostedEditorServicesEnabled ? CreditsPackageStoreStateProvider : OfflineProvider;
+const OptionalCourseStoreStateProvider = hostedEditorServicesEnabled ? CourseStoreStateProvider : OfflineProvider;
+const OptionalProductLicenseStoreStateProvider = hostedEditorServicesEnabled ? ProductLicenseStoreStateProvider : OfflineProvider;
+const OptionalMarketingPlansStoreStateProvider = hostedEditorServicesEnabled ? MarketingPlansStoreStateProvider : OfflineProvider;
+const OptionalAnnouncementsFeedStateProvider = hostedEditorServicesEnabled ? AnnouncementsFeedStateProvider : OfflineProvider;
+const OptionalAiRequestProvider = hostedEditorServicesEnabled ? AiRequestProvider : OfflineProvider;
 
 /**
  * Wrap the children with Drag and Drop, Material UI theme and i18n React providers,
@@ -81,12 +114,12 @@ const Providers = ({
                 <GDI18nProvider>
                   <FullThemeProvider>
                     <ErrorBoundary
-                      componentTitle={<Trans>GDevelop app</Trans>}
+                      componentTitle={<Trans>LoneForge Engine</Trans>}
                       scope="app"
                     >
                       <InAppTutorialProvider>
                         <AlertProvider>
-                          <AuthenticatedUserProvider
+                          <EditorAccountProvider
                             authentication={authentication}
                             preferencesValues={values}
                           >
@@ -105,7 +138,7 @@ const Providers = ({
                                       eventsFunctionsExtensionOpener
                                     }
                                   >
-                                    <SubscriptionProvider>
+                                    <OptionalSubscriptionProvider>
                                       <CommandsContextProvider>
                                         <AssetStoreNavigatorStateProvider>
                                           <AssetStoreStateProvider includeCommercialListings={false}>
@@ -113,10 +146,10 @@ const Providers = ({
                                               <ExampleStoreStateProvider>
                                                 <PrivateGameTemplateStoreStateProvider includeCommercialListings={false}>
                                                   <BundleStoreStateProvider includeCommercialListings={false}>
-                                                    <CreditsPackageStoreStateProvider>
-                                                      <CourseStoreStateProvider>
-                                                        <ProductLicenseStoreStateProvider>
-                                                          <MarketingPlansStoreStateProvider>
+                                                    <OptionalCreditsPackageStoreStateProvider>
+                                                      <OptionalCourseStoreStateProvider>
+                                                        <OptionalProductLicenseStoreStateProvider>
+                                                          <OptionalMarketingPlansStoreStateProvider>
                                                             <ExtensionStoreStateProvider
                                                               i18n={i18n}
                                                             >
@@ -127,10 +160,10 @@ const Providers = ({
                                                                   i18n={i18n}
                                                                 >
                                                                   <TutorialStateProvider>
-                                                                    <AnnouncementsFeedStateProvider>
+                                                                    <OptionalAnnouncementsFeedStateProvider>
                                                                       <PrivateAssetsAuthorizationProvider>
                                                                         <Resource3DPreviewProvider>
-                                                                          <AiRequestProvider>
+                                                                          <OptionalAiRequestProvider>
                                                                             <LiveMcpServerProvider>
                                                                               <ExtensionChangesToKeepProvider>
                                                                                 {children(
@@ -140,18 +173,18 @@ const Providers = ({
                                                                                 )}
                                                                               </ExtensionChangesToKeepProvider>
                                                                             </LiveMcpServerProvider>
-                                                                          </AiRequestProvider>
+                                                                          </OptionalAiRequestProvider>
                                                                         </Resource3DPreviewProvider>
                                                                       </PrivateAssetsAuthorizationProvider>
-                                                                    </AnnouncementsFeedStateProvider>
+                                                                    </OptionalAnnouncementsFeedStateProvider>
                                                                   </TutorialStateProvider>
                                                                 </ObjectStoreStateProvider>
                                                               </BehaviorStoreStateProvider>
                                                             </ExtensionStoreStateProvider>
-                                                          </MarketingPlansStoreStateProvider>
-                                                        </ProductLicenseStoreStateProvider>
-                                                      </CourseStoreStateProvider>
-                                                    </CreditsPackageStoreStateProvider>
+                                                          </OptionalMarketingPlansStoreStateProvider>
+                                                        </OptionalProductLicenseStoreStateProvider>
+                                                      </OptionalCourseStoreStateProvider>
+                                                    </OptionalCreditsPackageStoreStateProvider>
                                                   </BundleStoreStateProvider>
                                                 </PrivateGameTemplateStoreStateProvider>
                                               </ExampleStoreStateProvider>
@@ -159,12 +192,12 @@ const Providers = ({
                                           </AssetStoreStateProvider>
                                         </AssetStoreNavigatorStateProvider>
                                       </CommandsContextProvider>
-                                    </SubscriptionProvider>
+                                    </OptionalSubscriptionProvider>
                                   </EventsFunctionsExtensionsProvider>
                                 )}
                               </I18n>
                             </PublicProfileProvider>
-                          </AuthenticatedUserProvider>
+                          </EditorAccountProvider>
                         </AlertProvider>
                       </InAppTutorialProvider>
                     </ErrorBoundary>

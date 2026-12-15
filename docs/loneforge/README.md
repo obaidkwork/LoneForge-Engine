@@ -73,6 +73,14 @@ In the unpackaged Obaid-VM build, the native Asset Store imported GentleCatStudi
 
 With external requests blocked, the project reopened from Recents and the imported sprite was still listed. Native Preview started, and native HTML5 export retained the object and the byte-identical PNG. The exported game played from localhost and loaded the local sprite. This verifies one free sprite, not every catalog item. The production renderer output check and nine focused tests passed; no installer was built or released.
 
+## Editor branding and hosted-service cleanup
+
+The Windows app identity, window title, startup artwork, manifest, and Windows icon are branded LoneForge Engine. The project tree labels the built-in extension folder Community Extensions without changing the name stored in compatible project files. New blank games start without the legacy splash or watermark; existing projects retain their saved choices. Loading-screen background and progress controls remain local, without the subscription prompt. Upstream credits and legal notices are retained.
+
+The offline edition does not initialize the upstream account provider, analytics transport, preview crash uploads, or background credit, course, product-license, announcement and AI providers. Local tools remain available. The optional public catalog still uses its upstream public endpoints; this change is not a network sandbox for third-party game code. Automatic updates are disabled until a LoneForge feed can be configured and tested. About links to LoneForge Releases for manual access.
+
+On Obaid-VM, the unpackaged Electron build verified the native app name and window title, Preferences, About and credits, the community extension folder label, and the loading-screen settings for a scratch project. The CC0 Bronze Coin imported without sign-in. The project reopened, previewed and exported to HTML5 with external requests blocked. The monitored workflow did not attempt the targeted analytics, account, AI, or commercial listing endpoints. The production build check and 18 focused tests passed. Packaging, installer verification, and publication remain separate.
+
 ## Development direction
 
 1. **Baseline:** Pin a stable upstream tag, retain its tag and history locally, and verify a clean Windows baseline on Obaid-VM.

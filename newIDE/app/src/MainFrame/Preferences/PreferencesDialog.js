@@ -962,7 +962,7 @@ const PreferencesDialog = ({
                   setBlockPreviewAndExportOnDiagnosticErrors
                 ),
             },
-            {
+            ...(hostedEditorServicesEnabled ? [{
               id: 'preview-crash-reports',
               label: i18n._(t`Send crash reports during previews to GDevelop`),
               renderControl: () =>
@@ -973,7 +973,7 @@ const PreferencesDialog = ({
                       check ? 'exclude-javascript-code-events' : 'none'
                     )
                 ),
-            },
+            }] : []),
             {
               id: 'take-screenshot-on-preview',
               label: i18n._(

@@ -1,4 +1,5 @@
 // @flow
+import { hostedEditorServicesEnabled } from '../Utils/LoneForgeEdition';
 import * as React from 'react';
 import InAppTutorialContext from './InAppTutorialContext';
 import { setCurrentlyRunningInAppTutorial } from '../Utils/Analytics/EventSender';
@@ -143,6 +144,7 @@ const InAppTutorialProvider = (props: Props): React.Node => {
   React.useEffect(
     () => {
       const timeoutId = setTimeout(() => {
+        if (!hostedEditorServicesEnabled) return;
         console.info('Pre-fetching in-app tutorials...');
         loadInAppTutorials();
       }, IN_APP_TUTORIALS_FETCH_TIMEOUT);

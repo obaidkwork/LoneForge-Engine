@@ -1,4 +1,5 @@
 // @flow
+import { hostedEditorServicesEnabled } from '../LoneForgeEdition';
 import posthog from 'posthog-js';
 import { getUserUUID, resetUserUUID } from './UserUUID';
 import { type AuthenticatedUser } from '../../Profile/AuthenticatedUserContext';
@@ -165,7 +166,7 @@ const recordEvent = (
   metadata?: { [string]: any },
   appMetadata: { [string]: any } = getAppMetadata()
 ) => {
-  if (isDev) {
+  if (!hostedEditorServicesEnabled || isDev) {
     // Uncomment to inspect analytics in development.
     // console.log(`Should have sent analytics event "${name}"`, metadata);
     return;
@@ -236,7 +237,7 @@ const recordDailyAggregatedEvent = (
  * Used once at the beginning of the app to initialize the analytics.
  */
 export const installAnalyticsEvents = () => {
-  if (isDev) {
+  if (!hostedEditorServicesEnabled || isDev) {
     console.info('Development build - Analytics disabled');
     return;
   }
@@ -279,7 +280,7 @@ export const installAnalyticsEvents = () => {
 export const identifyUserForAnalytics = (
   authenticatedUser: AuthenticatedUser
 ) => {
-  if (isDev) {
+  if (!hostedEditorServicesEnabled || isDev) {
     console.info('Development build - Analytics disabled');
     return;
   }
@@ -359,7 +360,7 @@ export const aliasUserForAnalyticsAfterSignUp = (
   // $FlowFixMe[value-as-type]
   firebaseUser: FirebaseUser
 ) => {
-  if (isDev) {
+  if (!hostedEditorServicesEnabled || isDev) {
     console.info('Development build - Analytics disabled');
     return;
   }
@@ -380,7 +381,7 @@ export const aliasUserForAnalyticsAfterSignUp = (
 };
 
 export const onUserLogoutForAnalytics = () => {
-  if (isDev) {
+  if (!hostedEditorServicesEnabled || isDev) {
     console.info('Development build - Analytics disabled');
     return;
   }

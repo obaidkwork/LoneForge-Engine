@@ -1,4 +1,5 @@
 // @flow
+import { hostedEditorServicesEnabled } from '../Utils/LoneForgeEdition';
 import { t, Trans } from '@lingui/macro';
 import * as React from 'react';
 import SubscriptionChecker, {
@@ -71,6 +72,10 @@ export const LoadingScreenEditor = ({
   const subscriptionChecker = React.useRef<?SubscriptionCheckerInterface>(null);
   const authenticatedUser = React.useContext(AuthenticatedUserContext);
   const forceUpdate = useForceUpdate();
+  const showLegacyBrandingOptions =
+    hostedEditorServicesEnabled ||
+    loadingScreen.isGDevelopLogoShownDuringLoadingScreen() ||
+    watermark.isGDevelopWatermarkShown();
   const hasValidSubscription = hasValidSubscriptionPlan(
     authenticatedUser.subscription
   );
@@ -91,8 +96,10 @@ export const LoadingScreenEditor = ({
     <I18n>
       {({ i18n }) => (
         <ColumnStackLayout expand noMargin>
+          {showLegacyBrandingOptions && (
+            <>
           <Text size="section-title">
-            <Trans>Branding</Trans>
+            <Trans>Legacy branding</Trans>
           </Text>
           <ColumnStackLayout noMargin>
             <ResponsiveLineStackLayout noResponsiveLandscape noMargin>
@@ -100,7 +107,7 @@ export const LoadingScreenEditor = ({
                 <Checkbox
                   label={
                     <Trans>
-                      Display GDevelop logo at startup (in exported game)
+                      Display the legacy logo at startup (in the exported game)
                     </Trans>
                   }
                   checked={loadingScreen.isGDevelopLogoShownDuringLoadingScreen()}
@@ -123,7 +130,7 @@ export const LoadingScreenEditor = ({
               <Column expand noMargin justifyContent="center">
                 <SelectField
                   fullWidth
-                  floatingLabelText={<Trans>GDevelop logo style</Trans>}
+                  floatingLabelText={<Trans>Legacy logo style</Trans>}
                   value={loadingScreen.getGDevelopLogoStyle()}
                   onChange={(e, i, newGdevelopLogoStyle: string) => {
                     const currentGDevelopLogoStyle = loadingScreen.getGDevelopLogoStyle();
@@ -155,7 +162,7 @@ export const LoadingScreenEditor = ({
                 <Checkbox
                   label={
                     <Trans>
-                      Display GDevelop watermark after the game is loaded (in
+                      Display the legacy watermark after the game is loaded (in
                       exported game)
                     </Trans>
                   }
@@ -216,7 +223,7 @@ export const LoadingScreenEditor = ({
                 <SelectField
                   fullWidth
                   floatingLabelText={
-                    <Trans>GDevelop watermark placement</Trans>
+                    <Trans>Legacy watermark placement</Trans>
                   }
                   value={watermark.getPlacement()}
                   onChange={(e, i, newPlacement: string) => {
@@ -237,7 +244,7 @@ export const LoadingScreenEditor = ({
                 </SelectField>
               </Column>
             </ResponsiveLineStackLayout>
-            {!hasValidSubscription && (
+            {hostedEditorServicesEnabled && !hasValidSubscription && (
               <GetSubscriptionCard
                 subscriptionDialogOpeningReason="Disable GDevelop splash at startup"
                 recommendedPlanId="gdevelop_silver"
@@ -252,6 +259,8 @@ export const LoadingScreenEditor = ({
               </GetSubscriptionCard>
             )}
           </ColumnStackLayout>
+            </>
+          )}
           <Text size="section-title">
             <Trans>Loading screen</Trans>
           </Text>
@@ -549,11 +558,12 @@ export const LoadingScreenEditor = ({
             <AlertMessage kind="info">
               <Trans>
                 Progress bar fade in delay and duration will be applied to
-                GDevelop logo.
+                the legacy logo.
               </Trans>
             </AlertMessage>
           ) : null}
 
+          {hostedEditorServicesEnabled && (
           <SubscriptionChecker
             ref={subscriptionChecker}
             onChangeSubscription={onChangeSubscription}
@@ -562,6 +572,7 @@ export const LoadingScreenEditor = ({
             title={<Trans>Disable GDevelop splash at startup</Trans>}
             placementId="gdevelop-branding"
           />
+          )}
         </ColumnStackLayout>
       )}
     </I18n>

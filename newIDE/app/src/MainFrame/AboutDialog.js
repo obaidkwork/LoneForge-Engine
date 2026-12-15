@@ -1,4 +1,5 @@
 // @flow
+import { releaseUpdatesEnabled } from '../Utils/LoneForgeEdition';
 import { Trans } from '@lingui/macro';
 
 import React from 'react';
@@ -343,7 +344,21 @@ const AboutDialog = ({ onClose, updateStatus }: Props) => {
               <Text size="sub-title">
                 <Trans>Updates</Trans>
               </Text>
-              {!!electron && electronUpdateStatusString ? (
+              {!!electron && !releaseUpdatesEnabled ? (
+                <ColumnStackLayout noMargin>
+                  <Text>
+                    <Trans>Automatic updates are not configured for this build.</Trans>
+                  </Text>
+                  <FlatButton
+                    label={<Trans>LoneForge releases</Trans>}
+                    onClick={() =>
+                      Window.openExternalURL(
+                        'https://github.com/obaidkwork/LoneForge-Engine/releases'
+                      )
+                    }
+                  />
+                </ColumnStackLayout>
+              ) : !!electron && electronUpdateStatusString ? (
                 <ColumnStackLayout noMargin>
                   <Text>{electronUpdateStatusString}</Text>
                   <FlatButton

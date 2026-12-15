@@ -1,4 +1,5 @@
 // @flow
+import { hostedEditorServicesEnabled } from './Utils/LoneForgeEdition';
 
 import 'element-closest';
 // $FlowFixMe[missing-export]
@@ -62,7 +63,7 @@ class Bootstrapper extends Component<{}, State> {
     App: null,
   };
   // $FlowFixMe[missing-local-annot]
-  authentication = new Authentication();
+  authentication = hostedEditorServicesEnabled ? new Authentication() : null;
 
   componentDidMount() {
     installAnalyticsEvents();

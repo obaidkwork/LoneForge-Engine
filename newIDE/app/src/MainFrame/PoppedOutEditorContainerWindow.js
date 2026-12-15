@@ -114,7 +114,7 @@ const PoppedOutEditorContainerWindow = (props: Props): React.Node => {
   return (
     <WindowPortal
       key={`popout-${editorTab.id}`}
-      title={editorTab.label || 'GDevelop'}
+      title={editorTab.label || 'LoneForge Engine'}
       onClose={() => {
         props.onEditorTabClosing(editorTab);
         onClose(editorTab);

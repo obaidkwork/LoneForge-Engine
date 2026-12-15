@@ -1,4 +1,5 @@
 // @flow
+import { hostedEditorServicesEnabled } from '../../../Utils/LoneForgeEdition';
 
 import * as React from 'react';
 import { Trans } from '@lingui/macro';
@@ -190,6 +191,7 @@ const useCourses = (): {
 
   const fetchCourses = React.useCallback(
     async (): Promise<Array<Course>> => {
+      if (!hostedEditorServicesEnabled) return [];
       const fetchedCourses = await listCourses(getAuthorizationHeader, {
         userId,
       });
@@ -217,6 +219,7 @@ const useCourses = (): {
 
   const fetchCourseChapters = React.useCallback(
     async (courseId: string) => {
+      if (!hostedEditorServicesEnabled) return;
       try {
         console.info(
           `Fetching chapters for course ${courseId} for userId=${userId ||
@@ -541,7 +544,7 @@ const useCourses = (): {
   React.useEffect(
     () => {
       (async () => {
-        if (userStatus !== 'ready') {
+        if (!hostedEditorServicesEnabled || userStatus !== 'ready') {
           return;
         }
 
