@@ -118,3 +118,18 @@ Recent projects use landscape cards. To give a local project a custom cover,
 place a PNG of up to 2 MiB next to the project (e.g.,
 `MyGame.json.thumbnail.png` for `MyGame.json`). A project without a cover
 shows a theme-matched placeholder. The editor never uploads these images.
+
+### Windows UI review
+
+- Renderer source: 2a91c0d3f1ccd81392196b6821544529b86e3960.
+- 27 focused tests passed. Native Windows checks covered square Preview menus,
+  Switzer Light/Bold loading locally, blank-project setup without AI, the grey
+  scene default, filled Sprite/Tiled Sprite and event picker icons, and a custom
+  local project cover. Dark and Light layout checks retained draggable panels at
+  desktop and compact sizes.
+- The packaged x64 app passed offline Preview and HTML5 export using a scratch
+  project with a transparent sprite asset. The existing projects were untouched.
+- The first assisted Setup build crashed in an NSIS helper. A retry using the
+  standard wizard artwork, LoneForge Setup/uninstall icons, and the same packed
+  application passed scratch per-user install and clean uninstall. Setup SHA-256:
+  26be3ee2dbe33daa36ea8a34148f8b12f31f4013f31a96fc5457bf696f6a5d3a. This is an unsigned private review build, not a GitHub release.

@@ -60,8 +60,6 @@ const config = {
   nsis: {
     installerIcon: 'build/loneforge.ico',
     uninstallerIcon: 'build/loneforge.ico',
-    installerSidebar: 'build/loneforge-nsis-sidebar.bmp',
-    uninstallerSidebar: 'build/loneforge-nsis-sidebar.bmp',
     oneClick: false,
     allowToChangeInstallationDirectory: true,
   },
