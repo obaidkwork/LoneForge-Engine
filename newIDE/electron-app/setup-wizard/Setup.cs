@@ -23,7 +23,7 @@ internal sealed class Setup
 {
     private const string App = "LoneForge Engine";
     private const string EngineExe = App + ".exe";
-    private const string RegistryKey = @"Software\ed2dce47-7391-5be7-918a-a2e3e50368d9";
+    internal const string RegistryKey = @"Software\ed2dce47-7391-5be7-918a-a2e3e50368d9";
     private const int LaunchFromOriginalAccount = 20;
     private readonly Window window;
     private readonly bool machineChild;
@@ -80,8 +80,9 @@ internal sealed class Setup
                 try { window.DragMove(); } catch (InvalidOperationException) { }
         };
         Find<Button>("CloseButton").Click += delegate { Cancel(); };
+        Find<Button>("CancelButton").Click += delegate { Cancel(); };
         Find<Button>("Back").Click += delegate {
-            if (step == 0 || machineChild) Cancel(); else Show(0);
+            if (step == 1 && !machineChild) { machine = false; Show(0); }
         };
         Find<Button>("Next").Click += async delegate { await Next(); };
         Find<Button>("Browse").Click += delegate {
@@ -152,7 +153,7 @@ internal sealed class Setup
         }
     }
 
-    private static string CreatePrivateScratch(bool admin)
+    internal static string CreatePrivateScratch(bool admin)
     {
         // Elevated code only runs the embedded payload from a fresh Administrator/System
         // directory under Program Files. A non-elevated temp path is never reused by the worker.
@@ -205,7 +206,7 @@ internal sealed class Setup
         }
         window.FontFamily = light;
         foreach (var n in new[] { "Heading","StepCaption" }) Find<TextBlock>(n).FontFamily = bold;
-        foreach (var n in new[] { "Back","Next","Browse" }) Find<Button>(n).FontFamily = bold;
+        foreach (var n in new[] { "CancelButton","Back","Next","Browse" }) Find<Button>(n).FontFamily = bold;
     }
 
     private T Find<T>(string name) where T : FrameworkElement { return (T)window.FindName(name); }
@@ -249,8 +250,8 @@ internal sealed class Setup
         }
         Set("ScopePanel", value == 0); Set("FolderPanel", value == 1);
         Set("ProgressPanel", value == 2); Set("FinishPanel", value == 3);
-        Set("Success", value == 3); Set("Back", value < 2);
-        Find<Button>("Back").Content = value == 0 || machineChild ? "Cancel" : "Back";
+        Set("Success", value == 3); Set("CancelButton", value < 2); Set("Back", value == 1 && !machineChild);
+
         Find<Button>("Next").Content = new[] { "Next", "Install", "Installing…", "Finish" }[value];
         Find<Button>("Next").IsEnabled = value != 2;
         Find<Button>("CloseButton").IsEnabled = value != 2;
@@ -315,7 +316,7 @@ internal sealed class Setup
         Notice(message);
     }
 
-    private static string ReadLocation(bool machineScope)
+    internal static string ReadLocation(bool machineScope)
     {
         using (var root = RegistryKeyRoot(machineScope))
         using (var key = root.OpenSubKey(RegistryKey, false))
@@ -410,7 +411,7 @@ internal sealed class Setup
         Find<Border>("WorkBar").Width = width;
     }
 
-    private static bool BackendAlreadyOpen()
+    internal static bool BackendAlreadyOpen()
     {
         try { using (var existing = System.Threading.Mutex.OpenExisting("ed2dce47-7391-5be7-918a-a2e3e50368d9")) return true; }
         catch (System.Threading.WaitHandleCannotBeOpenedException) { return false; }
@@ -433,7 +434,10 @@ internal sealed class Setup
             await Task.Run(() => VerifyAndExtract(payload));
             Work("Copying and registering engine files…", target, 231);
             string scope = machine ? "/allusers" : "/currentuser";
-            var psi = new ProcessStartInfo(payload, "/S " + scope + " /D=" + target)
+            // NSIS resolves an existing parent to the final LoneForge Engine child.
+            // A fresh child does not exist yet and must not be passed as the parent.
+            var destination = Directory.Exists(target) ? target : Path.GetDirectoryName(target);
+            var psi = new ProcessStartInfo(payload, "/S " + scope + " /D=" + destination)
                 { UseShellExecute = false, CreateNoWindow = true, WorkingDirectory = temp };
             psi.EnvironmentVariables["LF_WIZARD_REPORT"] = "1";
             string report = Path.Combine(temp, "SetupResult.txt");

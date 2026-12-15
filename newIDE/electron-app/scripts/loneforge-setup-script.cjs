@@ -11,6 +11,7 @@ module.exports = function prepareLoneForgeSetup(templateDir, destination) {
   const read = file => fs.readFileSync(path.join(templateDir, file), 'utf8').replace(/\r\n/g, '\n');
   const write = (name, contents) => fs.writeFileSync(path.join(destination, name), contents);
   fs.mkdirSync(destination, { recursive: true });
+  const removal = require('./loneforge-removal-script.cjs')(read, destination, write, substitute);
   const assisted = read('assistedInstaller.nsh');
   // Stock NSIS reads a fixed-size block from a variable-length Shell buffer.
   // Registered paths and /D still take precedence. Do not dereference that buffer.
@@ -30,9 +31,14 @@ module.exports = function prepareLoneForgeSetup(templateDir, destination) {
 
   // A custom script does not receive electron-builder's pre-generated uninstaller.
   // Embed the same upstream Uninstall section and let NSIS write it at install time.
-  write('loneforge-payload.nsh', substitute(read('include/installer.nsh'),
+  let payload = substitute(read('include/installer.nsh'),
     'File "/oname=${UNINSTALL_FILENAME}" "${UNINSTALLER_OUT_FILE}"',
-    'WriteUninstaller "$INSTDIR\\${UNINSTALL_FILENAME}"'));
+    removal ? removal.installedFile : 'WriteUninstaller "$INSTDIR\\${UNINSTALL_FILENAME}"');
+  if (removal) {
+    const line = '  WriteRegStr SHELL_CONTEXT "${UNINSTALL_REGISTRY_KEY}" UninstallString \'"$2" $0\'';
+    payload = substitute(payload, line, removal.interactiveRegistration);
+  }
+  write('loneforge-payload.nsh', payload);
   let section = substitute(read('installSection.nsh'), '!include installer.nsh', '!include loneforge-payload.nsh');
   section = substitute(section, '!insertmacro addDesktopLink $keepShortcuts',
     '; Desktop shortcut is created only on the Finish page.');
@@ -81,6 +87,7 @@ module.exports = function prepareLoneForgeSetup(templateDir, destination) {
     '!define LF_MACHINE_ACL "' + Buffer.from(fs.readFileSync(path.join(__dirname, 'loneforge-machine-acl.ps1'), 'utf8'), 'utf16le').toString('base64') + '"',
     ...fontDefines,
     '!include "loneforge-setup.nsh"',
+    ...(removal ? [removal.setup] : []),
     '!insertmacro MUI_UNPAGE_CONFIRM',
     '!insertmacro MUI_UNPAGE_INSTFILES',
     '!insertmacro MUI_UNPAGE_FINISH',
@@ -105,7 +112,8 @@ module.exports = function prepareLoneForgeSetup(templateDir, destination) {
     '    !include "loneforge-install-section.nsh"',
   ].join('\n'));
   script = substitute(script, '!ifdef BUILD_UNINSTALLER\n  !include "uninstaller.nsh"\n!endif',
-    '!include "uninstaller.nsh"');
+    removal ? '!include "loneforge-uninstaller.nsh"' : '!include "uninstaller.nsh"');
+  if (removal) script = substitute(script, '!include "installUtil.nsh"', '!include "loneforge-install-util.nsh"');
   const file = path.join(destination, 'loneforge-installer.nsi');
   fs.writeFileSync(file, script);
   return file;

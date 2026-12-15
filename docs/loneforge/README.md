@@ -176,3 +176,13 @@ Private test builds may set `LF_SETUP_SWITZER_DIR` to a local directory containi
 The downloadable Windows test installer is the WPF shell in `newIDE/electron-app/setup-wizard`, not the internal NSIS payload. It implements the approved 666 × 368 four-step layout and bundles the byte-verified offline installer as a private resource. The backend still handles extraction, registration, upgrades, and uninstall. Run the local `scripts/build-loneforge-wizard.ps1` after producing the NSIS payload. For a private Switzer build pass `-SwitzerDirectory`; do not distribute the font files separately or publish an embedding without checking its terms.
 
 `Everyone on this PC` starts a separate Windows-elevated wizard only after the user selects it. The elevated process uses a private Administrators/System directory under Program Files for the verified backend, and the original unelevated launcher opens the editor after a successful finish if requested. Progress shows actual setup phases, not fabricated file-copy percentages. Finish offers a desktop shortcut and launching the editor. The installer still adds the normal Start menu shortcut under All apps; it does not pin the app or change Start policies.
+
+### Matched Windows uninstaller
+
+The installer offers Cancel on scope and destination, before it writes files. It cannot be closed mid-copy.
+
+Build the small Windows uninstall frontend with build-loneforge-wizard.ps1 -Uninstaller -Output <scratch>\LoneForge Uninstall.exe. For private test builds, use the same optional Switzer directory as Setup. Set LF_UNINSTALL_WIZARD to that executable and LF_PACKAGED_APP to the exact win-unpacked directory passed as electron-builder's prepackaged input. Then wrap the resulting NSIS payload with the normal WPF installer build. Keep Windows builds local to Obaid-VM.
+
+Windows Settings opens the themed Review, Uninstalling, and Finish screens. Cancel does not remove anything. The backend removes paths from the packaged app inventory, skips untracked files and preferences, and refuses redirected package directories. The quiet uninstall command remains separate for unattended upgrades.
+
+On Obaid-VM, the private per-user verification build passed both pre-install Cancel buttons, fresh install into a previously nonexistent LoneForge Engine folder, cancellation of the registered uninstall, and complete uninstall. The Windows Installed Apps entry and Start shortcut were removed; a scratch project inside the install tree, a neighboring project, and an AppData preference fixture retained their hashes. The all-users UAC and upgrade paths still require verification.

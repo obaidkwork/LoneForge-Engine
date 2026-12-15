@@ -132,6 +132,7 @@
       <Path x:Name="SuccessGlyph" Width="15" Height="15" Fill="#FBA02A" Stretch="Uniform" Margin="0,0,7,0"/><TextBlock Text="Installation complete" FontSize="12"/>
      </StackPanel>
      <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+      <Button x:Name="CancelButton" Style="{StaticResource Btn}" Content="Cancel" Margin="0,0,7,0" IsCancel="True"/>
       <Button x:Name="Back" Style="{StaticResource Btn}" Content="Back" Margin="0,0,7,0"/>
       <Button x:Name="Next" Style="{StaticResource Primary}" Content="Next" IsDefault="True"/>
      </StackPanel>
