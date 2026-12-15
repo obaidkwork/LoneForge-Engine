@@ -1,4 +1,5 @@
 // @flow
+import { isMultiplayerExtension } from '../../Utils/SinglePlayerProject';
 import * as React from 'react';
 import { type I18n as I18nType } from '@lingui/core';
 import { type FiltersState, useFilters } from '../../UI/Search/FiltersChooser';
@@ -117,6 +118,7 @@ export const ExtensionStoreStateProvider = ({
 
           const translatedExtensionShortHeadersByName = {};
           headers.forEach(extensionShortHeader => {
+            if (isMultiplayerExtension(extensionShortHeader.name)) return;
             const translatedExtensionShortHeader: ExtensionShortHeader = {
               ...extensionShortHeader,
               fullName: i18n._(extensionShortHeader.fullName),

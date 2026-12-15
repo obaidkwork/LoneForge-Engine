@@ -1,4 +1,5 @@
 // @flow
+import { assertSinglePlayerProject } from '../../Utils/SinglePlayerProject';
 import { type I18n as I18nType } from '@lingui/core';
 import optionalRequire from '../../Utils/OptionalRequire';
 import { localHTML5ExportPipeline } from '../LocalExporters/LocalHTML5Export';
@@ -39,6 +40,7 @@ export const exportLocalHtml5Headless = async ({
   i18n,
   outputDir,
 }: Options): Promise<Result> => {
+  assertSinglePlayerProject(project);
   const resolvedOutputDir = outputDir || resolveHtml5OutputDir(project);
   project.setLastCompilationDirectory(resolvedOutputDir);
 

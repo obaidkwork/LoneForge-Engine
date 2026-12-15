@@ -1,4 +1,5 @@
 // @flow
+import { assertSinglePlayerProject } from '../Utils/SinglePlayerProject';
 import * as React from 'react';
 import {
   type PreviewDebuggerServer,
@@ -707,6 +708,7 @@ export const runGameplayTests = async ({
   previewDebuggerServer: PreviewDebuggerServer,
   options: GameplayTestRunOptions,
 |}): Promise<Array<GameplayTestResult>> => {
+  assertSinglePlayerProject(project);
   const runPromise = lastRunPromise.then(
     async (): Promise<Array<GameplayTestResult>> => {
       const results: Array<GameplayTestResult> = [];

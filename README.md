@@ -14,7 +14,7 @@ On Windows, the editor uses **Export** instead of Share. It offers HTML5 plus El
 
 - Preserve the upstream editor layout, tabs, and panel drag/docking.
 - Apply the LoneForge identity and two English-only UI themes: Graphite + Amber **Dark** and warm-white + Amber **Light**. Both share square corners, refreshed outline icons, and thin visual insets on docked panels.
-- Make local creation, editing, preview, and local exports work without sign-in or subscription. Remove multiplayer and hosted-only features; an optional community library may stay online for compatible, appropriately licensed content.
+- Make local creation, editing, preview, and local exports work without sign-in or subscription. Keep built-in multiplayer disabled and remove remaining hosted-only features. The community library can stay online for compatible, appropriately licensed content.
 - Keep LoneForge changes separated so stable upstream versions can be integrated and tested on Obaid-VM before publishing.
 
 See [LoneForge documentation](docs/loneforge/README.md) and the [upstream sync guide](docs/loneforge/upstream.md). When a Windows build is validated and published, it will appear in [GitHub Releases](https://github.com/obaidkwork/LoneForge-Engine/releases).

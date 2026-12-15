@@ -1,4 +1,5 @@
 // @flow
+import { isMultiplayerExtension } from '../../Utils/SinglePlayerProject';
 import { type I18n as I18nType } from '@lingui/core';
 import * as React from 'react';
 import { showErrorBox } from '../../UI/Messages/MessageBox';
@@ -74,7 +75,9 @@ export const ensureExtensionsRegistryLoaded = async (extensionShortHeadersByName
 
   const freshHeadersByName: { [name: string]: ExtensionShortHeader } = {};
   extensionsRegistry.headers.forEach(header => {
-    freshHeadersByName[header.name] = header;
+    if (!isMultiplayerExtension(header.name)) {
+      freshHeadersByName[header.name] = header;
+    }
   });
   return freshHeadersByName;
 };

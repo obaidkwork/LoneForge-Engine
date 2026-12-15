@@ -1,4 +1,5 @@
 // @flow
+import { isMultiplayerExtension } from '../Utils/SinglePlayerProject';
 import VersionMetadata from './VersionMetadata';
 import semverGreaterThan from 'semver/functions/gt';
 
@@ -19,6 +20,7 @@ export const shouldHideExtension = (
   project: gdProject,
   extension: gdPlatformExtension
 ): boolean => {
+  if (isMultiplayerExtension(extension.getName())) return true;
   const initialGDVersion = project.getInitialGDVersion();
   return (
     !!initialGDVersion &&

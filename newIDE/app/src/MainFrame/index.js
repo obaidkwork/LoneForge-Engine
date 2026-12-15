@@ -1,4 +1,5 @@
 // @flow
+import { getUsedMultiplayerExtensions } from '../Utils/SinglePlayerProject';
 import { hostedEditorServicesEnabled } from '../Utils/LoneForgeEdition';
 import { onOpenWithPicker as pickLocalProject } from '../ProjectsStorage/LocalFileStorageProvider/LocalProjectOpener';
 import {
@@ -283,7 +284,6 @@ import DiagnosticReportDialog from '../ExportAndShare/DiagnosticReportDialog';
 import MemoryTrackedRegistryDialog from './MemoryTrackedRegistryDialog';
 import { scanProjectForValidationErrors } from '../Utils/EventsValidationScanner';
 import useSaveReminder from './UseSaveReminder';
-import { useMultiplayerLobbyConfigurator } from './UseMultiplayerLobbyConfigurator';
 import { useAuthenticatedPlayer } from './UseAuthenticatedPlayer';
 import ListIcon from '../UI/ListIcon';
 import { type ObjectWithContext } from '../ObjectsList/EnumerateObjects';
@@ -592,6 +592,18 @@ const MainFrame = (props: Props): React.MixedElement => {
     setMemoryTrackedRegistryDialogOpen,
   ] = React.useState<boolean>(false);
 
+  const blockUnsupportedMultiplayer = React.useCallback(
+    async (project: gdProject): Promise<boolean> => {
+      if (!getUsedMultiplayerExtensions(project).length) return false;
+      await showAlert({
+        title: t`Multiplayer isn't supported in LoneForge`,
+        message: t`This project uses Multiplayer or P2P. Remove those events and behaviors before running or exporting it in LoneForge. You can still open and edit the project.`,
+      });
+      return true;
+    },
+    [showAlert]
+  );
+
   /**
    * Checks for diagnostic errors in the project if blocking is enabled.
    * Returns true if there are errors and the action should be blocked.
@@ -601,12 +613,9 @@ const MainFrame = (props: Props): React.MixedElement => {
       project: ?gdProject,
       actionType: 'preview' | 'export'
     ): Promise<boolean> => {
-      if (
-        !project ||
-        !preferences.getBlockPreviewAndExportOnDiagnosticErrors()
-      ) {
-        return false;
-      }
+      if (!project) return false;
+      if (await blockUnsupportedMultiplayer(project)) return true;
+      if (!preferences.getBlockPreviewAndExportOnDiagnosticErrors()) return false;
 
       try {
         const validationErrors = scanProjectForValidationErrors(project);
@@ -635,7 +644,7 @@ const MainFrame = (props: Props): React.MixedElement => {
 
       return false;
     },
-    [preferences, showConfirmation, setDiagnosticReportDialogOpen]
+    [blockUnsupportedMultiplayer, preferences, showConfirmation, setDiagnosticReportDialogOpen]
   );
   const [previewState, setPreviewState] = React.useState(initialPreviewState);
   const commandPaletteRef = React.useRef((null: ?CommandPaletteInterface));
@@ -675,9 +684,6 @@ const MainFrame = (props: Props): React.MixedElement => {
     openLeaderboardReplacerDialogIfNeeded,
     renderLeaderboardReplacerDialog,
   } = useLeaderboardReplacer();
-  const {
-    configureMultiplayerLobbiesIfNeeded,
-  } = useMultiplayerLobbyConfigurator();
   const eventsFunctionsExtensionsState = React.useContext(
     EventsFunctionsExtensionsContext
   );
@@ -1779,9 +1785,9 @@ const MainFrame = (props: Props): React.MixedElement => {
         }));
       }
       closeNewProjectDialog();
-      // Replace leaderboards and configure multiplayer lobbies if needed.
-      openLeaderboardReplacerDialogIfNeeded(project, oldProjectId);
-      configureMultiplayerLobbiesIfNeeded(project, oldProjectId);
+      if (hostedEditorServicesEnabled) {
+        openLeaderboardReplacerDialogIfNeeded(project, oldProjectId);
+      }
       options.openAllScenes
         ? openAllScenes({
             currentProject: project,
@@ -2107,7 +2113,7 @@ const MainFrame = (props: Props): React.MixedElement => {
   const runGameplayTestFromUi = React.useCallback(
     async (scope: GameplayTestScope, testName: string) => {
       const { currentProject } = state;
-      if (!currentProject) return;
+      if (!currentProject || (await blockUnsupportedMultiplayer(currentProject))) return;
 
       try {
         await runProjectGameplayTests({
@@ -2119,13 +2125,13 @@ const MainFrame = (props: Props): React.MixedElement => {
         console.error('Error while running the gameplay test:', error);
       }
     },
-    [state]
+    [state, blockUnsupportedMultiplayer]
   );
 
   const runAllGameplayTestsFromUi = React.useCallback(
     async () => {
       const { currentProject } = state;
-      if (!currentProject) return;
+      if (!currentProject || (await blockUnsupportedMultiplayer(currentProject))) return;
 
       // Run the tests of the project, then the tests of every extension.
       const tests: Array<GameplayTestToRun> = [];
@@ -2164,7 +2170,7 @@ const MainFrame = (props: Props): React.MixedElement => {
         console.error('Error while running the gameplay tests:', error);
       }
     },
-    [state]
+    [state, blockUnsupportedMultiplayer]
   );
 
   /** Resolves to true once removed, false if the user did not confirm. */

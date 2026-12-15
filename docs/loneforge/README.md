@@ -39,7 +39,15 @@ Export now opens the local HTML5, Electron source, and Cordova source options di
 
 In a final account-free, network-blocked Windows run, the Projects and Community Assets entry points remained available, while the main hosted controls were absent. The scratch project saved, reopened from Recents after a normal window close, and ran in Preview. The desktop shell persists pending preferences and recent projects when the window closes. The Export dialog generated HTML5, an Electron source package, and a Cordova source package; HTML5 played from localhost. The focused regression suite passed 14 tests. No installer or release was produced.
 
-This pass leaves upstream service implementations in source to simplify future merges. Multiplayer, deeper service removal, and catalog download/import verification remain separate.
+This pass leaves upstream service implementations in source to simplify future merges. Deeper service removal and catalog download/import verification remain separate.
+
+## Single-player compatibility
+
+LoneForge leaves the upstream Multiplayer and P2P definitions readable so older projects can open without losing their existing events or behaviors. Those features are hidden from new authoring and excluded from matching community extension entries. Copying an example no longer configures hosted lobbies.
+
+Preview, gameplay tests, and export refuse to run projects that still use either built-in extension. Remove the multiplayer events and behaviors from a copy before running it in LoneForge. This is a feature restriction, not a network sandbox for arbitrary game scripts or community add-ons.
+
+On Obaid-VM, the offline scratch project still saved, reopened, previewed, and exported to HTML5, Electron source, and Cordova source. A legacy copy containing Multiplayer and P2P actions opened in the Event Sheet. Preview and Export showed the single-player warning and left the file unchanged. The HTML5 export played from localhost.
 
 ## Development direction
 
