@@ -159,3 +159,15 @@ Renderer and app source: 4ccb10a9934398b04f2eaef07ff46c9a0b697169.
   The upgraded editor passed Preview and offline HTML5 export.
   Setup SHA-256: 7e49f8cfba1f9e07392ce44445ed3c61cfc61852430ed19cf5654feb17f5633e
   Private installer ZIP SHA-256: 72e59a91e089c6e86dace3bc1559be2f229252eb2d7d75a6b384ef27ddd4bcfb
+
+## Windows setup wizard
+
+The assisted Windows setup is a graphite and amber wizard. It starts without elevation. Selecting **Everyone on this PC** from a non-elevated process immediately opens Windows UAC; cancelling returns to the scope page with **Just me** selected. All-user installations require a local, administrator-controlled NTFS folder. The default is under Program Files; the current-user default is under that user's local Programs folder.
+
+Choose an existing parent folder. The destination preview appends `LoneForge Engine` exactly once. Setup does not install over unrelated nonempty folders or follow junctions and symbolic links. An upgrade keeps a registered folder named `LoneForge Engine`.
+
+Finish offers independent controls for the desktop shortcut, Start pin help, and launching the app. Only launch defaults to selected. The current unpackaged Win32 build explains how to pin from Windows Start instead of modifying Start policy or using unsupported shell verbs. The editor is launched through the original Windows shell, not with installer elevation.
+
+The existing payload, app identity, Start menu entry, and upgrade and uninstall registry formats remain unchanged. The Windows build customizes the pinned electron-builder templates at build time; unsupported template changes stop the build for review. There is no cloud build or automatic release publication.
+
+Private test builds may set `LF_SETUP_SWITZER_DIR` to a local directory containing the approved `Switzer-Light.otf`, `Switzer-Bold.otf`, and `FFL.txt`. Setup registers these fonts privately for the life of its process and does not install them system-wide. The repository does not distribute font files. Without the local fonts, setup uses Segoe UI. Check the Switzer license before publishing any installer that embeds it.

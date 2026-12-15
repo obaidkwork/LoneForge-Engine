@@ -76,6 +76,25 @@ const config = {
   publish: null,
 };
 
+if (process.platform === 'win32') {
+  const fs = require('node:fs');
+  const os = require('node:os');
+  const path = require('node:path');
+  const prepareLoneForgeSetup = require('./scripts/loneforge-setup-script.cjs');
+  const templates = path.join(
+    path.dirname(require.resolve('app-builder-lib/package.json')),
+    'templates', 'nsis'
+  );
+  config.nsis.script = prepareLoneForgeSetup(
+    templates,
+    fs.mkdtempSync(path.join(os.tmpdir(), 'loneforge-nsis-'))
+  );
+  config.nsis.allowElevation = true;
+  // Keep the shortcut registered for uninstall, but create it only at Finish.
+  config.nsis.createDesktopShortcut = true;
+  config.nsis.installerLanguages = ['en_US'];
+}
+
 if (process.env.GD_PORTABLE_BUILD === 'true') {
   config.mac.identity = null;
   config.mac.hardenedRuntime = false;
