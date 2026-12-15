@@ -153,3 +153,9 @@ Renderer and app source: 4ccb10a9934398b04f2eaef07ff46c9a0b697169.
   rejection of uppercase confirmation, cancellation and retyping, complete
   removal of a scratch game folder and its cover, and an untouched neighbor.
   Six filesystem cases included changed identity and links to other folders.
+- Windows x64 Setup passed a clean install and an in-place upgrade from the
+  previous UI Review ZIP. Both produced the correct Start menu shortcut icon
+  using the supplied LoneForge artwork; both scratch installs were uninstalled.
+  The upgraded editor passed Preview and offline HTML5 export.
+  Setup SHA-256: 7e49f8cfba1f9e07392ce44445ed3c61cfc61852430ed19cf5654feb17f5633e
+  Private installer ZIP SHA-256: 72e59a91e089c6e86dace3bc1559be2f229252eb2d7d75a6b384ef27ddd4bcfb
