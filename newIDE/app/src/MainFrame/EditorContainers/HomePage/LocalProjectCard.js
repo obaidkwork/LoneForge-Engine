@@ -21,6 +21,7 @@ type Props = {|
 export default function LocalProjectCard({ file, onOpen, onRemove }: Props): React.Node {
   const { fileIdentifier, name } = file;
   const displayName = name || (path ? path.basename(fileIdentifier) : fileIdentifier);
+  const nameId = React.useId();
   const [cover, setCover] = React.useState<?string>(null);
 
   React.useEffect(() => {
@@ -58,7 +59,7 @@ export default function LocalProjectCard({ file, onOpen, onRemove }: Props): Rea
           )}
         </span>
         <span className="loneforge-project-caption">
-          <strong className="loneforge-project-name">
+          <strong id={nameId} className="loneforge-project-name">
             {displayName}
           </strong>
           <span className="loneforge-project-path" title={fileIdentifier}>
@@ -69,9 +70,14 @@ export default function LocalProjectCard({ file, onOpen, onRemove }: Props): Rea
       <div className="loneforge-project-remove">
         <I18n>
           {({ i18n }) => {
-            const label = t`Remove ${displayName} from Recents`;
+            const label = t`Remove from Recents`;
             return (
-              <IconButton aria-label={i18n._(label)} tooltip={label} onClick={onRemove}>
+              <IconButton
+                aria-label={i18n._(label)}
+                aria-describedby={nameId}
+                tooltip={label}
+                onClick={onRemove}
+              >
                 <Trash fontSize="small" />
               </IconButton>
             );

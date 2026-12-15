@@ -63,6 +63,7 @@ type Props = {|
   tooltip?: MessageDescriptor,
   acceleratorString?: string,
   'aria-label'?: string,
+  'aria-describedby'?: string,
 
   disableRipple?: boolean,
   disableFocusRipple?: boolean,
