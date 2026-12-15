@@ -1,0 +1,16 @@
+/* Optional official Switzer binaries are provisioned locally, not vendored. */
+@font-face {
+  font-family: 'LoneForge Switzer';
+  src: local('Switzer Light'), local('Switzer-Light'), url('./loneforge-fonts/Switzer-Light.woff2') format('woff2');
+  font-weight: 100 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'LoneForge Switzer';
+  src: local('Switzer Bold'), local('Switzer-Bold'), url('./loneforge-fonts/Switzer-Bold.woff2') format('woff2');
+  font-weight: 600 900;
+  font-style: normal;
+  font-display: swap;
+}

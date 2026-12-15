@@ -72,6 +72,7 @@ import {
 } from './ApplyVariableChange';
 import {
   addDefaultLightToAllLayers,
+  applyLoneForgeSceneDefaults,
   addDefaultLightToLayer,
 } from '../ProjectCreation/CreateProject';
 import { retryIfFailed } from '../Utils/RetryIfFailed';
@@ -8630,6 +8631,7 @@ const createScene: EditorFunction = {
 
     const scenesCount = project.getLayoutsCount();
     const scene = project.insertNewLayout(scene_name, scenesCount);
+    applyLoneForgeSceneDefaults(scene);
     if (include_ui_layer) {
       scene.insertNewLayer('UI', scene.getLayersCount());
     }

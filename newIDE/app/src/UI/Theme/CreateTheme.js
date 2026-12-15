@@ -293,11 +293,13 @@ export function getMuiOverrides({
     },
     MuiMenu: {
       paper: {
+        borderRadius: 0,
         backgroundColor: alternateCanvasLightBackgroundColor,
       },
     },
     MuiAutocomplete: {
       paper: {
+        borderRadius: 0,
         backgroundColor: alternateCanvasBackgroundColor,
       },
       option: {
@@ -591,7 +593,9 @@ export function createGdevelopTheme({
         },
       },
       closableTabs: {
-        fontFamily: styles['GdevelopModernFontFamily'],
+        fontFamily: rootClassNameIdentifier.startsWith('LoneForge')
+          ? 'var(--loneforge-font-family)'
+          : styles['GdevelopModernFontFamily'],
         backgroundColor: styles['ThemeClosableTabsDefaultBackgroundColor'],
         textColor: styles['ThemeClosableTabsDefaultColor'],
         selectedBackgroundColor:
@@ -717,7 +721,9 @@ export function createGdevelopTheme({
     muiThemeOptions: {
       shape: { borderRadius: 0 },
       typography: {
-        fontFamily: styles['GdevelopModernFontFamily'],
+        fontFamily: rootClassNameIdentifier.startsWith('LoneForge')
+          ? 'var(--loneforge-font-family)'
+          : styles['GdevelopModernFontFamily'],
       },
       palette: {
         type: paletteType,

@@ -12,6 +12,8 @@ import {
   rememberLastUsedDialogDirectory,
 } from '../../Utils/FileSystem';
 import FlatButton from '../FlatButton';
+import Folder from '../CustomSvgIcons/Folder';
+import './LocalFolderPicker.css';
 const electron = optionalRequire('electron');
 const remote = optionalRequire('@electron/remote');
 const dialog = remote ? remote.dialog : null;
@@ -54,6 +56,7 @@ const LocalFolderPicker = ({
   // is typing in the text field. This allows typing a "/" without the
   // formatting kicking in.
   const [textValue, setTextValue] = React.useState(value);
+  React.useEffect(() => setTextValue(value), [value]);
   const onChooseFolder = async ({ title, message }: TitleAndMessage) => {
     if (!dialog || !electron) return;
 
@@ -62,7 +65,7 @@ const LocalFolderPicker = ({
       title,
       properties: ['openDirectory', 'createDirectory'],
       message,
-      defaultPath: defaultPath || getLastUsedDialogDirectory(),
+      defaultPath: textValue || defaultPath || getLastUsedDialogDirectory(),
     });
 
     if (!filePaths || !filePaths.length) return;
@@ -102,6 +105,7 @@ const LocalFolderPicker = ({
         const titleAndMessage = getTitleAndMessage(i18n);
         return (
           <div
+            className={type === 'create-game' ? 'loneforge-project-folder-row' : undefined}
             style={{
               ...styles.container,
               width: fullWidth ? '100%' : undefined,
@@ -109,6 +113,8 @@ const LocalFolderPicker = ({
           >
             {/* $FlowFixMe[incompatible-type] */}
             <TextField
+              id={type === 'create-game' ? 'new-project-folder' : undefined}
+              floatingLabelText={type === 'create-game' ? <Trans>Project folder</Trans> : undefined}
               margin="dense"
               style={styles.textField}
               type="text"
@@ -119,8 +125,9 @@ const LocalFolderPicker = ({
             />
             <FlatButton
               label={<Trans>Choose folder</Trans>}
-              // $FlowFixMe[incompatible-type]
-              style={styles.button}
+              leftIcon={<Folder fontSize="small" />}
+              size={type === 'create-game' ? 'medium' : undefined}
+              style={type === 'create-game' ? undefined : styles.button}
               onClick={() => onChooseFolder(titleAndMessage)}
             />
           </div>

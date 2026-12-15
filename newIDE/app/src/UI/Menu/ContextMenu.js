@@ -178,7 +178,12 @@ const ElectronContextMenu = React.forwardRef<
   return null;
 });
 
-const ContextMenu = electron ? ElectronContextMenu : MaterialUIContextMenu;
+// Use the renderer's ThemeProvider for Windows app menus. Native system
+// menus and OS file dialogs are still owned and painted by Windows.
+const ContextMenu =
+  electron && process.platform !== 'win32'
+    ? ElectronContextMenu
+    : MaterialUIContextMenu;
 
 export default (React.forwardRef<ContextMenuWrapperProps, ContextMenuInterface>(
   (props, ref) => {

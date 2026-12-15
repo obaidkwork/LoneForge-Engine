@@ -72,6 +72,7 @@ import { isNativeMobileApp } from '../Utils/Platform';
 import { AskAiStandAloneForm } from '../AiGeneration/AskAiStandAloneForm';
 import { type OpenAskAiOptions } from '../AiGeneration/Utils';
 import { AiRequestContext } from '../AiGeneration/AiRequestContext';
+import { hostedEditorServicesEnabled } from '../Utils/LoneForgeEdition';
 
 const electron = optionalRequire('electron');
 const remote = optionalRequire('@electron/remote');
@@ -239,6 +240,7 @@ const NewProjectSetupDialog = ({
     !!limits.capabilities.classrooms &&
     limits.capabilities.classrooms.hideAskAi;
   const isAskAiStandAloneFormHidden =
+    !hostedEditorServicesEnabled ||
     isAskAiHiddenByClassroom ||
     !!values.hiddenAskAiStandAloneForms[
       ASK_AI_STANDALONE_FORM_DISMISSABLE_IDENTIFIER
@@ -676,29 +678,31 @@ const NewProjectSetupDialog = ({
             )}
             {isOnHomePage && (
               <ColumnStackLayout noMargin>
-                <AskAiStandAloneForm
-                  i18n={i18n}
-                  project={project}
-                  resourceManagementProps={resourceManagementProps}
-                  fileMetadata={fileMetadata}
-                  storageProvider={storageProvider}
-                  onCreateProjectFromExample={onCreateFromExample}
-                  onCreateEmptyProject={onCreateEmptyProject}
-                  onOpenLayout={onOpenLayout}
-                  onWillInstallExtension={onWillInstallExtension}
-                  onExtensionInstalled={onExtensionInstalled}
-                  onCloseAskAi={onCloseAskAi}
-                  onOpenAskAi={onOpenAskAi}
-                  onCloseDialog={onClose}
-                  closeProject={closeProject}
-                  dismissableIdentifier={
-                    ASK_AI_STANDALONE_FORM_DISMISSABLE_IDENTIFIER
-                  }
-                />
+                {!isAskAiStandAloneFormHidden && (
+                  <AskAiStandAloneForm
+                    i18n={i18n}
+                    project={project}
+                    resourceManagementProps={resourceManagementProps}
+                    fileMetadata={fileMetadata}
+                    storageProvider={storageProvider}
+                    onCreateProjectFromExample={onCreateFromExample}
+                    onCreateEmptyProject={onCreateEmptyProject}
+                    onOpenLayout={onOpenLayout}
+                    onWillInstallExtension={onWillInstallExtension}
+                    onExtensionInstalled={onExtensionInstalled}
+                    onCloseAskAi={onCloseAskAi}
+                    onOpenAskAi={onOpenAskAi}
+                    onCloseDialog={onClose}
+                    closeProject={closeProject}
+                    dismissableIdentifier={
+                      ASK_AI_STANDALONE_FORM_DISMISSABLE_IDENTIFIER
+                    }
+                  />
+                )}
                 <Line noMargin alignItems="center">
                   <Text size="block-title" noMargin>
                     {isAskAiStandAloneFormHidden ? (
-                      <Trans>Start from a template</Trans>
+                      <Trans>Blank project and templates</Trans>
                     ) : (
                       <Trans>Continue with Human Intelligence</Trans>
                     )}
@@ -749,8 +753,7 @@ const NewProjectSetupDialog = ({
                       <EmptyMessage>
                         <Text>
                           <Trans>
-                            Get back online to browse the huge library of free
-                            and premium examples.
+                            Connect to the internet to browse community templates.
                           </Trans>
                         </Text>
                       </EmptyMessage>

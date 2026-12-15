@@ -1,4 +1,5 @@
 // @flow
+import { getObjectTypeGlyphSrc } from '../UI/LoneForgeGlyphs';
 import * as React from 'react';
 import { type ObjectShortHeader } from '../Utils/GDevelopServices/Extension';
 import { isCompatibleWithGDevelopVersion } from '../Utils/Extension/ExtensionCompatibilityChecker.js';
@@ -114,7 +115,10 @@ export const ObjectListItem = ({
       >
         <LineStackLayout>
           <ListIcon
-            src={objectShortHeader.previewIconUrl}
+            src={getObjectTypeGlyphSrc(
+              objectShortHeader.type,
+              objectShortHeader.previewIconUrl
+            )}
             iconSize={32}
             padding={4}
             useExactIconSize

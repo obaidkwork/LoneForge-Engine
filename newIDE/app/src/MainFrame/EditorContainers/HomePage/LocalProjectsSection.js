@@ -8,14 +8,13 @@ import {
 import Text from '../../../UI/Text';
 import RaisedButton from '../../../UI/RaisedButton';
 import FlatButton from '../../../UI/FlatButton';
-import { List, ListItem } from '../../../UI/List';
 import Add from '../../../UI/CustomSvgIcons/Add';
 import Folder from '../../../UI/CustomSvgIcons/Folder';
-import File from '../../../UI/CustomSvgIcons/File';
 import PreferencesContext from '../../Preferences/PreferencesContext';
 import { type FileMetadataAndStorageProviderName } from '../../../ProjectsStorage';
 import { getLocalRecentProjects } from '../../../ProjectCreation/LocalProjectDefaults';
 import SectionContainer, { SectionRow } from './SectionContainer';
+import LocalProjectCard from './LocalProjectCard';
 
 type Props = {|
   canOpen: boolean,
@@ -59,20 +58,15 @@ export default function LocalProjectsSection({
             </ResponsiveLineStackLayout>
           </ResponsiveLineStackLayout>
           {projects.length ? (
-            <List>
+            <ul className="loneforge-project-cards">
               {projects.map(project => (
-                <ListItem
+                <LocalProjectCard
                   key={project.fileMetadata.fileIdentifier}
-                  leftIcon={<File fontSize="small" />}
-                  primaryText={
-                    project.fileMetadata.name ||
-                    project.fileMetadata.fileIdentifier
-                  }
-                  secondaryText={project.fileMetadata.fileIdentifier}
-                  onClick={() => onOpenProject(project)}
+                  file={project.fileMetadata}
+                  onOpen={() => onOpenProject(project)}
                 />
               ))}
-            </List>
+            </ul>
           ) : (
             <Text color="secondary" noMargin>
               <Trans>No recent projects yet.</Trans>

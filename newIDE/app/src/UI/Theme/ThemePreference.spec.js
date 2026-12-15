@@ -9,6 +9,9 @@ describe('LoneForge themes', () => {
     for (const themeName of ['Dark', 'Light']) {
       const { muiTheme, gdevelopTheme } = getFullTheme({ themeName, language: 'en', isMobile: false });
       expect(muiTheme.shape.borderRadius).toBe(0);
+      expect(muiTheme.overrides.MuiMenu.paper.borderRadius).toBe(0);
+      expect(muiTheme.overrides.MuiAutocomplete.paper.borderRadius).toBe(0);
+      expect(muiTheme.typography.fontFamily).toBe('var(--loneforge-font-family)');
       expect(muiTheme.palette.primary.main.toUpperCase()).toBe('#FBA02A');
       expect(muiTheme.palette.primary.contrastText).toBe('#202020');
       expect(muiTheme.palette.secondary.main).toBe(themeName === 'Dark' ? '#FBA02A' : '#8A4A00');

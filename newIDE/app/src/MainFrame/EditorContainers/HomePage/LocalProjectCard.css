@@ -1,0 +1,74 @@
+.loneforge-project-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  gap: 14px;
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.loneforge-project-card {
+  display: grid;
+  grid-template-columns: minmax(86px, 36%) minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  height: 100%;
+  padding: 10px;
+  border: 1px solid var(--theme-dialog-separator-color);
+  background: var(--theme-surface-alternate-canvas-background-color);
+  color: var(--theme-text-default-color);
+  font-family: inherit;
+  cursor: pointer;
+  text-align: start;
+}
+
+.loneforge-project-card:hover,
+.loneforge-project-card:focus-visible {
+  background: var(--theme-selection-background-color);
+  border-color: var(--theme-primary-color);
+}
+
+.loneforge-project-card:focus-visible {
+  outline: 2px solid var(--theme-primary-color);
+  outline-offset: 1px;
+}
+
+.loneforge-project-cover {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  background: var(--theme-surface-canvas-background-color);
+  color: var(--theme-link-color);
+}
+
+.loneforge-project-cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.loneforge-project-caption {
+  display: grid;
+  min-width: 0;
+  gap: 6px;
+}
+
+.loneforge-project-name,
+.loneforge-project-path {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.loneforge-project-name {
+  font-size: 14px;
+}
+
+.loneforge-project-path {
+  font-size: 12px;
+  color: var(--theme-text-secondary-color);
+}

@@ -1,3 +1,3 @@
-import createOutlineIcon from './createOutlineIcon';
+import createFilledIcon from './createFilledIcon';
 
-export default createOutlineIcon('Minimize', 'M4 17h16');
+export default createFilledIcon('Minimize', 'M4 17H20V20H4Z');

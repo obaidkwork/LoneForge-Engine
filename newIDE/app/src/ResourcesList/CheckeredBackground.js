@@ -24,17 +24,18 @@ type Props = {|
  */
 const CheckeredBackground = ({ borderRadius }: Props): React.MixedElement => {
   const theme = React.useContext(GDevelopThemeContext);
+  const useThemeChecker = theme.uiRootClassName.startsWith('LoneForge');
   const backgroundStyle = {
     position: 'absolute',
     top: 0,
     left: 0,
     width: '100%',
     height: '100%',
-    borderRadius: borderRadius,
-
-    // Apply a theme-defined CSS filter on static checkered background
-    background: 'url("res/transparentback.png") repeat',
-    filter: theme.imagePreview.backgroundFilter || 'none',
+    borderRadius: useThemeChecker ? 0 : borderRadius,
+    background: useThemeChecker
+      ? 'conic-gradient(var(--loneforge-check-tile) 25%, var(--loneforge-check-base) 0 50%, var(--loneforge-check-tile) 0 75%, var(--loneforge-check-base) 0) 0 0 / 16px 16px'
+      : 'url("res/transparentback.png") repeat',
+    filter: useThemeChecker ? 'none' : theme.imagePreview.backgroundFilter || 'none',
   };
 
   return <div style={backgroundStyle} />;

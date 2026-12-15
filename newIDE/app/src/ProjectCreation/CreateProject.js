@@ -77,6 +77,11 @@ export const addDefaultLightToLayer = (layer: gdLayer): void => {
   ambientLight.setDoubleParameter('rotation', 300);
 };
 
+// New scenes only: never replace a project or template's saved colors.
+export const applyLoneForgeSceneDefaults = (layout: gdLayout): void => {
+  layout.setBackgroundColor(128, 128, 128);
+};
+
 export const addDefaultLightToAllLayers = (layout: gdLayout): void => {
   for (let layerIndex = 0; layerIndex < layout.getLayersCount(); layerIndex++) {
     const layer = layout.getLayerAt(layerIndex);

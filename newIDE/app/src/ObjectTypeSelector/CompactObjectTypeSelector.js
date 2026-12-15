@@ -1,4 +1,5 @@
 // @flow
+import { getObjectTypeGlyphSrc } from '../UI/LoneForgeGlyphs';
 import { t } from '@lingui/macro';
 import { I18n } from '@lingui/react';
 import * as React from 'react';
@@ -65,7 +66,10 @@ export default function CompactObjectTypeSelector({
               renderOptionIcon={className =>
                 objectMetadata ? (
                   <ListIcon
-                    src={objectMetadata.iconFilename}
+                    src={getObjectTypeGlyphSrc(
+                      objectMetadata.type,
+                      objectMetadata.iconFilename
+                    )}
                     iconSize={16}
                     brightness={disabled ? 0.5 : null}
                   />

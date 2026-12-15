@@ -1,4 +1,5 @@
 // @flow
+import { getInstructionGlyphSrc } from '../../../UI/LoneForgeGlyphs';
 import * as React from 'react';
 import { ListItem } from '../../../UI/List';
 import ListIcon from '../../../UI/ListIcon';
@@ -54,7 +55,10 @@ export const renderInstructionOrExpressionListItem = ({
       leftIcon={
         <ListIcon
           iconSize={iconSize}
-          src={instructionOrExpressionMetadata.iconFilename}
+          src={getInstructionGlyphSrc(
+            instructionOrExpressionMetadata.type,
+            instructionOrExpressionMetadata.iconFilename
+          )}
         />
       }
       onClick={onClick}

@@ -1,4 +1,5 @@
 // @flow
+import { getInstructionGlyphSrc } from '../../UI/LoneForgeGlyphs';
 import * as React from 'react';
 import { AutoSizer } from 'react-virtualized';
 import Fuse from 'fuse.js';
@@ -148,9 +149,10 @@ const getEmptyMessage = (scope: EventsScope): React.Node => {
 };
 
 const getInstructionIconSrc = (key: string) => {
-  return gd.JsPlatform.get()
+  const originalSrc = gd.JsPlatform.get()
     .getInstructionOrExpressionGroupMetadata(key)
     .getIcon();
+  return getInstructionGlyphSrc(key, originalSrc, 'folder');
 };
 
 export const styles = {

@@ -1,4 +1,5 @@
 // @flow
+import { getInstructionGlyphSrc } from '../../UI/LoneForgeGlyphs';
 import { t, Trans } from '@lingui/macro';
 import { I18n } from '@lingui/react';
 import { type I18n as I18nType } from '@lingui/core';
@@ -471,15 +472,16 @@ const Instruction = (props: Props): React.Node => {
                   instruction.getType()
                 );
 
-            const smallIconFilename = metadata.getSmallIconFilename() || '';
+            const smallIconFilename = getInstructionGlyphSrc(
+              instruction.getType(),
+              metadata.getSmallIconFilename(),
+              isCondition ? 'condition' : 'action'
+            );
             // The instruction itself can be dragged and is a target for
             // another instruction to be dropped. It's IMPORTANT NOT to have
             // the subinstructions list inside the connectDropTarget/connectDragSource
             // as otherwise this can confuse react-dnd ("Expected to find a valid target")
             // (surely due to components re-mounting/rerendering ?).
-            const isBlackIcon =
-              smallIconFilename.startsWith('data:image/svg+xml') ||
-              smallIconFilename.includes('_black');
 
             const instructionDragSourceElement = connectDragSource(
               <div
@@ -593,10 +595,7 @@ const Instruction = (props: Props): React.Node => {
                   src={smallIconFilename}
                   alt=""
                   style={{
-                    filter:
-                      type === 'dark' && isBlackIcon
-                        ? 'grayscale(1) invert(1)'
-                        : undefined,
+                    filter: type === 'dark' ? 'invert(1)' : undefined,
                   }}
                 />
                 {renderInstructionText(metadata, i18n)}

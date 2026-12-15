@@ -1,3 +1,6 @@
-import createOutlineIcon from './createOutlineIcon';
+import createFilledIcon from './createFilledIcon';
 
-export default createOutlineIcon('DoubleChevronArrowLeft', 'm11 5-7 7 7 7m8-14-7 7 7 7');
+export default createFilledIcon(
+  'DoubleChevronArrowLeft',
+  'M11 4 3 12 11 20 13 18 7 12 13 6ZM19 4 11 12 19 20 21 18 15 12 21 6Z'
+);

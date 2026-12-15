@@ -1,3 +1,6 @@
-import createOutlineIcon from './createOutlineIcon';
+import createFilledIcon from './createFilledIcon';
 
-export default createOutlineIcon('Hammer', 'm3 19 8-8m-6 10 8-8M10 8l4-4 7 7-4 4z');
+export default createFilledIcon(
+  'Hammer',
+  'M4 18 13 9 16 12 7 21ZM11 6 15 2 22 9 18 13Z'
+);

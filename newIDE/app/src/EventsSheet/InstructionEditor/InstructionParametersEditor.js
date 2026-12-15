@@ -1,4 +1,5 @@
 // @flow
+import { getInstructionGlyphSrc } from '../../UI/LoneForgeGlyphs';
 import { Trans } from '@lingui/macro';
 import { t } from '@lingui/macro';
 import { I18n } from '@lingui/react';
@@ -281,12 +282,11 @@ const InstructionParametersEditor: React.ComponentType<{
     const tutorialIds = getInstructionTutorialIds(instructionType);
     const objectParameterIndex = getObjectParameterIndex(instructionMetadata);
 
-    // For some reason, iconFileName can sometimes be undefined. see https://github.com/4ian/GDevelop/issues/5958.
-    const iconFilename = instructionMetadata.getIconFilename() || '';
-    const shouldInvertGrayScale =
-      paletteType === 'dark' &&
-      (iconFilename.startsWith('data:image/svg+xml') ||
-        iconFilename.includes('_black'));
+    const iconFilename = getInstructionGlyphSrc(
+      instructionType,
+      instructionMetadata.getIconFilename(),
+      isCondition ? 'condition' : 'action'
+    );
 
     let parameterFieldIndex = 0;
     return (
@@ -300,9 +300,7 @@ const InstructionParametersEditor: React.ComponentType<{
                   alt=""
                   style={{
                     ...styles.icon,
-                    filter: shouldInvertGrayScale
-                      ? 'grayscale(1) invert(1)'
-                      : undefined,
+                    filter: paletteType === 'dark' ? 'invert(1)' : undefined,
                   }}
                 />
                 <Column expand>

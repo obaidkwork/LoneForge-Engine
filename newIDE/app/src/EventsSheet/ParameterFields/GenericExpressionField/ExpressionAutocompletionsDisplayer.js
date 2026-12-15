@@ -1,4 +1,5 @@
 // @flow
+import { getInstructionGlyphSrc } from '../../../UI/LoneForgeGlyphs';
 import { I18n } from '@lingui/react';
 import { type I18n as I18nType } from '@lingui/core';
 import * as React from 'react';
@@ -312,8 +313,13 @@ export default function ExpressionAutocompletionsDisplayer({
                   const label = expressionAutocompletion.completion;
                   const iconSrc =
                     expressionAutocompletion.kind === 'Expression'
-                      ? expressionAutocompletion.enumeratedExpressionMetadata
-                          .iconFilename
+                      ? getInstructionGlyphSrc(
+                          expressionAutocompletion.enumeratedExpressionMetadata
+                            .type,
+                          expressionAutocompletion.enumeratedExpressionMetadata
+                            .iconFilename,
+                          'expression'
+                        )
                       : expressionAutocompletion.kind === 'Object'
                       ? project && expressionAutocompletion.objectConfiguration
                         ? ObjectsRenderingService.getThumbnail(

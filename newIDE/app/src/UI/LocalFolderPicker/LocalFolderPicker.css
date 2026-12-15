@@ -1,0 +1,13 @@
+.loneforge-project-folder-row {
+  gap: 8px;
+  align-items: stretch !important;
+  flex-wrap: wrap;
+}
+.loneforge-project-folder-row > :first-child {
+  min-width: min(100%, 240px);
+  margin-block: 0;
+}
+.loneforge-project-folder-row button {
+  height: 100%;
+  min-height: 42px;
+}

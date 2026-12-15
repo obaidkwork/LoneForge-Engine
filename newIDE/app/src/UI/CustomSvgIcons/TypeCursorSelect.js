@@ -1,3 +1,3 @@
-import createOutlineIcon from './createOutlineIcon';
+import createFilledIcon from './createFilledIcon';
 
-export default createOutlineIcon('TypeCursorSelect', 'm5 3 14 11-7 1-3 6z');
+export default createFilledIcon('TypeCursorSelect', 'M5 3 20 13 13 14 10 21Z');

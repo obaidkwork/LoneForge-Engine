@@ -1,3 +1,6 @@
-import createOutlineIcon from './createOutlineIcon';
+import createFilledIcon from './createFilledIcon';
 
-export default createOutlineIcon('SquaredInfo', 'M3 3h18v18H3zM12 11v6m0-10v1');
+export default createFilledIcon(
+  'SquaredInfo',
+  'M3 3H21V21H3ZM11 7V9H13V7ZM11 11V17H13V11Z'
+);

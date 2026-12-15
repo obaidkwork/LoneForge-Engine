@@ -1,3 +1,1 @@
-import createOutlineIcon from './createOutlineIcon';
-
-export default createOutlineIcon('Check', 'm4 12 5 5L20 6');
+export { default } from '@material-ui/icons/Check';

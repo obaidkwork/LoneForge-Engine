@@ -269,7 +269,7 @@ import useCreateProject, {
 } from '../Utils/UseCreateProject';
 import newNameGenerator from '../Utils/NewNameGenerator';
 import { renameLayoutInProject } from '../Utils/Layout';
-import { addDefaultLightToAllLayers } from '../ProjectCreation/CreateProject';
+import { applyLoneForgeSceneDefaults, addDefaultLightToAllLayers } from '../ProjectCreation/CreateProject';
 import { type NewProjectSetup } from '../ProjectCreation/NewProjectSetupDialog';
 import useEditorTabsStateSaving from './EditorTabs/UseEditorTabsStateSaving';
 import PixiResourcesLoader from '../ObjectsRendering/PixiResourcesLoader';
@@ -4786,6 +4786,7 @@ const MainFrame = (props: Props): React.MixedElement => {
         const layoutName = i18n._(t`Untitled scene`);
         currentProject.insertNewLayout(layoutName, 0);
         const layout = currentProject.getLayout(layoutName);
+        applyLoneForgeSceneDefaults(layout);
         addDefaultLightToAllLayers(layout);
       }
       openLayout(

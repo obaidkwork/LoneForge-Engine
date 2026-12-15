@@ -1,3 +1,6 @@
-import createOutlineIcon from './createOutlineIcon';
+import createFilledIcon from './createFilledIcon';
 
-export default createOutlineIcon('AddSubEvent', 'M3 4h18v6H3zm2 6v8h7m4-1h6m-3-3v6');
+export default createFilledIcon(
+  'AddSubEvent',
+  'M3 3H21V9H3ZM4 11H7V17H12V20H4ZM16 12H19V15H22V18H19V21H16V18H13V15H16Z'
+);

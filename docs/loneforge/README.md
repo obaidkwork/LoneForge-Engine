@@ -101,3 +101,20 @@ Packaging used Electron 45.2.3 and electron-builder 26.4.0 with publishing disab
 5. **Distribution:** Build and test on Obaid-VM; publish only validated Windows builds through GitHub Releases. No GitHub Actions or cloud builds.
 
 The [upstream sync guide](upstream.md) records the baseline and the update routine. Update this documentation and the root README when a capability is verified or a release is published.
+
+### Local UI fonts and project covers
+
+LoneForge uses Switzer Light for normal UI text and Switzer Bold for emphasis.
+For a personal offline build, download the official Switzer archive from
+[Fontshare](https://www.fontshare.com/fonts/switzer), and copy the unmodified
+`Fonts/WEB/fonts/Switzer-Light.woff2` and `Switzer-Bold.woff2` into
+`newIDE/app/public/res/loneforge-fonts/` before building. Keep the accompanying
+ITF Free Font License with your local copy. The font binaries are not stored in
+this repository, are not offered as game-project fonts, and are not fetched
+over the network by LoneForge. When neither provisioned nor installed, the UI
+falls back to Segoe UI.
+
+Recent projects use landscape cards. To give a local project a custom cover,
+place a PNG of up to 2 MiB next to the project (e.g.,
+`MyGame.json.thumbnail.png` for `MyGame.json`). A project without a cover
+shows a theme-matched placeholder. The editor never uploads these images.

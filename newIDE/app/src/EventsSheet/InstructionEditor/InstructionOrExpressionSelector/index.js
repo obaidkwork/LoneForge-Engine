@@ -1,4 +1,5 @@
 // @flow
+import { getInstructionGlyphSrc } from '../../../UI/LoneForgeGlyphs';
 import { Trans } from '@lingui/macro';
 import { t } from '@lingui/macro';
 import * as React from 'react';
@@ -32,9 +33,10 @@ import Add from '../../../UI/CustomSvgIcons/Add';
 const gd: libGDevelop = global.gd;
 
 const getGroupIconSrc = (key: string) => {
-  return gd.JsPlatform.get()
+  const originalSrc = gd.JsPlatform.get()
     .getInstructionOrExpressionGroupMetadata(key)
     .getIcon();
+  return getInstructionGlyphSrc(key, originalSrc, 'folder');
 };
 
 type Props<T> = {|

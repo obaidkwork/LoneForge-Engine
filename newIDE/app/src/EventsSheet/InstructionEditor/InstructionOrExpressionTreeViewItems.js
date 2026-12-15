@@ -1,4 +1,5 @@
 // @flow
+import { getInstructionGlyphSrc } from '../../UI/LoneForgeGlyphs';
 import * as React from 'react';
 import { type HTMLDataset } from '../../Utils/HTMLDataset';
 import { type EnumeratedInstructionMetadata } from '../../InstructionOrExpression/EnumeratedInstructionOrExpressionMetadata';
@@ -206,7 +207,10 @@ export class InstructionTreeViewItemContent implements TreeViewItemContent {
     };
   }
   getThumbnail(): any {
-    return this.instructionMetadata.iconFilename;
+    return getInstructionGlyphSrc(
+      this.instructionMetadata.type,
+      this.instructionMetadata.iconFilename
+    );
   }
 }
 

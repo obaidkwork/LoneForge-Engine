@@ -1,3 +1,6 @@
-import createOutlineIcon from './createOutlineIcon';
+import createFilledIcon from './createFilledIcon';
 
-export default createOutlineIcon('Grid3d', 'm12 3 9 5v8l-9 5-9-5V8zm0 10 9-5m-9 5L3 8m9 5v8');
+export default createFilledIcon(
+  'Grid3d',
+  'M12 2 22 7 12 12 2 7ZM2 9 11 14V22L2 17ZM22 9V17L13 22V14Z'
+);

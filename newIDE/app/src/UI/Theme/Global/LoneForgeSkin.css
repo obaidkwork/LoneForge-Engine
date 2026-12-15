@@ -7,3 +7,29 @@
 .LoneForgeLightTheme :is(.MuiButton-textPrimary, .MuiButton-outlinedPrimary, .MuiTypography-colorPrimary) {
   color: var(--theme-link-color);
 }
+
+/* Chrome around portaled lists and dialogs, not just the lists themselves. */
+:is(.LoneForgeDarkTheme, .LoneForgeLightTheme)
+  :is(.MuiPaper-root, .MuiPopover-paper, .MuiMenu-paper, .MuiDialog-paper,
+      .MuiTooltip-tooltip, .MuiMenuItem-root, .MuiListItem-root, .MuiDrawer-paper,
+      .MuiInputBase-root, .MuiFilledInput-root, .MuiOutlinedInput-notchedOutline,
+      .MuiChip-root, .MuiSkeleton-root, .MuiSnackbarContent-root, .MuiAccordion-root) {
+  border-radius: 0 !important;
+}
+
+:is(.LoneForgeDarkTheme, .LoneForgeLightTheme) {
+  --loneforge-font-family: 'LoneForge Switzer', 'Segoe UI', sans-serif;
+  --gdevelop-modern-font-family: var(--loneforge-font-family);
+  --gdevelop-classic-font-family: var(--loneforge-font-family);
+  font-family: var(--loneforge-font-family);
+}
+
+.LoneForgeDarkTheme {
+  --loneforge-check-base: #272727;
+  --loneforge-check-tile: #353535;
+}
+
+.LoneForgeLightTheme {
+  --loneforge-check-base: #f5f4f2;
+  --loneforge-check-tile: #ddd9d3;
+}

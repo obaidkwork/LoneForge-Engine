@@ -10,20 +10,27 @@ import Grid3d from './Grid3d';
 import Home from './Home';
 import Preview from './Preview';
 
-describe('LoneForge outline icons', () => {
-  test.each([Home, Floppy, Preview, Grid2d, Grid3d, Events, AddEvent, AddSubEvent, AddComment])(
-    'uses consistent geometry while forwarding control props',
-    Icon => {
-      const svg = renderToStaticMarkup(
-        <Icon className="test-icon" titleAccess="Test icon" />
-      );
-      expect(svg).toContain('viewBox="0 0 24 24"');
-      expect(svg).toContain('stroke="currentColor"');
-      expect(svg).toContain('stroke-width="1.65"');
-      expect(svg).toContain('test-icon');
-      expect(svg).toContain('<title>Test icon</title>');
-    }
-  );
+describe('LoneForge filled icons', () => {
+  test.each([
+    Home,
+    Floppy,
+    Preview,
+    Grid2d,
+    Grid3d,
+    Events,
+    AddEvent,
+    AddSubEvent,
+    AddComment,
+  ])('uses consistent geometry while forwarding control props', Icon => {
+    const svg = renderToStaticMarkup(
+      <Icon className="test-icon" titleAccess="Test icon" />
+    );
+    expect(svg).toContain('viewBox="0 0 24 24"');
+    expect(svg).toContain('<path');
+    expect(svg).not.toContain('stroke=');
+    expect(svg).toContain('test-icon');
+    expect(svg).toContain('<title>Test icon</title>');
+  });
 
   test('keeps the add-event actions visually distinct', () => {
     const variants = [AddEvent, AddSubEvent, AddComment].map(Icon =>

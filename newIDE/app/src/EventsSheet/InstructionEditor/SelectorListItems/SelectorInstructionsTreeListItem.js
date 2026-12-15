@@ -1,4 +1,5 @@
 // @flow
+import { getInstructionGlyphSrc } from '../../../UI/LoneForgeGlyphs';
 import * as React from 'react';
 import { ListItem, type ListItemRefType } from '../../../UI/List';
 import ListIcon from '../../../UI/ListIcon';
@@ -70,7 +71,10 @@ Props<T>): Array<React.Element<any> | null> => {
             leftIcon={
               <ListIcon
                 iconSize={iconSize}
-                src={instructionMetadata.iconFilename}
+                src={getInstructionGlyphSrc(
+                  instructionMetadata.type,
+                  instructionMetadata.iconFilename
+                )}
               />
             }
             onClick={() => {
