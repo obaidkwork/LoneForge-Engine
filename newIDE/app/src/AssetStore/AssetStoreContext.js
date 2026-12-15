@@ -40,6 +40,7 @@ import {
   getPrivateAssetPackListingDataFromUserFriendlySlug,
 } from './AssetStoreUtils';
 import useAlertDialog from '../UI/Alert/useAlertDialog';
+import { listCommercialEntries } from './CommercialListings';
 
 export type AssetFiltersState = {|
   animatedFilter: AnimatedAssetStoreSearchFilter,
@@ -136,6 +137,7 @@ export const AssetStoreContext: React.Context<AssetStoreState> = React.createCon
 );
 
 type AssetStoreStateProviderProps = {|
+  includeCommercialListings?: boolean,
   children: React.Node,
 |};
 
@@ -162,6 +164,7 @@ const getPrivateAssetPackListingDataSearchTerms = (
 
 export const AssetStoreStateProvider = ({
   children,
+  includeCommercialListings = true,
 }: AssetStoreStateProviderProps): React.MixedElement => {
   const shopNavigationState = React.useContext(AssetStoreNavigatorContext);
   const { searchText } = shopNavigationState;
@@ -312,7 +315,10 @@ export const AssetStoreStateProvider = ({
           } = await listAllPublicAssets({ environment });
           const fetchedAuthors = await listAllAuthors({ environment });
           const fetchedLicenses = await listAllLicenses({ environment });
-          const fetchedPrivateAssetPackListingDatas = await listListedPrivateAssetPacks();
+          const fetchedPrivateAssetPackListingDatas = await listCommercialEntries(
+            includeCommercialListings,
+            listListedPrivateAssetPacks
+          );
           if (fetchIndex !== lastFetchIndex.current) return;
 
           console.info(
@@ -338,7 +344,7 @@ export const AssetStoreStateProvider = ({
         }
       })();
     },
-    [environment]
+    [environment, includeCommercialListings]
   );
 
   // When the public assets or the private assets are loaded, regenerate the

@@ -1,5 +1,6 @@
 // @flow
 import * as React from 'react';
+import { listCommercialEntries } from '../CommercialListings';
 import { type FiltersState, useFilters } from '../../UI/Search/FiltersChooser';
 import { type Filters } from '../../Utils/GDevelopServices/Filters';
 import {
@@ -90,11 +91,13 @@ export const PrivateGameTemplateStoreContext: React.Context<PrivateGameTemplateS
 );
 
 type PrivateGameTemplateStoreStateProviderProps = {|
+  includeCommercialListings?: boolean,
   children: React.Node,
 |};
 
 export const PrivateGameTemplateStoreStateProvider = ({
   children,
+  includeCommercialListings = true,
 }: PrivateGameTemplateStoreStateProviderProps): React.MixedElement => {
   const shopNavigationState = React.useContext(AssetStoreNavigatorContext);
   const {
@@ -141,7 +144,10 @@ export const PrivateGameTemplateStoreStateProvider = ({
         isLoading.current = true;
 
         try {
-          const fetchedPrivateGameTemplateListingDatas = await listListedPrivateGameTemplates();
+          const fetchedPrivateGameTemplateListingDatas = await listCommercialEntries(
+            includeCommercialListings,
+            listListedPrivateGameTemplates
+          );
 
           console.info(
             `Loaded ${
@@ -182,7 +188,7 @@ export const PrivateGameTemplateStoreStateProvider = ({
         isLoading.current = false;
       })();
     },
-    [privateGameTemplateListingDatas]
+    [privateGameTemplateListingDatas, includeCommercialListings]
   );
 
   // When the game templates are loaded,

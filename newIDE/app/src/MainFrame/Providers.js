@@ -108,11 +108,11 @@ const Providers = ({
                                     <SubscriptionProvider>
                                       <CommandsContextProvider>
                                         <AssetStoreNavigatorStateProvider>
-                                          <AssetStoreStateProvider>
+                                          <AssetStoreStateProvider includeCommercialListings={false}>
                                             <ResourceStoreStateProvider>
                                               <ExampleStoreStateProvider>
-                                                <PrivateGameTemplateStoreStateProvider>
-                                                  <BundleStoreStateProvider>
+                                                <PrivateGameTemplateStoreStateProvider includeCommercialListings={false}>
+                                                  <BundleStoreStateProvider includeCommercialListings={false}>
                                                     <CreditsPackageStoreStateProvider>
                                                       <CourseStoreStateProvider>
                                                         <ProductLicenseStoreStateProvider>

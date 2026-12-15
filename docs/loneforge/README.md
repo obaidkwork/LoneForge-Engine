@@ -65,6 +65,14 @@ A separate fresh native session reached Projects in 6.1 seconds before opening p
 
 The Bronze Coin could not be installed through the asset picker in the public-downloads-only test. The asset search showed an error with shop requests blocked, and the asset provider currently waits for commercial pack listings before it publishes free asset results. Treat public assets as a separate load path in a later pass and then retest an actual free asset import. The earlier direct-download and offline-export results remain valid. No installer was built or released in this pass.
 
+### Free asset import verified on Windows
+
+LoneForge requests public catalog data, authors, and licenses without requesting the commercial listings for asset packs, paid templates, and bundles. Disabled listings are empty rather than failed or pending queries. This does not grant access to paid content; existing author and license information is preserved. Free discovery and new downloads still require internet access.
+
+In the unpackaged Obaid-VM build, the native Asset Store imported GentleCatStudio's **Bronze Coin** (CC0) into a new local project without signing in. The exact public PNG was copied into the project's assets folder, and the three commercial listing endpoints were neither allowed nor requested. Other upstream background service calls are a separate cleanup.
+
+With external requests blocked, the project reopened from Recents and the imported sprite was still listed. Native Preview started, and native HTML5 export retained the object and the byte-identical PNG. The exported game played from localhost and loaded the local sprite. This verifies one free sprite, not every catalog item. The production renderer output check and nine focused tests passed; no installer was built or released.
+
 ## Development direction
 
 1. **Baseline:** Pin a stable upstream tag, retain its tag and history locally, and verify a clean Windows baseline on Obaid-VM.

@@ -1,5 +1,6 @@
 // @flow
 import * as React from 'react';
+import { listCommercialEntries } from '../CommercialListings';
 import { type FiltersState } from '../../UI/Search/FiltersChooser';
 import { type Filters } from '../../Utils/GDevelopServices/Filters';
 import { useSearchItem } from '../../UI/Search/UseSearchItem';
@@ -61,11 +62,13 @@ export const BundleStoreContext: React.Context<BundleStoreState> = React.createC
 );
 
 type BundleStoreStateProviderProps = {|
+  includeCommercialListings?: boolean,
   children: React.Node,
 |};
 
 export const BundleStoreStateProvider = ({
   children,
+  includeCommercialListings = true,
 }: BundleStoreStateProviderProps): React.MixedElement => {
   const shopNavigationState = React.useContext(AssetStoreNavigatorContext);
   const {
@@ -108,7 +111,10 @@ export const BundleStoreStateProvider = ({
         isLoading.current = true;
 
         try {
-          const fetchedBundleListingDatas = await listListedBundles();
+          const fetchedBundleListingDatas = await listCommercialEntries(
+            includeCommercialListings,
+            listListedBundles
+          );
 
           console.info(
             `Loaded ${
@@ -145,7 +151,7 @@ export const BundleStoreStateProvider = ({
         isLoading.current = false;
       })();
     },
-    [bundleListingDatas]
+    [bundleListingDatas, includeCommercialListings]
   );
 
   // When the bundles are loaded,
