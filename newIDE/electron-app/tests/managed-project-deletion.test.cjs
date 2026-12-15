@@ -90,3 +90,16 @@ test('rejects a different project file swapped in during the confirmation', asyn
   );
   assert.equal(await exists(file), true);
 });
+
+test('removing a project preserves a neighboring folder linked from inside it', async t => {
+  const { parent, folder, file } = await fixture(t);
+  const neighbor = path.join(parent, 'Unrelated game');
+  await fs.mkdir(neighbor);
+  const untouched = path.join(neighbor, 'preserve.txt');
+  await fs.writeFile(untouched, 'outside the project');
+  await fs.symlink(neighbor, path.join(folder, 'linked-assets'), process.platform === 'win32' ? 'junction' : 'dir');
+  const plan = await inspectProjectFolder(file);
+  assert.equal(plan.ok, true);
+  assert.equal((await permanentlyDeleteProjectFolder(file, 'delete', plan.identity, emptyPolicy)).ok, true);
+  assert.equal(await fs.readFile(untouched, 'utf8'), 'outside the project');
+});

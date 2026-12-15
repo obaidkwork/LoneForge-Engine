@@ -133,3 +133,23 @@ shows a theme-matched placeholder. The editor never uploads these images.
   standard wizard artwork, LoneForge Setup/uninstall icons, and the same packed
   application passed scratch per-user install and clean uninstall. Setup SHA-256:
   26be3ee2dbe33daa36ea8a34148f8b12f31f4013f31a96fc5457bf696f6a5d3a. This is an unsigned private review build, not a GitHub release.
+
+### Windows project folders and UI audit
+
+Renderer and app source: 4ccb10a9934398b04f2eaef07ff46c9a0b697169.
+
+- New local projects use a dedicated subfolder beneath the selected parent,
+  with a matching project JSON name. Name collisions create a numbered
+  folder instead of overwriting. A marker is written only after a successful
+  first save; old projects and ordinary Save As do not acquire ownership.
+- The trash icon now deletes a managed folder and all its files permanently
+  after the user types the lowercase word **delete** and clicks **Delete**.
+  The confirmation shows the exact folder. Open, shared/unmanaged, linked,
+  and synced folders are refused. The recent entry is removed only on success.
+- Verified both approved themes and desktop/compact project-card widths.
+  Template images and selected popup tabs are square, expand/collapse icons
+  no longer crop their paths, and startup shows the complete LoneForge logo.
+- Native Windows testing verified named-folder creation, refusal while open,
+  rejection of uppercase confirmation, cancellation and retyping, complete
+  removal of a scratch game folder and its cover, and an untouched neighbor.
+  Six filesystem cases included changed identity and links to other folders.
