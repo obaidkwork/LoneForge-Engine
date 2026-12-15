@@ -1,0 +1,144 @@
+
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" x:Name="Shell"
+ Title="LoneForge Engine Setup" Width="666" Height="368" WindowStartupLocation="CenterScreen"
+ ResizeMode="NoResize" WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+ UseLayoutRounding="True" Foreground="#F5F5F5" FontFamily="Segoe UI" FontSize="13">
+ <Window.Resources>
+  <SolidColorBrush x:Key="Fg" Color="#F5F5F5"/>
+  <SolidColorBrush x:Key="Muted" Color="#C4C0BB"/>
+  <SolidColorBrush x:Key="AmberBrush" Color="#FBA02A"/>
+  <Style TargetType="TextBlock"><Setter Property="Foreground" Value="{DynamicResource Fg}"/></Style>
+  <Style x:Key="Btn" TargetType="Button">
+   <Setter Property="Height" Value="31"/><Setter Property="MinWidth" Value="75"/><Setter Property="Padding" Value="14,0"/>
+   <Setter Property="Background" Value="#202020"/><Setter Property="Foreground" Value="#F5F5F5"/><Setter Property="BorderBrush" Value="#595249"/>
+   <Setter Property="FontWeight" Value="Bold"/><Setter Property="BorderThickness" Value="1"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+    <Border x:Name="Chrome" CornerRadius="4" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}">
+     <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" RecognizesAccessKey="True"/>
+    </Border>
+    <ControlTemplate.Triggers>
+     <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Chrome" Property="Opacity" Value=".87"/></Trigger>
+     <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Chrome" Property="BorderBrush" Value="#F5F5F5"/></Trigger>
+     <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Chrome" Property="Opacity" Value=".55"/></Trigger>
+    </ControlTemplate.Triggers>
+   </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style x:Key="Primary" TargetType="Button" BasedOn="{StaticResource Btn}">
+   <Setter Property="Background" Value="#FBA02A"/><Setter Property="BorderBrush" Value="#FBA02A"/><Setter Property="Foreground" Value="#23190E"/>
+  </Style>
+  <Style x:Key="Choice" TargetType="RadioButton">
+   <Setter Property="Foreground" Value="#F5F5F5"/><Setter Property="Height" Value="58"/><Setter Property="Margin" Value="0,0,0,8"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="RadioButton">
+    <Border x:Name="Card" CornerRadius="4" Background="#202020" BorderBrush="#4E4943" BorderThickness="1" Padding="10,0">
+     <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="24"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+      <Ellipse x:Name="Ring" Width="13" Height="13" Stroke="#8F8980" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+      <Ellipse x:Name="Dot" Width="7" Height="7" Fill="#FBA02A" Margin="3,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center" Visibility="Hidden"/>
+      <ContentPresenter Grid.Column="1" VerticalAlignment="Center"/>
+     </Grid>
+    </Border>
+    <ControlTemplate.Triggers>
+     <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Card" Property="BorderBrush" Value="#B58043"/></Trigger>
+     <Trigger Property="IsChecked" Value="True"><Setter TargetName="Card" Property="Background" Value="#2A231A"/><Setter TargetName="Card" Property="BorderBrush" Value="#B87C30"/><Setter TargetName="Ring" Property="Stroke" Value="#FBA02A"/><Setter TargetName="Dot" Property="Visibility" Value="Visible"/></Trigger>
+     <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Card" Property="BorderBrush" Value="#F5F5F5"/></Trigger>
+    </ControlTemplate.Triggers>
+   </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style x:Key="Check" TargetType="CheckBox">
+   <Setter Property="Foreground" Value="#F5F5F5"/><Setter Property="Margin" Value="0,0,0,8"/><Setter Property="Height" Value="20"/><Setter Property="FontSize" Value="14"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="CheckBox">
+    <Grid Background="Transparent"><Grid.ColumnDefinitions><ColumnDefinition Width="25"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+     <Border x:Name="Square" Width="15" Height="15" CornerRadius="4" HorizontalAlignment="Left" VerticalAlignment="Center" BorderThickness="1" BorderBrush="#A09B92"><TextBlock x:Name="Tick" HorizontalAlignment="Center" VerticalAlignment="Center" Text="✓" FontFamily="Segoe UI" FontSize="11" FontWeight="Bold" Foreground="#21180E" Visibility="Hidden"/></Border>
+     <ContentPresenter Grid.Column="1" VerticalAlignment="Center"/>
+    </Grid>
+    <ControlTemplate.Triggers>
+     <Trigger Property="IsChecked" Value="True"><Setter TargetName="Square" Property="Background" Value="#FBA02A"/><Setter TargetName="Square" Property="BorderBrush" Value="#FBA02A"/><Setter TargetName="Tick" Property="Visibility" Value="Visible"/></Trigger>
+     <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Square" Property="BorderBrush" Value="#F5F5F5"/></Trigger>
+    </ControlTemplate.Triggers>
+   </ControlTemplate></Setter.Value></Setter>
+  </Style>
+ </Window.Resources>
+ <Border CornerRadius="4" BorderBrush="#46423E" BorderThickness="1" Background="#202020">
+  <Grid>
+   <Grid.RowDefinitions><RowDefinition Height="32"/><RowDefinition Height="*"/><RowDefinition Height="51"/></Grid.RowDefinitions>
+   <Border x:Name="TitleBar" Background="#282828" CornerRadius="4,4,0,0" BorderBrush="#383838" BorderThickness="0,0,0,1">
+    <Grid><Image x:Name="TitleIcon" Width="17" Height="17" HorizontalAlignment="Left" Margin="10,0,0,0"/>
+     <TextBlock Text="LoneForge Engine Setup" FontSize="12" VerticalAlignment="Center" Margin="35,0,45,0"/>
+     <Button x:Name="CloseButton" Style="{StaticResource Btn}" MinWidth="31" Width="31" Height="28" Padding="0" HorizontalAlignment="Right" Margin="0,0,3,0" Background="Transparent" BorderThickness="0" FontFamily="Segoe UI" FontWeight="Normal" FontSize="18" Content="×" AutomationProperties.Name="Close"/>
+    </Grid>
+   </Border>
+   <Grid Grid.Row="1">
+    <Grid.ColumnDefinitions><ColumnDefinition Width="163"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+    <Border Background="#191919" BorderBrush="#36332F" BorderThickness="0,0,1,0">
+     <Grid Margin="14,18,14,12">
+      <Grid.RowDefinitions><RowDefinition Height="62"/><RowDefinition Height="*"/><RowDefinition Height="15"/></Grid.RowDefinitions>
+      <Image x:Name="Logo" Width="132" Height="42" Stretch="Uniform" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+      <StackPanel x:Name="Steps" Grid.Row="1"/>
+      <TextBlock Grid.Row="2" Text="WINDOWS / X64" FontSize="9" FontWeight="Bold" Foreground="#98918A"/>
+     </Grid>
+    </Border>
+    <Grid Grid.Column="1" Margin="22,18,22,12">
+     <Grid.RowDefinitions><RowDefinition Height="16"/><RowDefinition Height="36"/><RowDefinition Height="24"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+     <TextBlock x:Name="StepCaption" FontSize="10" FontWeight="Bold" Foreground="#FBA02A"/>
+     <TextBlock x:Name="Heading" Grid.Row="1" FontSize="25" FontWeight="Bold"/>
+     <TextBlock x:Name="Subtitle" Grid.Row="2" Foreground="#C4C0BB"/>
+     <Grid Grid.Row="3" Margin="0,9,0,0">
+      <StackPanel x:Name="ScopePanel">
+       <RadioButton x:Name="Own" GroupName="Scope" IsChecked="True" Style="{StaticResource Choice}" AutomationProperties.Name="Just me">
+        <StackPanel Orientation="Horizontal"><Path x:Name="OwnGlyph" Width="18" Height="18" Margin="0,0,9,0" Fill="#FBA02A" Stretch="Uniform"/>
+         <StackPanel><TextBlock FontSize="14" Text="Just me"/><TextBlock Margin="0,3,0,0" FontSize="12" Foreground="#C4BEB7" Text="Only your Windows account. No admin approval needed."/></StackPanel>
+        </StackPanel>
+       </RadioButton>
+       <RadioButton x:Name="Machine" GroupName="Scope" Style="{StaticResource Choice}" AutomationProperties.Name="Everyone on this PC">
+        <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="27"/><ColumnDefinition Width="*"/><ColumnDefinition Width="19"/></Grid.ColumnDefinitions>
+         <Path x:Name="MachineGlyph" Width="18" Height="18" HorizontalAlignment="Left" Fill="#F5F5F5" Stretch="Uniform"/>
+         <StackPanel Grid.Column="1"><TextBlock FontSize="14" Text="Everyone on this PC"/><TextBlock Margin="0,3,0,0" FontSize="12" Foreground="#C4BEB7" Text="Windows asks for administrator approval when selected."/></StackPanel>
+         <Path x:Name="ShieldGlyph" Grid.Column="2" Width="16" Height="16" Fill="#FBA02A" Stretch="Uniform"/>
+        </Grid>
+       </RadioButton>
+      </StackPanel>
+      <StackPanel x:Name="FolderPanel" Visibility="Collapsed">
+       <TextBlock FontSize="12" FontWeight="Bold" Margin="0,0,0,4" Text="Parent folder"/>
+       <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="7"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+        <Border Background="#181818" BorderBrush="#59524A" BorderThickness="1" CornerRadius="4">
+         <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="28"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><Path x:Name="FolderGlyph" Width="16" Height="16" Fill="#FBA02A" Stretch="Uniform"/>
+          <TextBox x:Name="ParentFolder" Grid.Column="1" Foreground="#F5F5F5" CaretBrush="#FBA02A" Background="Transparent" BorderThickness="0" FontFamily="Consolas" FontSize="12" VerticalContentAlignment="Center" Padding="0,0,6,0" AutomationProperties.Name="Parent folder"/>
+         </Grid>
+        </Border><Button x:Name="Browse" Grid.Column="2" Style="{StaticResource Btn}" Content="Browse…"/>
+       </Grid>
+       <Border CornerRadius="4" BorderBrush="#FBA02A" BorderThickness="2,0,0,0" Background="#29231C" Padding="10,9" Margin="0,10,0,0">
+        <StackPanel><TextBlock FontWeight="Bold" FontSize="12" Text="LoneForge will install to" Margin="0,0,0,4"/>
+         <TextBlock x:Name="Resolved" FontFamily="Consolas" FontSize="12" TextTrimming="CharacterEllipsis" AutomationProperties.Name="Final install path"/></StackPanel>
+       </Border>
+      </StackPanel>
+      <StackPanel x:Name="ProgressPanel" Visibility="Collapsed">
+       <Border Background="#262420" BorderBrush="#524B42" BorderThickness="1" CornerRadius="4" Padding="14">
+        <StackPanel><TextBlock x:Name="WorkLabel" FontWeight="Bold" Margin="0,0,0,9"/>
+         <Border CornerRadius="4" Height="8" Background="#46423C" ClipToBounds="True" Margin="0,0,0,10"><Border x:Name="WorkBar" HorizontalAlignment="Left" Width="52" Height="8" CornerRadius="4" Background="#FBA02A"/></Border>
+         <TextBlock x:Name="WorkPath" FontFamily="Consolas" FontSize="12" TextTrimming="CharacterEllipsis"/>
+        </StackPanel></Border>
+      </StackPanel>
+      <StackPanel x:Name="FinishPanel" Visibility="Collapsed">
+       <CheckBox x:Name="Desktop" Style="{StaticResource Check}" Content="Create a desktop shortcut"/>
+       <CheckBox x:Name="Pin" Style="{StaticResource Check}" Content="Pin to Start"/>
+       <CheckBox x:Name="Launch" Style="{StaticResource Check}" Content="Launch LoneForge Engine" IsChecked="True"/>
+       <TextBlock Text="Setup will show the Windows steps for pinning." Foreground="#C4BEB7" FontSize="12"/>
+      </StackPanel>
+     </Grid>
+     <TextBlock x:Name="Notice" Grid.Row="4" Foreground="#FBA02A" FontSize="12" TextWrapping="Wrap"/>
+    </Grid>
+   </Grid>
+   <Border Grid.Row="2" Background="#1B1B1B" CornerRadius="0,0,4,4" BorderBrush="#3C3832" BorderThickness="0,1,0,0">
+    <DockPanel Margin="14,0" LastChildFill="False">
+     <StackPanel x:Name="Success" Orientation="Horizontal" DockPanel.Dock="Left" VerticalAlignment="Center" Visibility="Collapsed">
+      <Path x:Name="SuccessGlyph" Width="15" Height="15" Fill="#FBA02A" Stretch="Uniform" Margin="0,0,7,0"/><TextBlock Text="Installation complete" FontSize="12"/>
+     </StackPanel>
+     <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+      <Button x:Name="Back" Style="{StaticResource Btn}" Content="Back" Margin="0,0,7,0"/>
+      <Button x:Name="Next" Style="{StaticResource Primary}" Content="Next" IsDefault="True"/>
+     </StackPanel>
+    </DockPanel>
+   </Border>
+  </Grid>
+ </Border>
+</Window>

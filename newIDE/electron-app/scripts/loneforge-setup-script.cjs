@@ -88,7 +88,14 @@ module.exports = function prepareLoneForgeSetup(templateDir, destination) {
   script = substitute(script, '  SetOutPath $INSTDIR', '  ; Set the output path only after validating the destination.');
   script = substitute(script, '    !include "installSection.nsh"', [
     '    Call LF_ValidateInstallTarget',
+
     '    ${If} $LFError != ""',
+    '      ReadEnvStr $0 "LF_WIZARD_REPORT"',
+    '      ${If} $0 == "1"',
+    '        FileOpen $0 "$EXEDIR\\SetupResult.txt" w',
+    '        FileWrite $0 "$LFError"',
+    '        FileClose $0',
+    '      ${EndIf}',
     '      ${Unless} ${Silent}',
     '        MessageBox MB_ICONSTOP "$LFError"',
     '      ${EndUnless}',
