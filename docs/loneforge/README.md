@@ -20,12 +20,21 @@ The skin squares the main controls, refreshes 66 shared icons, and adds a small 
 
 Home opens on Projects and lists only recent files from the local file provider. On the desktop, Open project goes directly to the native file picker, and new ordinary projects use the local file provider without signing in. The default workspace is LoneForge Projects in the user home folder, outside the usual OneDrive Documents directory. An explicitly chosen custom workspace stays in use. The browser renderer can create an unsaved project in memory when native file access is unavailable.
 
-This pass does not remove every upstream online surface or validate native packaging, all save and reopen workflows, or local export. Such checks are still required before release.
+### Windows verification
+
+Tested source revision `9796d9649` on December 15, 2026, in an unpackaged Electron 45.2.3 app on Obaid-VM. The test used an isolated profile and scratch project, with external HTTP(S) requests blocked and no account signed in.
+
+- Created a project from Home using the default local workspace.
+- Added an event and saved. After closing and relaunching the editor, reopened the project from Projects and verified the event was still present.
+- Ran Preview in a separate native window and verified the game canvas started.
+- Exported HTML5 to a local folder, then served it on localhost and verified it played at 1280 × 720 with external requests blocked.
+
+This verifies the scratch-project workflow, not the native file picker interaction, a signed installer, packaged Windows game exports, or compatibility with existing asset-heavy projects. Upstream online surfaces remain; the editor is not yet offline-only.
 
 ## Development direction
 
 1. **Baseline:** Pin a stable upstream tag, retain its tag and history locally, and verify a clean Windows baseline on Obaid-VM.
-2. **Offline authoring:** Test a new project, save/reopen, preview, and local export without network access. Remove multiplayer and account/subscription checks from eligible local capabilities without unlocking paid third-party content or hosted services.
+2. **Offline authoring:** Extend the verified scratch-project workflow to representative projects and resources. Remove multiplayer and account/subscription checks from eligible local capabilities without unlocking paid third-party content or hosted services.
 3. **Community library:** Evaluate permitted sources for extensions, behaviours, and assets. Keep local import available and test downloaded compatible content with the network disconnected.
 4. **Identity:** English-only interface; two approved themes named Dark and Light; square corners, refreshed UI icons, and LoneForge branding. Preserve the editor layout and docked panel drag behavior. The thin inset around panels is visual, not a new overlay system.
 5. **Distribution:** Build and test on Obaid-VM; publish only validated Windows builds through GitHub Releases. No GitHub Actions or cloud builds.

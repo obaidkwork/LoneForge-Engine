@@ -4,7 +4,9 @@ LoneForge Engine is a Windows-first game editor fork of [GDevelop](https://githu
 
 ## Current status
 
-This branch starts from upstream GDevelop **v5.6.289** (`678ab1a526bcbabd00219f162746b1a5a8945bbc`). This first push contains the upstream application source, LoneForge documentation, and no active GitHub Actions workflows. No LoneForge binary has been released from this baseline. The editor is not yet rebranded or offline-only.
+LoneForge starts from GDevelop **v5.6.289** (`678ab1a526bcbabd00219f162746b1a5a8945bbc`). This source includes English-only editor UI, the Dark and Light themes, and a local-first Projects screen.
+
+An unpackaged Windows build on Obaid-VM passed a scratch-project test with external web requests blocked: create and save to disk, relaunch and reopen from Projects, run the native Preview, and export and run an HTML5 build from a local server. No Windows installer or release has been published. Some upstream online features and branding remain.
 
 ## Planned direction
 
