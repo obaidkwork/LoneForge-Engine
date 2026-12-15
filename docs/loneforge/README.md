@@ -31,6 +31,16 @@ Tested source revision `9796d9649` on December 15, 2026, in an unpackaged Electr
 
 This verifies the scratch-project workflow, not the native file picker interaction, a signed installer, packaged Windows game exports, or compatibility with existing asset-heavy projects. Upstream online surfaces remain; the editor is not yet offline-only.
 
+## Offline-first editor controls
+
+The Windows editor no longer advertises account sign-up, Ask AI, hosted collaboration or version history, or the online Game Dashboard from its main editor surfaces. Home keeps Projects and Community Assets. The desktop storage picker excludes the cloud provider; existing files are not migrated or deleted.
+
+Export now opens the local HTML5, Electron source, and Cordova source options directly. Electron and Cordova output is source for manual packaging, not a Windows installer or a signed mobile app. The community browser and extension finder are separate from authoring and may require internet access for downloads. Third-party licenses still apply.
+
+In a final account-free, network-blocked Windows run, the Projects and Community Assets entry points remained available, while the main hosted controls were absent. The scratch project saved, reopened from Recents after a normal window close, and ran in Preview. The desktop shell persists pending preferences and recent projects when the window closes. The Export dialog generated HTML5, an Electron source package, and a Cordova source package; HTML5 played from localhost. The focused regression suite passed 14 tests. No installer or release was produced.
+
+This pass leaves upstream service implementations in source to simplify future merges. Multiplayer, deeper service removal, and catalog download/import verification remain separate.
+
 ## Development direction
 
 1. **Baseline:** Pin a stable upstream tag, retain its tag and history locally, and verify a clean Windows baseline on Obaid-VM.

@@ -2,7 +2,7 @@
 import React from 'react';
 import MainFrame from './MainFrame';
 import Window from './Utils/Window';
-import ShareDialog from './ExportAndShare/ShareDialog';
+import LocalExportDialog from './ExportAndShare/LocalExporters/LocalExportDialog';
 import Authentication from './Utils/GDevelopServices/Authentication';
 import './UI/icomoon-font.css'; // Styles for Icomoon font.
 
@@ -10,11 +10,6 @@ import './UI/icomoon-font.css'; // Styles for Icomoon font.
 import localResourceSources from './ResourcesList/LocalResourceSources';
 import localResourceExternalEditors from './ResourcesList/LocalResourceExternalEditors';
 import LocalPreviewLauncher from './ExportAndShare/LocalExporters/LocalPreviewLauncher';
-import {
-  localAutomatedExporters,
-  localManualExporters,
-  localOnlineWebExporter,
-} from './ExportAndShare/LocalExporters';
 import ElectronMainMenu from './MainFrame/ElectronMainMenu';
 import makeExtensionsLoader from './JsExtensionsLoader/LocalJsExtensionsLoader';
 import { makeLocalEventsFunctionCodeWriter } from './EventsFunctionsExtensionsLoader/CodeWriters/LocalEventsFunctionCodeWriter';
@@ -28,7 +23,6 @@ import LocalFileStorageProvider from './ProjectsStorage/LocalFileStorageProvider
 import { LocalGDJSDevelopmentWatcher } from './GameEngineFinder/LocalGDJSDevelopmentWatcher';
 import { useCliCommandRunner } from './MainFrame/LocalCliCommandRunner';
 import { exportLocalHtml5Headless } from './ExportAndShare/Headless/ExportLocalHtml5Headless';
-import CloudStorageProvider from './ProjectsStorage/CloudStorageProvider';
 import UrlStorageProvider from './ProjectsStorage/UrlStorageProvider';
 import LocalResourceMover from './ProjectsStorage/ResourceMover/LocalResourceMover';
 import LocalResourceFetcher from './ProjectsStorage/ResourceFetcher/LocalResourceFetcher';
@@ -62,7 +56,6 @@ export const create = (authentication: Authentication): React.Node => {
           storageProviders={[
             LocalFileStorageProvider,
             UrlStorageProvider,
-            CloudStorageProvider,
           ]}
           defaultStorageProvider={LocalFileStorageProvider}
         >
@@ -90,22 +83,7 @@ export const create = (authentication: Authentication): React.Node => {
                 // $FlowFixMe[incompatible-type]
                 <LocalPreviewLauncher {...props} ref={ref} />
               )}
-              renderShareDialog={props => (
-                <ShareDialog
-                  project={props.project}
-                  onSaveProject={props.onSaveProject}
-                  isSavingProject={props.isSavingProject}
-                  onChangeSubscription={props.onChangeSubscription}
-                  onClose={props.onClose}
-                  automatedExporters={localAutomatedExporters}
-                  manualExporters={localManualExporters}
-                  onlineWebExporter={localOnlineWebExporter}
-                  fileMetadata={props.fileMetadata}
-                  storageProvider={props.storageProvider}
-                  initialTab={props.initialTab}
-                  gamesList={props.gamesList}
-                />
-              )}
+              renderShareDialog={props => <LocalExportDialog {...props} />}
               renderGDJSDevelopmentWatcher={
                 isDev ? ({ onGDJSUpdated }) => <LocalGDJSDevelopmentWatcher onGDJSUpdated={onGDJSUpdated} /> : null
               }

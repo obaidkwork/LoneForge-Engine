@@ -350,6 +350,13 @@ function createNewWindow(windowArgs = args) {
     devTools,
   });
 
+  if (!isCliWindow) {
+    newWindow.on('close', () => {
+      // Keep local recents and preferences when the window closes soon after saving.
+      newWindow.webContents.session.flushStorageData();
+    });
+  }
+
   newWindow.on('closed', function() {
     // Remove from tracked windows
     mainWindows.delete(newWindow);

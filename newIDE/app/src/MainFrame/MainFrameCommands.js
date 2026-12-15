@@ -1,4 +1,5 @@
 // @flow
+import { hostedEditorServicesEnabled } from '../Utils/LoneForgeEdition';
 import * as React from 'react';
 import { type I18n } from '@lingui/core';
 import {
@@ -86,7 +87,7 @@ const useMainFrameCommands = (handlers: CommandHandlers) => {
     handler: handlers.onCloseApp,
   });
 
-  useCommand('OPEN_PROFILE', true, {
+  useCommand('OPEN_PROFILE', hostedEditorServicesEnabled, {
     handler: handlers.onOpenProfile,
   });
 
@@ -172,7 +173,7 @@ const useMainFrameCommands = (handlers: CommandHandlers) => {
     handler: handlers.onExportHtml5External,
   });
 
-  useCommand('INVITE_COLLABORATORS', !!handlers.project, {
+  useCommand('INVITE_COLLABORATORS', hostedEditorServicesEnabled && !!handlers.project, {
     handler: handlers.onInviteCollaborators,
   });
 

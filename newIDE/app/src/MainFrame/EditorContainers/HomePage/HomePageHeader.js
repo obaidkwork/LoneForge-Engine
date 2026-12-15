@@ -1,4 +1,5 @@
 // @flow
+import { hostedEditorServicesEnabled } from '../../../Utils/LoneForgeEdition';
 import * as React from 'react';
 import { I18n } from '@lingui/react';
 import { t, Trans } from '@lingui/macro';
@@ -54,7 +55,7 @@ export const HomePageHeader = ({
             <Line noMargin>
               {!!hasProject && (
                 <>
-                  <IconButton
+                  {hostedEditorServicesEnabled && <IconButton
                     size="small"
                     id="main-toolbar-history-button"
                     onClick={onOpenVersionHistory}
@@ -62,7 +63,7 @@ export const HomePageHeader = ({
                     color="default"
                   >
                     <HistoryIcon />
-                  </IconButton>
+                  </IconButton>}
                   <SaveProjectIcon
                     id="main-toolbar-save-button"
                     onSave={onSave}
@@ -74,7 +75,7 @@ export const HomePageHeader = ({
           </Column>
           <Column>
             <LineStackLayout noMargin alignItems="center">
-              {!electron &&
+              {hostedEditorServicesEnabled && !electron &&
                 !isNativeMobileApp() &&
                 (isMobile ? (
                   <IconButton
@@ -94,8 +95,8 @@ export const HomePageHeader = ({
                     leftIcon={<Desktop />}
                   />
                 ))}
-              <UserChip onOpenProfile={onOpenProfile} />
-              {profile && <NotificationChip />}
+              {hostedEditorServicesEnabled && <UserChip onOpenProfile={onOpenProfile} />}
+              {hostedEditorServicesEnabled && profile && <NotificationChip />}
             </LineStackLayout>
           </Column>
         </LineStackLayout>

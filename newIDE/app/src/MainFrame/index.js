@@ -1,4 +1,5 @@
 // @flow
+import { hostedEditorServicesEnabled } from '../Utils/LoneForgeEdition';
 import { onOpenWithPicker as pickLocalProject } from '../ProjectsStorage/LocalFileStorageProvider/LocalProjectOpener';
 import {
   findLocalProjectStorageProvider,
@@ -1199,10 +1200,11 @@ const MainFrame = (props: Props): React.MixedElement => {
 
   useDiscordRichPresence(currentProject);
 
-  const hideAskAi =
+  const hideAskAi = !hostedEditorServicesEnabled || Boolean(
     !!authenticatedUser.limits &&
     !!authenticatedUser.limits.capabilities.classrooms &&
-    authenticatedUser.limits.capabilities.classrooms.hideAskAi;
+    authenticatedUser.limits.capabilities.classrooms.hideAskAi
+  );
 
   const openAskAi = React.useCallback(
     (options: ?OpenAskAiOptions) => {

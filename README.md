@@ -8,6 +8,8 @@ LoneForge starts from GDevelop **v5.6.289** (`678ab1a526bcbabd00219f162746b1a5a8
 
 An unpackaged Windows build on Obaid-VM passed a scratch-project test with external web requests blocked: create and save to disk, relaunch and reopen from Projects, run the native Preview, and export and run an HTML5 build from a local server. No Windows installer or release has been published. Some upstream online features and branding remain.
 
+On Windows, the editor uses **Export** instead of Share. It offers HTML5 plus Electron and Cordova source exports, without an account. The community asset catalog and project extension browser remain accessible separately.
+
 ## Planned direction
 
 - Preserve the upstream editor layout, tabs, and panel drag/docking.

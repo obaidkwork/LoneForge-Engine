@@ -1,4 +1,5 @@
 // @flow
+import { hostedEditorServicesEnabled } from '../../Utils/LoneForgeEdition';
 import { type I18n as I18nType } from '@lingui/core';
 import * as React from 'react';
 import { t, Trans } from '@lingui/macro';
@@ -215,7 +216,7 @@ const PreviewAndShareButtons: React.ComponentType<PreviewAndShareButtonsProps> =
           onClick={onShareClick}
           disabled={!isSharingEnabled}
           icon={<PublishIcon />}
-          label={<Trans>Share</Trans>}
+          label={hostedEditorServicesEnabled ? <Trans>Share</Trans> : <Trans>Export</Trans>}
           // This ID is used for guided lessons, let's keep it stable.
           id="toolbar-publish-button"
         />

@@ -1,4 +1,5 @@
 // @flow
+import { hostedEditorServicesEnabled } from '../../Utils/LoneForgeEdition';
 import { t, Trans } from '@lingui/macro';
 import { type I18n } from '@lingui/core';
 
@@ -168,13 +169,13 @@ const sections: Array<PreferencesSection> = [
       <SceneIcon fontSize={fontSize} color={color} />
     ),
   },
-  {
+  ...(hostedEditorServicesEnabled ? [{
     name: 'ask-ai',
     label: t`Ask AI`,
     getIcon: ({ color, fontSize }) => (
       <RobotFaceIcon fontSize={fontSize} color={color} />
     ),
-  },
+  }] : []),
   {
     name: 'extensions',
     label: t`Extensions`,

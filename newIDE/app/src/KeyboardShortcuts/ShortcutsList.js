@@ -1,4 +1,5 @@
 // @flow
+import { hostedEditorServicesEnabled } from '../Utils/LoneForgeEdition';
 import * as React from 'react';
 import { Trans } from '@lingui/macro';
 import { type I18n } from '@lingui/core';
@@ -72,7 +73,8 @@ const sortCommandsIntoAreasAndGetReverseMap = (
   const areaWiseCommands: { [string]: Array<CommandName> } = {};
   const shortcutContextKeyToCommands: { [string]: Array<CommandName> } = {};
   Object.keys(commandsList)
-    .filter(name => !commandsList[name].noShortcut)
+    .filter(name => !commandsList[name].noShortcut &&
+      (hostedEditorServicesEnabled || !['OPEN_PROFILE', 'INVITE_COLLABORATORS'].includes(name)))
     .forEach(name => {
       // Sort commands by area
       const areaName = commandsList[name].area;

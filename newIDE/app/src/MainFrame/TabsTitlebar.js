@@ -1,4 +1,5 @@
 // @flow
+import { hostedEditorServicesEnabled } from '../Utils/LoneForgeEdition';
 import * as React from 'react';
 
 import MenuIcon from '../UI/CustomSvgIcons/Menu';
@@ -200,6 +201,7 @@ export default function TabsTitlebar({
     limits.capabilities.classrooms.hideAskAi;
 
   const shouldDisplayAskAi =
+    hostedEditorServicesEnabled &&
     preferences.values.showAiAskButtonInTitleBar && displayAskAi && !hideAskAi;
   const isAskAiIconAnimated = useIsAskAiIconAnimated(shouldDisplayAskAi);
 

@@ -1,4 +1,5 @@
 // @flow
+import { hostedEditorServicesEnabled } from '../../../../Utils/LoneForgeEdition';
 import * as React from 'react';
 import SectionContainer from '../SectionContainer';
 import { AssetStore } from '../../../../AssetStore';
@@ -128,7 +129,7 @@ const StoreSection = ({
         onOpenPrivateGameTemplateListingData={
           onOpenPrivateGameTemplateListingData
         }
-        displayPromotions
+        displayPromotions={hostedEditorServicesEnabled}
         onOpenProfile={onOpenProfile}
         courses={courses}
         onCourseOpen={onCourseOpen}

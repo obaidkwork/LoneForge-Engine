@@ -1,4 +1,5 @@
 // @flow
+import { hostedEditorServicesEnabled } from '../Utils/LoneForgeEdition';
 import { t } from '@lingui/macro';
 import { type I18n as I18nType } from '@lingui/core';
 import { type ElectronUpdateStatus } from './UpdaterTools';
@@ -167,22 +168,26 @@ export const buildMainMenuDeclarativeTemplate = ({
         onClickSendEvent: 'main-menu-save-as',
         enabled: canSaveProjectAs,
       },
+      ...(hostedEditorServicesEnabled
+        ? [
+            {
+              label: i18n._(t`Show version history`),
+              onClickSendEvent: 'main-menu-show-version-history',
+              enabled: !!project,
+            },
+            { type: 'separator' },
+            {
+              label: i18n._(t`Invite collaborators`),
+              accelerator: getElectronAccelerator(
+                shortcutMap['INVITE_COLLABORATORS']
+              ),
+              onClickSendEvent: 'main-menu-invite-collaborators',
+              enabled: !!project,
+            },
+          ]
+        : []),
       {
-        label: i18n._(t`Show version history`),
-        onClickSendEvent: 'main-menu-show-version-history',
-        enabled: !!project,
-      },
-      { type: 'separator' },
-      {
-        label: i18n._(t`Invite collaborators`),
-        accelerator: getElectronAccelerator(
-          shortcutMap['INVITE_COLLABORATORS']
-        ),
-        onClickSendEvent: 'main-menu-invite-collaborators',
-        enabled: !!project,
-      },
-      {
-        label: i18n._(t`Export (web, iOS, Android)...`),
+        label: i18n._(t`Export game...`),
         accelerator: getElectronAccelerator(shortcutMap['EXPORT_GAME']),
         onClickSendEvent: 'main-menu-export',
         enabled: !!project,
@@ -279,7 +284,7 @@ export const buildMainMenuDeclarativeTemplate = ({
     label: i18n._(t`Help`),
     role: 'help',
     submenu: [
-      ...(hideAskAi
+      ...(!hostedEditorServicesEnabled || hideAskAi
         ? []
         : [
             {
@@ -287,75 +292,79 @@ export const buildMainMenuDeclarativeTemplate = ({
               onClickSendEvent: 'main-menu-open-ask-ai',
             },
           ]),
-      {
-        label: i18n._(t`GDevelop website`),
-        onClickOpenLink: 'http://gdevelop.io',
-      },
-      { type: 'separator' },
-      {
-        label: i18n._(t`GDevelop games on gd.games`),
-        onClickOpenLink: 'https://gd.games',
-      },
-      {
-        label: i18n._(t`Community Forums`),
-        onClickOpenLink: 'https://forum.gdevelop.io',
-      },
-      {
-        label: i18n._(t`Community Discord Chat`),
-        onClickOpenLink: 'https://discord.gg/gdevelop',
-      },
-      { type: 'separator' },
-      {
-        label: i18n._(t`YouTube channel (tutorials and more)`),
-        onClickOpenLink: 'https://www.youtube.com/c/gdevelopapp',
-      },
-      {
-        label: i18n._(t`TikTok`),
-        onClickOpenLink: 'https://tiktok.com/@gdevelop',
-      },
-      {
-        label: i18n._(t`Twitter`),
-        onClickOpenLink: 'https://twitter.com/gdevelopapp',
-      },
-      {
-        label: i18n._(t`Instagram`),
-        onClickOpenLink: 'https://www.instagram.com/gdevelopapp',
-      },
-      {
-        label: i18n._(t`Facebook`),
-        onClickOpenLink: 'https://facebook.com/gdevelopapp',
-      },
-      {
-        label: i18n._(t`Reddit`),
-        onClickOpenLink: 'https://www.reddit.com/r/gdevelop',
-      },
-      {
-        label: i18n._(t`GitHub repository`),
-        onClickOpenLink: 'https://github.com/4ian/GDevelop',
-      },
-      { type: 'separator' },
-      {
-        label: i18n._(t`Buy GDevelop goodies and swag`),
-        onClickOpenLink: 'https://goodies.gdevelop.io',
-      },
-      {
-        label: i18n._(t`Contribute to GDevelop`),
-        onClickOpenLink: 'https://gdevelop.io/page/contribute',
-      },
-      {
-        label: i18n._(t`Create Extensions for GDevelop`),
-        onClickOpenLink:
-          'https://github.com/4ian/GDevelop/blob/master/newIDE/README-extensions.md',
-      },
-      { type: 'separator' },
-      {
-        label: i18n._(t`Help translate GDevelop`),
-        onClickOpenLink: 'https://crowdin.com/project/gdevelop',
-      },
-      {
-        label: i18n._(t`Report a wrong translation`),
-        onClickOpenLink: 'https://github.com/4ian/GDevelop/issues/969',
-      },
+      ...(hostedEditorServicesEnabled
+        ? [
+            {
+              label: i18n._(t`GDevelop website`),
+              onClickOpenLink: 'http://gdevelop.io',
+            },
+            { type: 'separator' },
+            {
+              label: i18n._(t`GDevelop games on gd.games`),
+              onClickOpenLink: 'https://gd.games',
+            },
+            {
+              label: i18n._(t`Community Forums`),
+              onClickOpenLink: 'https://forum.gdevelop.io',
+            },
+            {
+              label: i18n._(t`Community Discord Chat`),
+              onClickOpenLink: 'https://discord.gg/gdevelop',
+            },
+            { type: 'separator' },
+            {
+              label: i18n._(t`YouTube channel (tutorials and more)`),
+              onClickOpenLink: 'https://www.youtube.com/c/gdevelopapp',
+            },
+            {
+              label: i18n._(t`TikTok`),
+              onClickOpenLink: 'https://tiktok.com/@gdevelop',
+            },
+            {
+              label: i18n._(t`Twitter`),
+              onClickOpenLink: 'https://twitter.com/gdevelopapp',
+            },
+            {
+              label: i18n._(t`Instagram`),
+              onClickOpenLink: 'https://www.instagram.com/gdevelopapp',
+            },
+            {
+              label: i18n._(t`Facebook`),
+              onClickOpenLink: 'https://facebook.com/gdevelopapp',
+            },
+            {
+              label: i18n._(t`Reddit`),
+              onClickOpenLink: 'https://www.reddit.com/r/gdevelop',
+            },
+            {
+              label: i18n._(t`GitHub repository`),
+              onClickOpenLink: 'https://github.com/4ian/GDevelop',
+            },
+            { type: 'separator' },
+            {
+              label: i18n._(t`Buy GDevelop goodies and swag`),
+              onClickOpenLink: 'https://goodies.gdevelop.io',
+            },
+            {
+              label: i18n._(t`Contribute to GDevelop`),
+              onClickOpenLink: 'https://gdevelop.io/page/contribute',
+            },
+            {
+              label: i18n._(t`Create Extensions for GDevelop`),
+              onClickOpenLink:
+                'https://github.com/4ian/GDevelop/blob/master/newIDE/README-extensions.md',
+            },
+            { type: 'separator' },
+            {
+              label: i18n._(t`Help translate GDevelop`),
+              onClickOpenLink: 'https://crowdin.com/project/gdevelop',
+            },
+            {
+              label: i18n._(t`Report a wrong translation`),
+              onClickOpenLink: 'https://github.com/4ian/GDevelop/issues/969',
+            },
+          ]
+        : []),
       ...(isMacLike() && isDesktop
         ? []
         : [
@@ -386,17 +395,17 @@ export const buildMainMenuDeclarativeTemplate = ({
   // macOS has a menu with the name of the app.
   if (isMacLike() && isApplicationTopLevelMenu) {
     template.unshift({
-      label: i18n._(t`GDevelop 5`),
+      label: i18n._(t`LoneForge Engine`),
       submenu: [
         {
           label: i18n._(t`About LoneForge Engine`),
           onClickSendEvent: 'main-menu-open-about',
         },
         { type: 'separator' },
-        {
+        ...(hostedEditorServicesEnabled ? [{
           label: i18n._(t`My Profile`),
           onClickSendEvent: 'main-menu-open-profile',
-        },
+        }] : []),
         {
           label: i18n._(t`Preferences`),
           onClickSendEvent: 'main-menu-open-preferences',

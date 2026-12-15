@@ -1,4 +1,5 @@
 // @flow
+import { hostedEditorServicesEnabled } from '../../Utils/LoneForgeEdition';
 import { t } from '@lingui/macro';
 import * as React from 'react';
 import { Toolbar, ToolbarGroup } from '../../UI/Toolbar';
@@ -65,15 +66,17 @@ const LeftButtonsToolbarGroup = React.memo<LeftButtonsToolbarGroupProps>(
     return (
       <>
         <ToolbarGroup firstChild>
-          <IconButton
-            size="small"
-            id="toolbar-history-button"
-            onClick={props.onOpenVersionHistory}
-            tooltip={t`Open version history`}
-            color="default"
-          >
-            <HistoryIcon />
-          </IconButton>
+          {hostedEditorServicesEnabled && (
+            <IconButton
+              size="small"
+              id="toolbar-history-button"
+              onClick={props.onOpenVersionHistory}
+              tooltip={t`Open version history`}
+              color="default"
+            >
+              <HistoryIcon />
+            </IconButton>
+          )}
           <SaveProjectIcon
             id="toolbar-save-button"
             onSave={props.onSave}

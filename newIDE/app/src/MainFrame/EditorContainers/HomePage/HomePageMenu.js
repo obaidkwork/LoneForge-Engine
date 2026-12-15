@@ -1,4 +1,5 @@
 // @flow
+import { hostedEditorServicesEnabled } from '../../../Utils/LoneForgeEdition';
 import * as React from 'react';
 import { Trans } from '@lingui/macro';
 import { Column, Line } from '../../../UI/Grid';
@@ -66,7 +67,7 @@ const homePageMenuTabs: { [tab: HomeTab]: HomePageMenuTab } = {
     ),
   },
   shop: {
-    label: <Trans>Shop</Trans>,
+    label: hostedEditorServicesEnabled ? <Trans>Shop</Trans> : <Trans>Community Assets</Trans>,
     tab: 'shop',
     id: 'home-shop-tab',
     getIcon: ({ color, fontSize }) => (
@@ -104,6 +105,7 @@ export const getTabsToDisplay = ({
 }: {|
   limits: ?Limits,
 |}): HomePageMenuTab[] => {
+  if (!hostedEditorServicesEnabled) return [homePageMenuTabs.create, homePageMenuTabs.shop];
   const displayPlayTab =
     !limits ||
     !(

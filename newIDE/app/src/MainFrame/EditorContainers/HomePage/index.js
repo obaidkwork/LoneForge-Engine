@@ -1,4 +1,5 @@
 // @flow
+import { hostedEditorServicesEnabled } from '../../../Utils/LoneForgeEdition';
 import * as React from 'react';
 import { I18n } from '@lingui/react';
 import { type RenderEditorContainerPropsWithRef } from '../BaseEditor';
@@ -340,7 +341,10 @@ export const HomePage: React.ComponentType<Props> = React.memo<Props>(
       const { isMobile } = useResponsiveWindowSize();
       const initialTab = getRequestedTab(routeArguments) || 'create';
 
-      const [activeTab, setActiveTab] = React.useState<HomeTab>(initialTab);
+      const [requestedHomeTab, setActiveTab] = React.useState<HomeTab>(initialTab);
+      const activeTab = hostedEditorServicesEnabled || requestedHomeTab === 'shop'
+        ? requestedHomeTab
+        : 'create';
 
       const { setInitialPackUserFriendlySlug } = React.useContext(
         AssetStoreContext

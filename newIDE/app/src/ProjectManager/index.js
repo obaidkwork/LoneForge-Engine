@@ -1,4 +1,5 @@
 // @flow
+import { hostedEditorServicesEnabled } from '../Utils/LoneForgeEdition';
 import { Trans } from '@lingui/macro';
 import { I18n } from '@lingui/react';
 import { type I18n as I18nType } from '@lingui/core';
@@ -1663,6 +1664,7 @@ const ProjectManager = React.forwardRef<Props, ProjectManagerInterface>(
                         'res/icons_default/project_resources_black.svg'
                       )
                     ),
+                    ...(hostedEditorServicesEnabled ? [
                     new LeafTreeViewItem(
                       new ActionTreeViewItemContent(
                         gameDashboardItemId,
@@ -1671,6 +1673,7 @@ const ProjectManager = React.forwardRef<Props, ProjectManagerInterface>(
                         'res/icons_default/graphs_black.svg'
                       )
                     ),
+                    ] : []),
                   ];
                 },
               },
