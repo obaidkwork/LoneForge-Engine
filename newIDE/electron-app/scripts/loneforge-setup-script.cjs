@@ -1,4 +1,3 @@
-
 const fs = require('node:fs');
 const path = require('node:path');
 
@@ -13,6 +12,18 @@ module.exports = function prepareLoneForgeSetup(templateDir, destination) {
   const write = (name, contents) => fs.writeFileSync(path.join(destination, name), contents);
   fs.mkdirSync(destination, { recursive: true });
   const assisted = read('assistedInstaller.nsh');
+  // Stock NSIS reads a fixed-size block from a variable-length Shell buffer.
+  // Registered paths and /D still take precedence. Do not dereference that buffer.
+  const multiUser = read('multiUser.nsh');
+  const knownFolder = multiUser.match(/^[ \t]+System::Store S\n[\s\S]*?^[ \t]+System::Store L$/m);
+  if (!knownFolder || !knownFolder[0].includes('SHGetKnownFolderPath')) {
+    throw new Error('Unexpected per-user NSIS folder lookup');
+  }
+  write('loneforge-multi-user.nsh', substitute(multiUser, knownFolder[0], [
+    '    ${IfNot} ${FileExists} "$0\\*.*"',
+    '      StrCpy $0 "$LOCALAPPDATA"',
+    '    ${EndIf}',
+  ].join('\n')));
   const init = assisted.indexOf('!macro initMultiUser');
   if (init < 0) throw new Error('NSIS initMultiUser is missing');
   write('loneforge-setup-init.nsh', assisted.slice(init));
@@ -38,7 +49,10 @@ module.exports = function prepareLoneForgeSetup(templateDir, destination) {
     '  ${EndIf}',
     '!macroend',
   ].join('\n');
-  let script = substitute(read('installer.nsi'), '!include "allowOnlyOneInstallerInstance.nsh"', [
+  let script = substitute(read('installer.nsi'), '!include "multiUser.nsh"', [
+    '!addincludedir "' + destination + '"', '!include "loneforge-multi-user.nsh"',
+  ].join('\n'));
+  script = substitute(script, '!include "allowOnlyOneInstallerInstance.nsh"', [
     safeCheck, '!addincludedir "' + destination + '"', '!include "loneforge-process-check.nsh"',
   ].join('\n'));
   // Both installer and uninstaller live in this script, so declare the stock

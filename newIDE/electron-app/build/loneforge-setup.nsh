@@ -239,12 +239,6 @@ Function LF_Resolve
   ${If} $LFTarget == ""
     Return
   ${EndIf}
-  StrCpy $0 $LFTarget 3
-  System::Call 'kernel32::GetDriveTypeW(w r0)i.r1'
-  ${If} $1 != 3
-    StrCpy $LFTarget ""
-    Return
-  ${EndIf}
   StrLen $0 $LFTarget
   ${If} $0 > 3
     StrCpy $0 $LFTarget 1 -1
@@ -351,6 +345,12 @@ Function LF_ValidateInstallTarget
     Goto LF_TargetDone
   ${EndIf}
   StrCpy $INSTDIR $LFTarget
+  StrCpy $0 $LFTarget 3
+  System::Call 'kernel32::GetDriveTypeW(w r0)i.r1'
+  ${If} $1 != 3
+    StrCpy $LFError "Choose a folder on a local fixed drive."
+    Goto LF_TargetDone
+  ${EndIf}
   ${GetParent} "$INSTDIR" $0
   System::Call 'kernel32::GetFileAttributesW(w r0)i.r1'
   IntOp $2 $1 & 0x10
