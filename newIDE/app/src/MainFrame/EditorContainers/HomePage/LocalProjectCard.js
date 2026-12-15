@@ -1,7 +1,7 @@
 // @flow
 import * as React from 'react';
 import { t } from '@lingui/macro';
-import { useLingui } from '@lingui/react';
+import { I18n } from '@lingui/react';
 import IconButton from '../../../UI/IconButton';
 import Trash from '../../../UI/CustomSvgIcons/Trash';
 import { type FileMetadata } from '../../../ProjectsStorage';
@@ -19,7 +19,6 @@ type Props = {|
 |};
 
 export default function LocalProjectCard({ file, onOpen, onRemove }: Props): React.Node {
-  const { i18n } = useLingui();
   const { fileIdentifier, name } = file;
   const displayName = name || (path ? path.basename(fileIdentifier) : fileIdentifier);
   const [cover, setCover] = React.useState<?string>(null);
@@ -68,13 +67,16 @@ export default function LocalProjectCard({ file, onOpen, onRemove }: Props): Rea
         </span>
       </button>
       <div className="loneforge-project-remove">
-        <IconButton
-          aria-label={i18n._(t`Remove ${displayName} from Recents`)}
-          tooltip={t`Remove ${displayName} from Recents`}
-          onClick={onRemove}
-        >
-          <Trash fontSize="small" />
-        </IconButton>
+        <I18n>
+          {({ i18n }) => {
+            const label = t`Remove ${displayName} from Recents`;
+            return (
+              <IconButton aria-label={i18n._(label)} tooltip={label} onClick={onRemove}>
+                <Trash fontSize="small" />
+              </IconButton>
+            );
+          }}
+        </I18n>
       </div>
     </li>
   );
