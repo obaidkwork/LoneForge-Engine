@@ -1,4 +1,5 @@
 // @flow
+import { findLocalProjectStorageProvider } from './LocalProjectDefaults';
 import * as React from 'react';
 import { Trans, t } from '@lingui/macro';
 import {
@@ -265,16 +266,14 @@ const NewProjectSetupDialog = ({
     false
   );
   const newProjectsDefaultFolder = app
-    ? findEmptyPathInWorkspaceFolder(app, values.newProjectsDefaultFolder || '')
+    ? findEmptyPathInWorkspaceFolder(app, values.newProjectsDefaultFolder || null)
     : '';
+  const localFileStorageProvider = findLocalProjectStorageProvider(storageProviders);
   const [
     storageProviderForCreation,
     setStorageProviderForCreation,
   ] = React.useState<StorageProvider>(
     (): StorageProvider => {
-      const localFileStorageProvider = storageProviders.find(
-        ({ internalName }) => internalName === 'LocalFile'
-      );
       const cloudStorageProvider = storageProviders.find(
         ({ internalName }) => internalName === 'Cloud'
       );
@@ -299,19 +298,9 @@ const NewProjectSetupDialog = ({
         return emptyStorageProvider;
       }
 
-      // Try to use the storage provider stored in user preferences.
-      if (values.newProjectsDefaultStorageProviderName === 'Empty')
-        return emptyStorageProvider;
-      if (preferredStorageProvider) return preferredStorageProvider;
-
-      // If preferred storage provider not found, push Cloud storage provider if user authenticated.
-      if (authenticated) {
-        if (cloudStorageProvider) return cloudStorageProvider;
-      }
-
-      if (localFileStorageProvider) return localFileStorageProvider;
-
-      return emptyStorageProvider;
+      // A normal project starts on disk, or in memory in the web renderer.
+      // The last cloud selection must never force someone to sign in to create.
+      return localFileStorageProvider || emptyStorageProvider;
     }
   );
   const [saveAsLocation, setSaveAsLocation] = React.useState<?SaveAsLocation>(
@@ -842,54 +831,56 @@ const NewProjectSetupDialog = ({
                   maxLength={CLOUD_PROJECT_NAME_MAX_LENGTH}
                   fullWidth
                 />
-                <SelectField
-                  fullWidth
-                  disabled={isLoading}
-                  floatingLabelText={<Trans>Where to store this project</Trans>}
-                  value={storageProviderForCreation.internalName}
-                  onChange={(e, i, newValue: string) => {
-                    setNewProjectsDefaultStorageProviderName(newValue);
-                    const newStorageProvider =
-                      storageProviders.find(
-                        ({ internalName }) => internalName === newValue
-                      ) || emptyStorageProvider;
-                    setStorageProviderForCreation(newStorageProvider);
+                {!!selectedPrivateGameTemplateListingData && (
+                  <SelectField
+                    fullWidth
+                    disabled={isLoading}
+                    floatingLabelText={<Trans>Where to store this project</Trans>}
+                    value={storageProviderForCreation.internalName}
+                    onChange={(e, i, newValue: string) => {
+                      setNewProjectsDefaultStorageProviderName(newValue);
+                      const newStorageProvider =
+                        storageProviders.find(
+                          ({ internalName }) => internalName === newValue
+                        ) || emptyStorageProvider;
+                      setStorageProviderForCreation(newStorageProvider);
 
-                    // Reset the save as location, to avoid mixing it between storage providers
-                    // and give a chance to the storage provider to set it to a default value.
-                    setSaveAsLocation(null);
-                  }}
-                >
-                  {storageProviders
-                    // Filter out storage providers who are supposed to be used for storage initially
-                    // (for example: the "URL" storage provider, which is read only,
-                    // or the "DownloadFile" storage provider, which is not a persistent storage).
-                    .filter(
-                      availableStorageProvider =>
-                        !!availableStorageProvider.renderNewProjectSaveAsLocationChooser
-                    )
-                    .map(availableStorageProvider => (
+                      // Reset the save as location, to avoid mixing it between storage providers
+                      // and give a chance to the storage provider to set it to a default value.
+                      setSaveAsLocation(null);
+                    }}
+                  >
+                    {storageProviders
+                      // Filter out storage providers who are supposed to be used for storage initially
+                      // (for example: the "URL" storage provider, which is read only,
+                      // or the "DownloadFile" storage provider, which is not a persistent storage).
+                      .filter(
+                        availableStorageProvider =>
+                          !!availableStorageProvider.renderNewProjectSaveAsLocationChooser
+                      )
+                      .map(availableStorageProvider => (
+                        <SelectOption
+                          key={availableStorageProvider.internalName}
+                          value={availableStorageProvider.internalName}
+                          label={availableStorageProvider.name}
+                          disabled={availableStorageProvider.disabled}
+                        />
+                      ))}
+                    {!electron && !isNativeMobileApp() && (
                       <SelectOption
-                        key={availableStorageProvider.internalName}
-                        value={availableStorageProvider.internalName}
-                        label={availableStorageProvider.name}
-                        disabled={availableStorageProvider.disabled}
+                        value={'FakeLocalFile'}
+                        label={t`Save on your computer: download GDevelop desktop app`}
+                        disabled
                       />
-                    ))}
-                  {!electron && !isNativeMobileApp() && (
-                    <SelectOption
-                      value={'FakeLocalFile'}
-                      label={t`Save on your computer: download GDevelop desktop app`}
-                      disabled
-                    />
-                  )}
-                  {shouldAllowCreatingProjectWithoutSaving && (
-                    <SelectOption
-                      value={emptyStorageProvider.internalName}
-                      label={t`Don't save this project now`}
-                    />
-                  )}
-                </SelectField>
+                    )}
+                    {shouldAllowCreatingProjectWithoutSaving && (
+                      <SelectOption
+                        value={emptyStorageProvider.internalName}
+                        label={t`Don't save this project now`}
+                      />
+                    )}
+                  </SelectField>
+                )}
                 {!needUserAuthenticationForStorage &&
                   storageProviderForCreation.renderNewProjectSaveAsLocationChooser &&
                   storageProviderForCreation.renderNewProjectSaveAsLocationChooser(

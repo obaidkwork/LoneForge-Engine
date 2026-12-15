@@ -2,7 +2,7 @@
 
 ## What is available now
 
-The repository contains the clean upstream application baseline. The staged changes below are goals, not features of this source snapshot. No Windows package or new release is part of the first source push.
+This source tree builds on the pinned upstream baseline. The following sections describe the working source; the development direction below is not a release checklist that has already been completed. No Windows installer is included.
 
 ## Editor language
 
@@ -14,7 +14,13 @@ On Obaid-VM, the focused locale tests passed for non-English browser settings an
 
 The editor theme menu offers Dark and Light only. Dark uses graphite and amber; Light uses a warm neutral base and the same amber for primary actions. Both use upstream theme infrastructure with local token overrides, the supplied LoneForge logo variants, and a code editor appearance that follows the app theme. Older Light selections migrate to Light; unsupported themes fall back to Dark.
 
-This first skin pass squares the main controls, tabs, and Mosaic panels, and adds a small inset to the docked 2D panels without changing their drag or dock behavior. A full icon replacement, native packaging, and a screen-by-screen corner audit are not part of this commit.
+The skin squares the main controls, refreshes 66 shared icons, and adds a small inset to the docked 2D panels without changing their drag or dock behavior. Preview, selected toolbar controls, and settings toggles use theme-specific amber tones. The Objects panel uses a compact, labelled add action. A full icon replacement, native packaging, and a screen-by-screen corner audit remain separate.
+
+## Local projects
+
+Home opens on Projects and lists only recent files from the local file provider. On the desktop, Open project goes directly to the native file picker, and new ordinary projects use the local file provider without signing in. The default workspace is LoneForge Projects in the user home folder, outside the usual OneDrive Documents directory. An explicitly chosen custom workspace stays in use. The browser renderer can create an unsaved project in memory when native file access is unavailable.
+
+This pass does not remove every upstream online surface or validate native packaging, all save and reopen workflows, or local export. Such checks are still required before release.
 
 ## Development direction
 

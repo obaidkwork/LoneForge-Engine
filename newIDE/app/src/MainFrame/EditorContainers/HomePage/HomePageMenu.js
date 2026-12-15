@@ -58,7 +58,7 @@ export type HomePageMenuTab = {|
 
 const homePageMenuTabs: { [tab: HomeTab]: HomePageMenuTab } = {
   create: {
-    label: <Trans>Create</Trans>,
+    label: <Trans>Projects</Trans>,
     tab: 'create',
     id: 'home-create-tab',
     getIcon: ({ color, fontSize }) => (

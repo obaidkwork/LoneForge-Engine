@@ -20,17 +20,10 @@ const findEmptyPath = (basePath: string) => {
 };
 
 /**
- * Returns the default workspace folder from the Documents folder or the Home folder
+ * Keep the default outside Windows Documents, which can be synced by OneDrive.
  */
 export const findDefaultFolder = (electronApp: any): string => {
-  let documentsPath = '';
-  try {
-    documentsPath = electronApp.getPath('documents');
-  } catch (ex) {
-    // A user may not have the Documents folder defined on Windows.
-    documentsPath = electronApp.getPath('home');
-  }
-  return path.join(documentsPath, 'GDevelop projects');
+  return path.join(electronApp.getPath('home'), 'LoneForge Projects');
 };
 
 /**
@@ -40,7 +33,15 @@ export const findEmptyPathInWorkspaceFolder = (
   electronApp: any,
   defaultFolder: string | null
 ): string => {
-  const folder =
-    defaultFolder === null ? findDefaultFolder(electronApp) : defaultFolder;
+  let folder = defaultFolder;
+  if (folder) {
+    try {
+      const legacyDefault = path.join(electronApp.getPath('documents'), 'GDevelop projects');
+      if (path.normalize(folder) === path.normalize(legacyDefault)) folder = null;
+    } catch (ex) {
+      // Preserve an explicitly chosen folder if Documents is unavailable.
+    }
+  }
+  if (!folder) folder = findDefaultFolder(electronApp);
   return findEmptyPath(folder);
 };

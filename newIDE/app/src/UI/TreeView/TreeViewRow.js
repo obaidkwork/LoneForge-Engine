@@ -467,6 +467,7 @@ const TreeViewRow = <Item: ItemBaseAttributes>(
                       rightButton.primary ? (
                         <TreeViewRightPrimaryButton
                           id={rightButton.id}
+                          accessibleLabel={rightButton.label}
                           key={rightButtonIndex}
                           onClick={e => {
                             e.stopPropagation();

@@ -227,7 +227,7 @@ export type EditorTabsPaneCommonProps = {|
   ) => void,
   onEditorTabClosing: (editorTab: EditorTab) => void,
   canOpen: boolean,
-  openOpenFromStorageProviderDialog: () => void,
+  onChooseLocalProjectFromHome: () => void,
   openFromFileMetadataWithStorageProvider: (
     file: FileMetadataAndStorageProviderName
   ) => Promise<void>,
@@ -409,7 +409,7 @@ const EditorTabsPane: React.ComponentType<{
     onNavigateToEventFromGlobalSearch,
     onEditorTabClosing,
     canOpen,
-    openOpenFromStorageProviderDialog,
+    onChooseLocalProjectFromHome,
     openFromFileMetadataWithStorageProvider,
     openNewProjectDialog,
     openProjectManager,
@@ -852,7 +852,7 @@ const EditorTabsPane: React.ComponentType<{
                     onNavigateToEventFromGlobalSearch,
                     unsavedChanges: unsavedChanges,
                     canOpen,
-                    onChooseProject: () => openOpenFromStorageProviderDialog(),
+                    onChooseProject: onChooseLocalProjectFromHome,
                     onOpenRecentFile: openFromFileMetadataWithStorageProvider,
                     onOpenNewProjectSetupDialog: openNewProjectDialog,
                     onOpenProjectManager: () => openProjectManager(true),

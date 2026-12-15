@@ -10,9 +10,7 @@ export const onOpenWithPicker = (): Promise<?FileMetadata> => {
   return openFilePicker({
     title: 'Open a project',
     properties: ['openFile'],
-    message:
-      'If you want to open your GDevelop 4 project, be sure to save it as a .json file',
-    filters: [{ name: 'GDevelop 5 project', extensions: ['json'] }],
+    filters: [{ name: 'LoneForge project', extensions: ['json'] }],
     // $FlowFixMe[incompatible-type]
   }).then(filePath => (filePath ? { fileIdentifier: filePath } : null));
 };

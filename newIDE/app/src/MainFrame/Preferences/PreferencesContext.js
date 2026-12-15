@@ -436,7 +436,7 @@ export const initialPreferences = {
     projectLastUsedPaths: {},
     defaultEditorMosaicNodes: {},
     recentProjectFiles: ([]: Array<empty>),
-    autoOpenMostRecentProject: true,
+    autoOpenMostRecentProject: false,
     hasProjectOpened: false,
     userShortcutMap: {},
     newObjectDialogDefaultTab: ((electron
@@ -461,7 +461,7 @@ export const initialPreferences = {
     showBasicProfilingCounters: false,
     inAppTutorialsProgress: {},
     newProjectsDefaultFolder: ((app ? findDefaultFolder(app) : ''): string),
-    newProjectsDefaultStorageProviderName: 'Cloud',
+    newProjectsDefaultStorageProviderName: 'LocalFile',
     useShortcutToClosePreviewWindow: true,
     watchProjectFolderFilesForLocalProjects: true,
     lastClaimableProductsDialogMonth: null,

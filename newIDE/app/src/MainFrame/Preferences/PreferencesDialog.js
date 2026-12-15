@@ -447,7 +447,7 @@ const PreferencesDialog = ({
     setTakeScreenshotOnPreview,
     setShowAiAskButtonInTitleBar,
     setAutomaticallyUseCreditsForAiRequests,
-    setShowCreateSectionByDefault,
+
     setDisableNpmScriptConfirmation,
     setUseBackgroundSerializerForSaving,
     setShowJsTypeError,
@@ -660,17 +660,6 @@ const PreferencesDialog = ({
       case 'general':
         return {
           settings: [
-            {
-              id: 'show-create-section-by-default',
-              label: i18n._(
-                t`Show the "Create" section by default when opening GDevelop`
-              ),
-              renderControl: () =>
-                renderToggle(
-                  values.showCreateSectionByDefault,
-                  setShowCreateSectionByDefault
-                ),
-            },
             {
               id: 'auto-open-most-recent-project',
               label: i18n._(
@@ -1518,15 +1507,6 @@ const PreferencesDialog = ({
             )
           }
         />,
-        currentTab === 'preferences' && !isMobile ? (
-          <FlatButton
-            key="translate"
-            label={<Trans>Help translate GDevelop</Trans>}
-            onClick={() =>
-              Window.openExternalURL('https://crowdin.com/project/gdevelop')
-            }
-          />
-        ) : null,
         currentTab === 'shortcuts' && !isSearching ? (
           <FlatButton
             key="reset-all-shortcuts"

@@ -1,4 +1,9 @@
 // @flow
+import { onOpenWithPicker as pickLocalProject } from '../ProjectsStorage/LocalFileStorageProvider/LocalProjectOpener';
+import {
+  findLocalProjectStorageProvider,
+  getLocalRecentProjects,
+} from '../ProjectCreation/LocalProjectDefaults';
 
 import * as React from 'react';
 import { type State } from './MainFrameState';
@@ -5025,6 +5030,26 @@ const MainFrame = (props: Props): React.MixedElement => {
     ]
   );
 
+  const chooseLocalProjectFromHome = React.useCallback(async () => {
+    const provider = findLocalProjectStorageProvider(props.storageProviders);
+    if (!provider) return;
+    try {
+      const fileMetadata = await pickLocalProject();
+      if (fileMetadata) {
+        await openFromFileMetadataWithStorageProvider({
+          fileMetadata,
+          storageProviderName: provider.internalName,
+        });
+      }
+    } catch (error) {
+      showErrorBox({
+        message: i18n._(t`Unable to open the project.`),
+        errorId: 'local-project-picker-error',
+        rawError: error,
+      });
+    }
+  }, [props.storageProviders, openFromFileMetadataWithStorageProvider, i18n]);
+
   const onOpenCloudProjectOnSpecificVersion = React.useCallback(
     ({
       fileMetadata,
@@ -6073,6 +6098,10 @@ const MainFrame = (props: Props): React.MixedElement => {
             hadProjectOpenedDuringLastSession,
           } = preferences;
 
+          const lastLocalProject = getLocalRecentProjects(
+            getRecentProjectFiles(null)
+          )[0];
+
           if (initialFileMetadataToOpen) {
             // Open the initial file metadata (i.e: the file that was passed
             // as argument and recognized by a storage provider). Note that the storage
@@ -6092,10 +6121,10 @@ const MainFrame = (props: Props): React.MixedElement => {
             !Window.isRunningCommandFromCli() &&
             getAutoOpenMostRecentProject() &&
             hadProjectOpenedDuringLastSession() &&
-            getRecentProjectFiles()[0]
+            lastLocalProject
           ) {
-            // Re-open the last opened project, if any and if asked to.
-            const fileMetadataAndStorageProviderName = getRecentProjectFiles()[0];
+            // Only resume a local project and only when the preference is enabled.
+            const fileMetadataAndStorageProviderName = lastLocalProject;
             const storageProvider = findStorageProviderFor(
               i18n,
               props.storageProviders,
@@ -6458,7 +6487,7 @@ const MainFrame = (props: Props): React.MixedElement => {
     canOpen: !!props.storageProviders.filter(
       ({ hiddenInOpenDialog }) => !hiddenInOpenDialog
     ).length,
-    openOpenFromStorageProviderDialog: openOpenFromStorageProviderDialog,
+    onChooseLocalProjectFromHome: chooseLocalProjectFromHome,
     openFromFileMetadataWithStorageProvider: openFromFileMetadataWithStorageProvider,
     openNewProjectDialog: openNewProjectDialog,
     openProjectManager: openProjectManager,

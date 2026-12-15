@@ -1289,11 +1289,6 @@ const ObjectsList = React.forwardRef<Props, ObjectsListInterface>(
       [projectScopedContainersAccessor]
     );
 
-    const isEntirelyEmpty =
-      objectsContainer.getObjectsCount() === 0 &&
-      (!globalObjectsContainer ||
-        globalObjectsContainer.getObjectsCount() === 0);
-
     const buildPasteMenuItem = React.useCallback(
       (
         i18n: I18nType,
@@ -1374,7 +1369,6 @@ const ObjectsList = React.forwardRef<Props, ObjectsListInterface>(
               i18n._(labels.localScopeObjectsTitle),
               {
                 primary: true,
-                showPrimaryLabel: isEntirelyEmpty,
                 icon: <Add />,
                 label: t`Add object`,
                 click: () => {
@@ -1420,7 +1414,7 @@ const ObjectsList = React.forwardRef<Props, ObjectsListInterface>(
             ),
             placeholder: new PlaceHolderTreeViewItem(
               sceneObjectsEmptyPlaceholderId,
-              i18n._(t`Start by adding a new object.`),
+              i18n._(t`No objects yet.`),
               () => [buildPasteMenuItem(i18n, objectsRootFolder, false)]
             ),
             objectTreeViewItemProps,
@@ -1437,7 +1431,6 @@ const ObjectsList = React.forwardRef<Props, ObjectsListInterface>(
         objectTreeViewItemProps,
         objectFolderTreeViewItemProps,
         objectsRootFolder,
-        isEntirelyEmpty,
         isListLocked,
         addFolder,
         expandFolders,

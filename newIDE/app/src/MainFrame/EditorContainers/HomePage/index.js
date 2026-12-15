@@ -19,6 +19,8 @@ import LearnSection from './LearnSection';
 import { type LearnCategory } from './LearnSection/Utils';
 import PlaySection from './PlaySection';
 import CreateSection from './CreateSection';
+import LocalProjectsSection from './LocalProjectsSection';
+import { findLocalProjectStorageProvider } from '../../../ProjectCreation/LocalProjectDefaults';
 import StoreSection from './StoreSection';
 import { TutorialContext } from '../../../Tutorial/TutorialContext';
 import { ExampleStoreContext } from '../../../AssetStore/ExampleStore/ExampleStoreContext';
@@ -47,7 +49,6 @@ import { type GamesList } from '../../../GameDashboard/UseGamesList';
 import { type GamesPlatformFrameTools } from './PlaySection/UseGamesPlatformFrame';
 import { type CourseChapter } from '../../../Utils/GDevelopServices/Asset';
 import useCourses from './UseCourses';
-import PreferencesContext from '../../Preferences/PreferencesContext';
 import { BundleStoreContext } from '../../../AssetStore/Bundles/BundleStoreContext';
 import {
   setEditorHotReloadNeeded,
@@ -337,17 +338,7 @@ export const HomePage: React.ComponentType<Props> = React.memo<Props>(
       );
 
       const { isMobile } = useResponsiveWindowSize();
-      const {
-        values: { showCreateSectionByDefault },
-      } = React.useContext(PreferencesContext);
-      const tabRequestedAtOpening = React.useRef<HomeTab | null>(
-        getRequestedTab(routeArguments)
-      );
-      const initialTab = tabRequestedAtOpening.current
-        ? tabRequestedAtOpening.current
-        : showCreateSectionByDefault
-        ? 'create'
-        : 'learn';
+      const initialTab = getRequestedTab(routeArguments) || 'create';
 
       const [activeTab, setActiveTab] = React.useState<HomeTab>(initialTab);
 
@@ -616,7 +607,15 @@ export const HomePage: React.ComponentType<Props> = React.memo<Props>(
             <TeamProvider>
               <div style={isMobile ? styles.mobileContainer : styles.container}>
                 <div style={styles.scrollableContainer}>
-                  {activeTab === 'create' && (
+                  {activeTab === 'create' && !openedGame && (
+                    <LocalProjectsSection
+                      onOpenProject={onOpenRecentFile}
+                      onOpenNewProjectSetupDialog={onOpenNewProjectSetupDialog}
+                      onChooseProject={onChooseProject}
+                      canOpen={canOpen && !!findLocalProjectStorageProvider(storageProviders)}
+                    />
+                  )}
+                  {activeTab === 'create' && !!openedGame && (
                     <CreateSection
                       project={project}
                       currentFileMetadata={fileMetadata}

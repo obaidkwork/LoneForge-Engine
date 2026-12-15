@@ -8,6 +8,7 @@ import { type MessageDescriptor } from '../../Utils/i18n/MessageDescriptor.flow'
 
 export type TreeViewRightPrimaryButtonProps = {|
   label?: MessageDescriptor,
+  accessibleLabel?: MessageDescriptor,
   disabled?: boolean,
   icon?: React.Node,
   id?: ?string,
@@ -19,7 +20,7 @@ export const TreeViewRightPrimaryButton: React.ComponentType<{
   +ref?: React.RefSetter<ButtonInterface>,
 }> = React.forwardRef<TreeViewRightPrimaryButtonProps, ButtonInterface>(
   (
-    { label, icon, disabled, ...otherProps }: TreeViewRightPrimaryButtonProps,
+    { label, accessibleLabel, icon, disabled, ...otherProps }: TreeViewRightPrimaryButtonProps,
     ref
   ) => {
     // In theory, focus ripple is only shown after a keyboard interaction
@@ -32,6 +33,8 @@ export const TreeViewRightPrimaryButton: React.ComponentType<{
       <I18n>
         {({ i18n }) => (
           <Button
+            aria-label={accessibleLabel ? i18n._(accessibleLabel) : undefined}
+            title={!label && accessibleLabel ? i18n._(accessibleLabel) : undefined}
             variant="contained"
             size="small"
             disableElevation

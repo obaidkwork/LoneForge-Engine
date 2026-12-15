@@ -180,6 +180,56 @@
           "value": "#CBC7C1"
         }
       }
+    },
+    "secondary": {
+      "dark": {
+        "value": "#693800"
+      },
+      "color": {
+        "value": "#8A4A00"
+      },
+      "light": {
+        "value": "#AE640D"
+      },
+      "text-contrast-color": {
+        "value": "#FFFFFF"
+      }
+    },
+    "icon-button": {
+      "selected": {
+        "color": {
+          "value": "#693800"
+        },
+        "background-color": {
+          "value": "#F1DFCA"
+        }
+      }
+    },
+    "switch": {
+      "default": {
+        "thumb-color": {
+          "value": "#FFFFFF"
+        },
+        "track-color": {
+          "value": "#77736D"
+        }
+      },
+      "toggled": {
+        "thumb-color": {
+          "value": "#8A4A00"
+        },
+        "track-color": {
+          "value": "#D9A15A"
+        }
+      },
+      "disabled": {
+        "thumb-color": {
+          "value": "#AAA5A0"
+        },
+        "track-color": {
+          "value": "#DEDBD6"
+        }
+      }
     }
   },
   "mosaic": {
