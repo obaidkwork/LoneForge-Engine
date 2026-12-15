@@ -223,8 +223,6 @@ namespace gdjs {
      */
     _renderer: RuntimeGameRenderer;
     _displayedLoadingScreen: gdjs.LoadingScreenRenderer | null = null;
-    _sessionId: string | null;
-    _playerId: string | null;
     _watermark: watermark.RuntimeWatermark;
 
     _sceneStack: SceneStack;
@@ -264,11 +262,6 @@ namespace gdjs {
      * Optional client to connect to a debugger server.
      */
     _debuggerClient: gdjs.AbstractDebuggerClient | null;
-    _sessionMetricsInitialized: boolean = false;
-    _sendSessionHit: (() => void) | null = null;
-    _loadingDurationInSeconds: float | null = null;
-    _firstSceneStartTime: number | null = null;
-    _disableMetrics: boolean = false;
     _isPreview: boolean;
     _isInGameEdition: boolean;
 
@@ -372,10 +365,6 @@ namespace gdjs {
       this._captureManager = gdjs.CaptureManager
         ? new gdjs.CaptureManager(this, this._options.captureOptions || {})
         : null;
-      this._sessionId = null;
-      this._playerId = null;
-      this._disableMetrics = this._data.properties.areMetricsEnabled === false;
-
       this._embeddedResourcesMappings = new Map();
       this._updateEmbeddedResourcesMappings();
 
@@ -1153,10 +1142,6 @@ namespace gdjs {
       progressCallback?: (progress: float) => void
     ): Promise<void> {
       this._hasGameStartupBegun = true;
-      // The session starts even if the game is still loading, to know the players leaving before the end.
-      setTimeout(() => {
-        this._setupSessionMetrics();
-      }, 4000);
       try {
         // Download the loading screen background image first to be able to
         // display the loading screen as soon as possible.
@@ -1430,11 +1415,6 @@ namespace gdjs {
             throw e;
           }
         });
-        this._firstSceneStartTime = Date.now();
-        // Measured from the opening of the page to the first scene starting.
-        if (typeof performance !== 'undefined')
-          this._loadingDurationInSeconds =
-            Math.round(performance.now() / 100) / 10;
         if (this._captureManager) {
           this._captureManager.setupCaptureOptions(this._isPreview);
         }
@@ -1464,14 +1444,10 @@ namespace gdjs {
     }
 
     /**
-     * Set if the session should be registered.
+     * Compatibility for imported projects that toggle upstream metrics.
+     * LoneForge has no session tracking, regardless of project settings.
      */
-    enableMetrics(enable: boolean): void {
-      this._disableMetrics = !enable;
-      if (enable) {
-        this._setupSessionMetrics();
-      }
-    }
+    enableMetrics(_enable: boolean): void {}
 
     /**
      * Helper function to get information about the platform running the game.
@@ -1510,205 +1486,15 @@ namespace gdjs {
       }
     }
 
-    /**
-     * Register a new session for the game, and set up listeners to follow the session
-     * time.
-     */
-    _setupSessionMetrics() {
-      if (this._sessionMetricsInitialized) {
-        return;
-      }
-      if (this._disableMetrics) {
-        return;
-      }
-      if (this.isPreview()) {
-        return;
-      }
-      if (typeof fetch === 'undefined') {
-        return;
-      }
-      if (!this._data.properties.projectUuid) {
-        return;
-      }
-      const baseUrl = 'https://api.gdevelop-app.com/analytics';
-      this._playerId = this._makePlayerUuid();
-      /**
-       * The duration that is already sent to the service
-       * (in milliseconds).
-       **/
-      let sentDuration = 0;
-      /**
-       * The duration that is not yet sent to the service to avoid flooding
-       * (in milliseconds).
-       **/
-      let notYetSentDuration = 0;
-      /**
-       * The last time when duration has been counted
-       * either in sendedDuration or notYetSentDuration.
-       **/
-      let lastSessionResumeTime = Date.now();
-      // The duration is only counted while the game is visible.
-      let isGameVisible =
-        typeof document === 'undefined' ||
-        document.visibilityState !== 'hidden';
-      const platform = this.getPlatformInfo();
-      // The loading is only measured on the web: the files of an installed game are already on the device.
-      const isOnWeb =
-        !platform.isCordova && window.location.protocol !== 'file:';
-      let isLoadingDurationSent =
-        !isOnWeb || this._loadingDurationInSeconds !== null;
-      fetch(baseUrl + '/session', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        // It's important to ensure that the data sent here does not contain
-        // any personal information from the player or that would allow to
-        // precisely identify someone.
-        body: JSON.stringify({
-          gameId: this._data.properties.projectUuid,
-          playerId: this._playerId,
-          game: {
-            name: this._data.properties.name || '',
-            packageName: this._data.properties.packageName || '',
-            version: this._data.properties.version || '',
-            location: window.location.href,
-          },
-          platform: {
-            isCordova: platform.isCordova,
-            devicePlatform: platform.devicePlatform,
-            navigatorPlatform: platform.navigatorPlatform,
-            hasTouch: platform.hasTouch,
-          },
-          // Null when the game is still loading: it's then sent with a session hit.
-          loadingDuration: isOnWeb ? this._loadingDurationInSeconds : undefined,
-        }),
-      })
-        .then((response) => {
-          // Ensure the session is correctly created to avoid sending hits that will fail.
-          if (!response.ok) {
-            console.error('Error while creating the session', response);
-            throw new Error('Error while creating the session');
-          }
-          return response;
-        })
-        .then((response) => response.text())
-        .then((returnedSessionId) => {
-          this._sessionId = returnedSessionId;
-        })
-        .catch(() => {});
-
-      /* Ignore any error */
-      const sendSessionHit = () => {
-        if (!this._sessionId) {
-          return;
-        }
-
-        const now = Date.now();
-        // The duration is counted from the start of the first scene, not while the game loads.
-        if (isGameVisible && this._firstSceneStartTime !== null)
-          notYetSentDuration +=
-            now - Math.max(lastSessionResumeTime, this._firstSceneStartTime);
-        lastSessionResumeTime = now;
-
-        const hasLoadingDurationToSend =
-          !isLoadingDurationSent && this._loadingDurationInSeconds !== null;
-        // Group repeated calls to sendSessionHit - which could
-        // happen because of multiple event listeners being fired.
-        if (notYetSentDuration < 5 * 1000 && !hasLoadingDurationToSend) {
-          return;
-        }
-        isLoadingDurationSent =
-          isLoadingDurationSent || hasLoadingDurationToSend;
-        // The backend use seconds for duration.
-        // The milliseconds will stay in notYetSentDuration.
-        const toBeSentDuration = Math.floor(notYetSentDuration / 1000) * 1000;
-        sentDuration += toBeSentDuration;
-        notYetSentDuration -= toBeSentDuration;
-
-        navigator.sendBeacon(
-          baseUrl + '/session-hit',
-          JSON.stringify({
-            gameId: this._data.properties.projectUuid,
-            playerId: this._playerId,
-            sessionId: this._sessionId,
-            duration: Math.floor(sentDuration / 1000),
-            loadingDuration: hasLoadingDurationToSend
-              ? this._loadingDurationInSeconds
-              : undefined,
-          })
-        );
-      };
-      this._sendSessionHit = sendSessionHit;
-      if (typeof navigator !== 'undefined' && typeof document !== 'undefined') {
-        const onGameHidden = () => {
-          sendSessionHit();
-          isGameVisible = false;
-        };
-        const onGameVisible = () => {
-          // Skip the duration the game was hidden.
-          lastSessionResumeTime = Date.now();
-          isGameVisible = true;
-        };
-        document.addEventListener('visibilitychange', () => {
-          if (document.visibilityState === 'visible') {
-            onGameVisible();
-          } else {
-            onGameHidden();
-          }
-        });
-        window.addEventListener('pagehide', sendSessionHit, false);
-        // Cordova events
-        window.addEventListener('pause', onGameHidden, false);
-        window.addEventListener('resume', onGameVisible, false);
-
-        // Detect Safari to work around Safari-specific bugs:
-        // - https://bugs.webkit.org/show_bug.cgi?id=151610
-        // - https://bugs.webkit.org/show_bug.cgi?id=151234
-        // @ts-ignore
-        const isSafari = typeof safari === 'object' && safari.pushNotification;
-        const isElectron = /electron/i.test(navigator.userAgent);
-        if (isSafari || isElectron) {
-          window.addEventListener('beforeunload', () => {
-            sendSessionHit();
-          });
-        }
-      }
-      this._sessionMetricsInitialized = true;
-      this._sessionId = this._sessionId;
-    }
-
-    /**
-     * Send the duration played so far. Called when the game is about to close itself,
-     * as no event tells it then.
-     */
-    sendSessionHit(): void {
-      if (this._sendSessionHit) this._sendSessionHit();
-    }
-
-    /**
-     * Generate an anonymous unique identifier to differentiate
-     * the player from others in the game metrics.
-     */
-    _makePlayerUuid(): string {
-      try {
-        const key = 'GDJS-internal-player-uuid';
-        const existingPlayerUuid = localStorage.getItem(key);
-        if (existingPlayerUuid) {
-          return existingPlayerUuid;
-        }
-        const newPlayerUuid = gdjs.makeUuid();
-        localStorage.setItem(key, newPlayerUuid);
-        return newPlayerUuid;
-      } catch (err) {
-        return gdjs.makeUuid();
-      }
-    }
+    // Retain these hooks for debugger and imported extension compatibility.
+    sendSessionHit(): void {}
 
     getSessionId(): string | null {
-      return this._sessionId;
+      return null;
     }
 
     getPlayerId(): string | null {
-      return this._playerId;
+      return null;
     }
 
     /**
