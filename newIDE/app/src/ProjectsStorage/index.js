@@ -36,6 +36,8 @@ export type SaveAsLocation = {|
    * or unused (for example, a cloud project uses only a name to identify a new project).
    */
   fileIdentifier?: string,
+  /** Parent selected in New Project; the local writer creates a fresh child. */
+  newProjectParentFolder?: string,
   /**
    * The name of the file. Might be null if unused
    * (for example, a local file path is stored only in `fileIdentifier`).

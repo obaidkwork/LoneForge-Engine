@@ -16,7 +16,7 @@ import generateName from '../Utils/ProjectNameGenerator';
 import IconButton from '../UI/IconButton';
 import { ColumnStackLayout, LineStackLayout } from '../UI/Layout';
 import { emptyStorageProvider } from '../ProjectsStorage/ProjectStorageProviders';
-import { findEmptyPathInWorkspaceFolder } from '../ProjectsStorage/LocalFileStorageProvider/LocalPathFinder';
+import { findNewProjectParentFolder } from '../ProjectsStorage/LocalFileStorageProvider/LocalPathFinder';
 import SelectField from '../UI/SelectField';
 import SelectOption from '../UI/SelectOption';
 import CreateProfile from '../Profile/CreateProfile';
@@ -268,7 +268,7 @@ const NewProjectSetupDialog = ({
     false
   );
   const newProjectsDefaultFolder = app
-    ? findEmptyPathInWorkspaceFolder(app, values.newProjectsDefaultFolder || null)
+    ? findNewProjectParentFolder(app, values.newProjectsDefaultFolder || null)
     : '';
   const localFileStorageProvider = findLocalProjectStorageProvider(storageProviders);
   const [
@@ -511,7 +511,7 @@ const NewProjectSetupDialog = ({
             // We only pass down the project name as this is the only cusomizable field for a template.
             projectName,
             storageProvider: storageProviderForCreation,
-            saveAsLocation,
+            saveAsLocation: projectLocation,
             creationSource: 'default',
           },
           i18n

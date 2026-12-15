@@ -15,10 +15,11 @@ const MAX_THUMBNAIL_BYTES = 2 * 1024 * 1024;
 type Props = {|
   file: FileMetadata,
   onOpen: () => Promise<void>,
-  onRemove: () => Promise<void>,
+  onDelete: () => Promise<void>,
+  deletePending: boolean,
 |};
 
-export default function LocalProjectCard({ file, onOpen, onRemove }: Props): React.Node {
+export default function LocalProjectCard({ file, onOpen, onDelete, deletePending }: Props): React.Node {
   const { fileIdentifier, name } = file;
   const displayName = name || (path ? path.basename(fileIdentifier) : fileIdentifier);
   const nameId = React.useId();
@@ -70,13 +71,14 @@ export default function LocalProjectCard({ file, onOpen, onRemove }: Props): Rea
       <div className="loneforge-project-remove">
         <I18n>
           {({ i18n }) => {
-            const label = t`Remove from Recents`;
+            const label = t`Delete project`;
             return (
               <IconButton
                 aria-label={i18n._(label)}
                 aria-describedby={nameId}
                 tooltip={label}
-                onClick={onRemove}
+                disabled={deletePending}
+                onClick={onDelete}
               >
                 <Trash fontSize="small" />
               </IconButton>

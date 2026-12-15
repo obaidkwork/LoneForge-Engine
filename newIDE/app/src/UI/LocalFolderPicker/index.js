@@ -94,8 +94,8 @@ const LocalFolderPicker = ({
       };
     }
     return {
-      title: i18n._(t`Choose a folder for the new game`),
-      message: i18n._(t`Choose where to create the game`),
+      title: i18n._(t`Choose a parent folder for the new game`),
+      message: i18n._(t`LoneForge will create a project folder here.`),
     };
   };
 
@@ -114,7 +114,7 @@ const LocalFolderPicker = ({
             {/* $FlowFixMe[incompatible-type] */}
             <TextField
               id={type === 'create-game' ? 'new-project-folder' : undefined}
-              floatingLabelText={type === 'create-game' ? <Trans>Project folder</Trans> : undefined}
+              floatingLabelText={type === 'create-game' ? <Trans>Parent folder</Trans> : undefined}
               margin="dense"
               style={styles.textField}
               type="text"

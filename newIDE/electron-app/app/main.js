@@ -57,7 +57,9 @@ const { setupClipboardTextCache } = require('./ClipboardTextCache');
 const {
   setWindowFileIdentifier,
   clearWindowFileIdentifier,
+  getWindowFileIdentifier,
 } = require('./OpenProjectsRegistry');
+const { inspectProjectFolder, permanentlyDeleteProjectFolder } = require('./ManagedProjectDeletion');
 const {
   parseGDevelopArgs,
   parseSecondInstanceArgs,
@@ -621,6 +623,20 @@ app.on('ready', async function() {
     const window = BrowserWindow.fromWebContents(event.sender);
     if (window) setWindowFileIdentifier(window.id, fileIdentifier);
   });
+
+  const getProjectDeletionPolicy = () => ({
+    protectedDirectories: [
+      'home', 'desktop', 'documents', 'downloads', 'appData', 'userData', 'exe',
+    ].map(name => app.getPath(name)),
+    syncedDirectories: [process.env.OneDrive, process.env.OneDriveConsumer, process.env.OneDriveCommercial].filter(Boolean),
+    openFiles: BrowserWindow.getAllWindows().map(win => getWindowFileIdentifier(win.id)).filter(Boolean),
+  });
+  ipcMain.handle('loneforge-project-deletion-check', (_event, projectFile) =>
+    inspectProjectFolder(projectFile, getProjectDeletionPolicy())
+  );
+  ipcMain.handle('loneforge-project-delete', (_event, projectFile, text, expectedIdentity) =>
+    permanentlyDeleteProjectFolder(projectFile, text, expectedIdentity, getProjectDeletionPolicy)
+  );
 
   // Not in a CLI process (like `--mcp`): it has no editor the user works in.
   if (!isCliRunCommand) setupLiveMcpServer();

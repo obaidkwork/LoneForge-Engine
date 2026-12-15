@@ -31,6 +31,12 @@ import {
   type ShowConfirmFunction,
 } from '../../UI/Alert/AlertContext';
 
+import {
+  getNewLocalProjectBaseName,
+  reserveNewLocalProjectFile,
+  writeNewLocalProjectMarker,
+} from './NewLocalProjectDirectory';
+
 const fs = optionalRequire('fs-extra');
 const path = optionalRequire('path');
 const remote = optionalRequire('@electron/remote');
@@ -346,7 +352,10 @@ export const onSaveProjectAs = async (
 |}> => {
   if (!saveAsLocation)
     throw new Error('A location was not chosen before saving as.');
-  const filePath = saveAsLocation.fileIdentifier;
+  const { newProjectParentFolder } = saveAsLocation;
+  const filePath = newProjectParentFolder
+    ? await reserveNewLocalProjectFile(newProjectParentFolder, project.getName())
+    : saveAsLocation.fileIdentifier;
   if (!filePath)
     throw new Error('A file path was not chosen before saving as.');
 
@@ -377,6 +386,7 @@ export const onSaveProjectAs = async (
     // through the normal onSaveProject path, which honors the preference.
     canonicalEventSerialization: false,
   });
+  if (newProjectParentFolder) await writeNewLocalProjectMarker(filePath);
   return {
     wasSaved: true,
     // $FlowFixMe[incompatible-type]
@@ -400,18 +410,6 @@ export const onAutoSaveProject = (
 export const getWriteErrorMessage = (error: Error): MessageDescriptor =>
   t`An error occurred when saving the project. Please try again by choosing another location.`;
 
-// See https://learn.microsoft.com/en-us/windows/win32/fileio/naming-a-file
-const forbiddenCharacterRegex = /\\ | \/ | : | \* | \? | " | < | > | \|/g;
-const consecutiveSpacesRegex = /\s+/g;
-const cleanUpProjectFileName = (projectFileName: string) =>
-  (projectFileName.length > 200
-    ? projectFileName.substring(0, 200)
-    : projectFileName
-  )
-    .replace(forbiddenCharacterRegex, ' ')
-    .replace(consecutiveSpacesRegex, ' ')
-    .trim();
-
 export const getProjectLocation = ({
   projectName,
   saveAsLocation,
@@ -421,16 +419,14 @@ export const getProjectLocation = ({
   saveAsLocation: ?SaveAsLocation,
   newProjectsDefaultFolder?: string,
 }): SaveAsLocation => {
-  const outputPath = saveAsLocation
-    ? path.dirname(saveAsLocation.fileIdentifier)
-    : newProjectsDefaultFolder
-    ? newProjectsDefaultFolder
-    : '';
-  const projectFileName = projectName
-    ? cleanUpProjectFileName(projectName) + '.json'
-    : 'game.json';
+  const parentFolder =
+    (saveAsLocation && saveAsLocation.newProjectParentFolder) ||
+    newProjectsDefaultFolder ||
+    '';
+  const baseName = getNewLocalProjectBaseName(projectName);
   return {
-    fileIdentifier: path.join(outputPath, projectFileName),
+    fileIdentifier: path.join(parentFolder, baseName, baseName + '.json'),
+    newProjectParentFolder: parentFolder,
   };
 };
 
@@ -453,21 +449,9 @@ export const renderNewProjectSaveAsLocationChooser = ({
   return (
     <LocalFolderPicker
       fullWidth
-      value={path.dirname(projectLocation.fileIdentifier)}
-      onChange={newOutputPath => {
-        const newOutputFileIdentifier = path.join(
-          newOutputPath,
-          path.basename(projectLocation.fileIdentifier)
-        );
-        setSaveAsLocation(
-          getProjectLocation({
-            projectName,
-            saveAsLocation: {
-              fileIdentifier: newOutputFileIdentifier,
-            },
-            newProjectsDefaultFolder,
-          })
-        );
+      value={projectLocation.newProjectParentFolder || ''}
+      onChange={newProjectParentFolder => {
+        setSaveAsLocation({ newProjectParentFolder });
       }}
       type="create-game"
     />

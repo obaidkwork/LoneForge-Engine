@@ -39,6 +39,11 @@ function ConfirmDeleteDialog(props: Props): React.Node {
     setTextInput('');
   };
 
+  const onDismiss = () => {
+    setTextInput('');
+    props.onDismiss();
+  };
+
   React.useEffect(
     () => {
       if (open && shouldAutofocus && !confirmText) {
@@ -66,7 +71,7 @@ function ConfirmDeleteDialog(props: Props): React.Node {
           open={open}
           dangerLevel="danger"
           onApply={onConfirm}
-          onRequestClose={props.onDismiss}
+          onRequestClose={onDismiss}
           maxWidth="sm"
           flexColumnBody
           actions={[
@@ -80,7 +85,7 @@ function ConfirmDeleteDialog(props: Props): React.Node {
                 )
               }
               primary={false}
-              onClick={props.onDismiss}
+              onClick={onDismiss}
             />,
             <DialogPrimaryButton
               key="confirm"
