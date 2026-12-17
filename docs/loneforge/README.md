@@ -41,6 +41,12 @@ In a final account-free, network-blocked Windows run, the Projects and Community
 
 This pass leaves upstream service implementations in source to simplify future merges. Deeper service removal and catalog download/import verification remain separate.
 
+## Portable Windows x64 export
+
+In the Windows x64 editor, choose **Export → Portable Windows**, select an existing folder on a Windows drive, and click **Export Windows ZIP**. Extract the entire ZIP and start Play.exe. The game does not need the editor, a web server, an account, or a separate Node.js install. Names already in use are preserved; subsequent exports receive a numbered suffix.
+
+The editor includes the pinned x64 Electron distribution for building these ZIPs locally. Portable games use the local HTML5 runtime in a separate sandboxed window without Node.js access, external web requests, or remote navigation. Use local assets. The export refuses linked online resources; keep using the existing manual Desktop exporter for games that need native Node.js extensions. The portable package is unsigned and is not an installer or a single-file executable.
+
 ## Single-player compatibility
 
 LoneForge leaves the upstream Multiplayer and P2P definitions readable so older projects can open without losing their existing events or behaviors. Those features are hidden from new authoring and excluded from matching community extension entries. Copying an example no longer configures hosted lobbies.

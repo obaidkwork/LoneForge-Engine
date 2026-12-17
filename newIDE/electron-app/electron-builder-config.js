@@ -89,6 +89,20 @@ if (process.platform === 'win32') {
     templates,
     fs.mkdtempSync(path.join(os.tmpdir(), 'loneforge-nsis-'))
   );
+  const portableRuntime = process.env.LF_PORTABLE_WINDOWS_RUNTIME_DIR ||
+    path.join(path.dirname(require.resolve('electron/package.json')), 'dist');
+  const electronVersion = require('./package.json').devDependencies.electron;
+  if (
+    !fs.existsSync(path.join(portableRuntime, 'electron.exe')) ||
+    fs.readFileSync(path.join(portableRuntime, 'version'), 'utf8').trim() !== electronVersion
+  ) {
+    throw new Error('The portable export runtime must match Electron ' + electronVersion);
+  }
+  config.win.extraResources.push({
+    from: portableRuntime,
+    to: 'portable-windows-runtime',
+    filter: ['**/*', '!resources/default_app.asar'],
+  });
   config.nsis.allowElevation = true;
   // Keep the shortcut registered for uninstall, but create it only at Finish.
   config.nsis.createDesktopShortcut = true;

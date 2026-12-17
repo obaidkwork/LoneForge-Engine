@@ -10,6 +10,7 @@ const Notification = electron.Notification;
 const protocol = electron.protocol;
 const isDev = require('electron-is-dev');
 const ipcMain = electron.ipcMain;
+const { registerPortableWindowsExport } = require('./PortableWindowsExport');
 const autoUpdater = require('electron-updater').autoUpdater;
 const log = require('electron-log');
 const { uploadLocalFile } = require('./LocalFileUploader');
@@ -108,6 +109,14 @@ autoUpdater.autoDownload = false;
 // Keep a global reference of the window objects, if you don't, the windows will
 // be closed automatically when the JavaScript object is garbage collected.
 let mainWindows = new Set();
+registerPortableWindowsExport({
+  ipcMain,
+  resourcesDirectory: process.resourcesPath,
+  isEditorFrame: event =>
+    mainWindows.has(BrowserWindow.fromWebContents(event.sender)) &&
+    !!event.senderFrame &&
+    event.senderFrame === event.sender.mainFrame,
+});
 let mainWindow = null; // Primary window reference for backwards compatibility
 let windowCounter = 0; // Counter for creating unique session partitions
 // The window an agent connecting to the live MCP server is bound to.
