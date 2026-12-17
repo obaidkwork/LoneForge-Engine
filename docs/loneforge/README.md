@@ -73,6 +73,12 @@ In the unpackaged Obaid-VM build, the native Asset Store imported GentleCatStudi
 
 With external requests blocked, the project reopened from Recents and the imported sprite was still listed. Native Preview started, and native HTML5 export retained the object and the byte-identical PNG. The exported game played from localhost and loaded the local sprite. This verifies one free sprite, not every catalog item. The production renderer output check and nine focused tests passed; no installer was built or released.
 
+### Recovery after starting offline
+
+If the initial public catalog load fails, opening the Asset Store picker retries once. If it still fails, the explicit Retry button remains available. An already loaded catalog does not fetch again just because the picker opens.
+
+On December 18, 2026, an isolated Windows build on Obaid-VM started with the catalog blocked. After connectivity was restored, opening the picker initiated the catalog request without clicking Retry. The picker downloaded GentleCatStudio's CC0 Bronze Coin into a saved scratch copy of Stillwarm. The saved resource referenced a project-relative PNG that matched the public asset byte for byte. With external requests blocked again, the coin rendered in native Preview and the localhost HTML5 export, which contained the same PNG. The full exported playthrough attempted no external HTTP(S) requests. This checks the source change; it does not update the preview.2 installer.
+
 ## Editor branding and hosted-service cleanup
 
 The Windows app identity, window title, startup artwork, manifest, and Windows icon are branded LoneForge Engine. The project tree labels the built-in extension folder Community Extensions without changing the name stored in compatible project files. New blank games start without the legacy splash or watermark; existing projects retain their saved choices. Loading-screen background and progress controls remain local, without the subscription prompt. Upstream credits and legal notices are retained.

@@ -153,6 +153,18 @@ export const AssetStore: React.ComponentType<{
       getAssetShortHeaderFromId,
     } = React.useContext(AssetStoreContext);
 
+    // The catalog is prefetched at startup, which can be offline. Retry once
+    // when an asset picker opens after that failure. Keep the explicit Retry
+    // action if still offline; don't loop on each failed response.
+    const retryFailedCatalogOnOpen = React.useRef(
+      onlyShowAssets && !!assetStoreError
+    );
+    React.useEffect(() => {
+      if (!retryFailedCatalogOnOpen.current) return;
+      retryFailedCatalogOnOpen.current = false;
+      fetchAssetsAndFilters();
+    }, [fetchAssetsAndFilters]);
+
     const shopNavigationState = React.useContext(AssetStoreNavigatorContext);
     const {
       searchText,
