@@ -41,6 +41,12 @@ In a final account-free, network-blocked Windows run, the Projects and Community
 
 This pass leaves upstream service implementations in source to simplify future merges. Deeper service removal and catalog download/import verification remain separate.
 
+## Single HTML File export
+
+In the Windows editor, choose **Export → Single HTML File**, pick an existing folder on a Windows drive, and click **Export HTML File**. Double-click Play.html in a desktop browser: no ZIP, editor, local server, or internet is required. If a file with that name exists, the editor creates Play (2).html or the next available number instead of replacing it.
+
+This option is for small offline games with local PNG, JPEG, WebP, GIF, WAV, MP3, or Ogg resources. It embeds the game and its media, sets a 32 MiB input limit, and blocks external requests from the exported page. It rejects linked files, custom JavaScript events, network actions, external links, and separate dependencies it cannot embed. Use the unchanged standard HTML5 export for games that need multiple files or unsupported resources.
+
 ## Portable Windows x64 export
 
 In the Windows x64 editor, choose **Export → Portable Windows**, select an existing folder on a Windows drive, and click **Export Windows ZIP**. Extract the entire ZIP and start Play.exe. The game does not need the editor, a web server, an account, or a separate Node.js install. Names already in use are preserved; subsequent exports receive a numbered suffix.

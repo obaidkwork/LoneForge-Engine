@@ -3,6 +3,7 @@ import { type Exporter } from '../ShareDialog';
 import { Trans } from '@lingui/macro';
 import * as React from 'react';
 import { supportsPortableWindows, localPortableWindowsExportPipeline } from './LocalPortableWindowsExport';
+import { supportsSingleHtml, localSingleHtmlExportPipeline } from './LocalSingleHtmlExport';
 import { localCordovaExportPipeline } from './LocalCordovaExport';
 import { localElectronExportPipeline } from './LocalElectronExport';
 import { localHTML5ExportPipeline } from './LocalHTML5Export';
@@ -18,12 +19,21 @@ const portableExporters: Array<Exporter> = supportsPortableWindows ? [{
   exportPipeline: localPortableWindowsExportPipeline,
 }] : [];
 
+const singleHtmlExporters: Array<Exporter> = supportsSingleHtml ? [{
+  key: 'singlehtmlexport',
+  name: <Trans>Single HTML File</Trans>,
+  tabName: <Trans>Single HTML File</Trans>,
+  helpPage: '',
+  exportPipeline: localSingleHtmlExportPipeline,
+}] : [];
+
 export const localManualExporters: Array<Exporter> = [
   // $FlowFixMe[incompatible-type]
   {
     ...html5Exporter,
     exportPipeline: localHTML5ExportPipeline,
   },
+  ...singleHtmlExporters,
   // $FlowFixMe[incompatible-type]
   {
     ...cordovaExporter,

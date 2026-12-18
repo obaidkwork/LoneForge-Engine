@@ -32,7 +32,8 @@ export type ExporterKey =
   | 'facebookinstantgamesexport'
   | 'electronexport'
   | 'cordovaexport'
-  | 'portablewindowsexport';
+  | 'portablewindowsexport'
+  | 'singlehtmlexport';
 
 const exporterSectionMapping: {
   [key: ExporterSection]: { [key: ExporterSubSection]: ?ExporterKey },

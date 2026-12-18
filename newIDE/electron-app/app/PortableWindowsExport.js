@@ -5,6 +5,7 @@ const path = require('node:path');
 const { randomUUID } = require('node:crypto');
 const { pipeline } = require('node:stream/promises');
 const archiver = require('archiver');
+const { packageSingleHtml } = require('./SingleHtmlExport');
 
 const runtimeFolderName = 'portable-windows-runtime';
 const shellFile = path.join(__dirname, 'PortableWindowsGame.cjs');
@@ -126,7 +127,8 @@ async function packageGame({ runtime, gameDirectory, outputDirectory, notice, na
   }
 }
 
-function registerPortableWindowsExport({ ipcMain, isEditorFrame, resourcesDirectory }) {
+function registerStagedGameExport({ ipcMain, isEditorFrame, resourcesDirectory, singleHtml = false }) {
+  const prefix = singleHtml ? 'loneforge-single-html' : 'loneforge-portable';
   const sessions = new Map();
   const runtime = path.join(resourcesDirectory, runtimeFolderName);
   const authorize = event => {
@@ -139,10 +141,10 @@ function registerPortableWindowsExport({ ipcMain, isEditorFrame, resourcesDirect
     record.sender.removeListener('destroyed', record.onDestroyed);
     await fsp.rm(record.root, { recursive: true, force: true });
   }
-  ipcMain.handle('loneforge-portable-prepare', async (event, outputDirectory) => {
+  ipcMain.handle(prefix + '-prepare', async (event, outputDirectory) => {
     authorize(event);
-    if (process.platform !== 'win32' || process.arch !== 'x64' ||
-        !fs.existsSync(path.join(runtime, 'electron.exe'))) {
+    if (!singleHtml && (process.platform !== 'win32' || process.arch !== 'x64' ||
+        !fs.existsSync(path.join(runtime, 'electron.exe')))) {
       throw new Error('This build does not include the Portable Windows x64 runtime.');
     }
     if (!validWindowsPath(outputDirectory)) throw new Error('Choose an existing folder on a Windows drive.');
@@ -152,19 +154,23 @@ function registerPortableWindowsExport({ ipcMain, isEditorFrame, resourcesDirect
     }
     if ([...sessions.values()].some(record => record.sender === event.sender)) throw new Error('An export is already running.');
     const id = randomUUID();
-    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'loneforge-portable-'));
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), prefix + '-'));
     const record = { root, output, sender: event.sender, running: false };
     record.onDestroyed = () => { if (!record.running) void cleanup(id).catch(console.error); };
     event.sender.once('destroyed', record.onDestroyed);
     sessions.set(id, record);
     return { id, folder: root };
   });
-  ipcMain.handle('loneforge-portable-finish', async (event, id, settings) => {
+  ipcMain.handle(prefix + '-finish', async (event, id, settings) => {
     authorize(event);
     const record = sessions.get(id);
     if (!record || record.sender !== event.sender || record.running) throw new Error('Invalid or expired export.');
     record.running = true;
     try {
+      if (singleHtml) return await packageSingleHtml({
+        gameDirectory: record.root,
+        outputDirectory: record.output,
+      });
       return await packageGame({
         runtime,
         notice: path.join(resourcesDirectory, 'GDJS', 'Runtime', 'Electron', 'LICENSE.GDevelop.txt'),
@@ -176,11 +182,11 @@ function registerPortableWindowsExport({ ipcMain, isEditorFrame, resourcesDirect
       await cleanup(id);
     }
   });
-  ipcMain.handle('loneforge-portable-discard', async (event, id) => {
+  ipcMain.handle(prefix + '-discard', async (event, id) => {
     authorize(event);
     const record = sessions.get(id);
     if (record && record.sender === event.sender && !record.running) await cleanup(id);
   });
 }
 
-module.exports = { registerPortableWindowsExport, packageGame, safeGameName, validWindowsPath };
+module.exports = { registerStagedGameExport, packageGame, safeGameName, validWindowsPath };
