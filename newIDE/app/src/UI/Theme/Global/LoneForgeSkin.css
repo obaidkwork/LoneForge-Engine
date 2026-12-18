@@ -35,3 +35,44 @@
   --loneforge-check-base: #f5f4f2;
   --loneforge-check-tile: #ddd9d3;
 }
+
+/* Only animate Feedback and overlays. Do not move editor panels, canvases, or
+   event rows; their geometry must stay fixed during editing and dragging. */
+:is(.LoneForgeDarkTheme, .LoneForgeLightTheme) {
+  --lf-feedback-time: 120ms;
+  --lf-feedback-easing: cubic-bezier(0.2, 0.75, 0.3, 1);
+}
+
+:is(.LoneForgeDarkTheme, .LoneForgeLightTheme)
+  :is(.MuiButton-root, .MuiIconButton-root, .MuiTab-root, .MuiMenuItem-root,
+      .loneforge-project-open, .loneforge-export-card) {
+  transition: background-color var(--lf-feedback-time) var(--lf-feedback-easing),
+              border-color var(--lf-feedback-time) var(--lf-feedback-easing),
+              color var(--lf-feedback-time) var(--lf-feedback-easing),
+              box-shadow var(--lf-feedback-time) var(--lf-feedback-easing);
+}
+
+:is(.LoneForgeDarkTheme, .LoneForgeLightTheme) .loneforge-export-chevron {
+  transition: transform var(--lf-feedback-time) var(--lf-feedback-easing);
+}
+
+@keyframes lf-dialog-settle {
+  from { transform: translateY(5px); }
+  to { transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(.LoneForgeDarkTheme, .LoneForgeLightTheme)
+    .MuiDialog-paper:not(.MuiDialog-paperFullScreen) {
+    animation: lf-dialog-settle 165ms var(--lf-feedback-easing);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.LoneForgeDarkTheme, .LoneForgeLightTheme) {
+    --lf-feedback-time: 0ms;
+  }
+  :is(.LoneForgeDarkTheme, .LoneForgeLightTheme) .MuiTabs-indicator {
+    transition: none;
+  }
+}

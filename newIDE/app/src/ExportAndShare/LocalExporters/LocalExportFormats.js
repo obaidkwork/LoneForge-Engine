@@ -123,7 +123,7 @@ export default function LocalExportFormats({ availableKeys, selectedKey, onSelec
           aria-describedby={id + '-detail'}
           onChange={() => onSelect(key)}
         />
-        <span className={classes.card + (selected ? ' ' + classes.selected : '')}>
+        <span className={'loneforge-export-card ' + classes.card + (selected ? ' ' + classes.selected : '')}>
           <span className={classes.top} aria-hidden="true">
             <span className={classes.icon}>{icon}</span>
             {selected && <span className={classes.check}><Check /></span>}
@@ -155,7 +155,7 @@ export default function LocalExportFormats({ availableKeys, selectedKey, onSelec
               setAdvancedOpen(!showAdvanced);
             }}
           >
-            <span className={classes.chevron + (showAdvanced ? ' ' + classes.chevronOpen : '')} aria-hidden="true">
+            <span className={'loneforge-export-chevron ' + classes.chevron + (showAdvanced ? ' ' + classes.chevronOpen : '')} aria-hidden="true">
               <ChevronArrowBottom />
             </span>
             <Trans>Manual packaging</Trans>

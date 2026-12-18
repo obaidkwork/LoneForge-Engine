@@ -1,5 +1,7 @@
 // @flow
 import { ThemeProvider } from '@material-ui/core';
+import Fade from '@material-ui/core/Fade';
+import useMediaQuery from '@material-ui/core/useMediaQuery';
 import { StylesProvider, jssPreset } from '@material-ui/core/styles';
 import * as React from 'react';
 import { getFullTheme } from '.';
@@ -59,6 +61,29 @@ const getPortalContainerThemeProps = (portalContainer: ?HTMLElement) => {
   };
 };
 
+// Keep UI feedback quick. MUI owns mount/unmount and focus restoration, so
+// apply the OS preference to its actual timers as well as to the CSS skin.
+const useMotionThemeProps = () => {
+  const reducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)');
+  return React.useMemo(() => {
+    const dialog = reducedMotion ? 0 : { enter: 165, exit: 110 };
+    const popup = reducedMotion ? 0 : { enter: 120, exit: 85 };
+    return {
+      MuiDialog: { transitionDuration: dialog },
+      MuiPopover: { transitionDuration: popup, TransitionComponent: Fade },
+      MuiMenu: { transitionDuration: popup, TransitionComponent: Fade },
+    };
+  }, [reducedMotion]);
+};
+
+const mergeThemeProps = (baseProps, motionProps, portalProps = {}) => {
+  const props = { ...baseProps };
+  for (const key of Object.keys({ ...motionProps, ...portalProps })) {
+    props[key] = { ...baseProps[key], ...motionProps[key], ...portalProps[key] };
+  }
+  return props;
+};
+
 type MuiThemeProviderProps = {|
   children: React.Node,
 |};
@@ -88,7 +113,15 @@ export const MuiThemeOnlyProvider = ({
     [themeName, language, isMobile]
   );
 
-  return <ThemeProvider theme={theme.muiTheme}>{children}</ThemeProvider>;
+  const motionProps = useMotionThemeProps();
+  const muiTheme = React.useMemo(
+    () => ({
+      ...theme.muiTheme,
+      props: mergeThemeProps(theme.muiTheme.props, motionProps),
+    }),
+    [theme.muiTheme, motionProps]
+  );
+  return <ThemeProvider theme={muiTheme}>{children}</ThemeProvider>;
 };
 
 type Props = {|
@@ -137,20 +170,17 @@ export const FullThemeProvider = ({
     [portalContainer]
   );
 
+  const motionProps = useMotionThemeProps();
   const muiTheme = React.useMemo(
-    () => {
-      if (!portalContainer) return theme.muiTheme;
-
-      // Merge portal container props into the existing theme.
-      return {
-        ...theme.muiTheme,
-        props: {
-          ...theme.muiTheme.props,
-          ...portalContainerThemeProps,
-        },
-      };
-    },
-    [theme.muiTheme, portalContainer, portalContainerThemeProps]
+    () => ({
+      ...theme.muiTheme,
+      props: mergeThemeProps(
+        theme.muiTheme.props,
+        motionProps,
+        portalContainerThemeProps
+      ),
+    }),
+    [theme.muiTheme, motionProps, portalContainerThemeProps]
   );
 
   // When rendering inside a popped-out window, create a JSS instance that
