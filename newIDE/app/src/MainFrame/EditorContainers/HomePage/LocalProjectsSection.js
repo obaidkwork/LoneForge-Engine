@@ -1,10 +1,8 @@
 // @flow
 import * as React from 'react';
 import { Trans, t } from '@lingui/macro';
-import {
-  ColumnStackLayout,
-  ResponsiveLineStackLayout,
-} from '../../../UI/Layout';
+import { I18n } from '@lingui/react';
+import Search from '../../../UI/CustomSvgIcons/Search';
 import Text from '../../../UI/Text';
 import RaisedButton from '../../../UI/RaisedButton';
 import FlatButton from '../../../UI/FlatButton';
@@ -39,6 +37,7 @@ export default function LocalProjectsSection({
   const { showAlert, showDeleteConfirmation } = useAlertDialog();
   const isDeleting = React.useRef(false);
   const [deletePending, setDeletePending] = React.useState(false);
+  const [search, setSearch] = React.useState('');
 
   const explainDeleteBlock = (reason: string) => {
     const message =
@@ -92,16 +91,27 @@ export default function LocalProjectsSection({
       isDeleting.current = false;
     }
   };
+
   const projects = getLocalRecentProjects(getRecentProjectFiles(null));
+  const words = search.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const visibleProjects = words.length
+    ? projects.filter(({ fileMetadata }) => {
+        const haystack = ((fileMetadata.name || '') + ' ' + fileMetadata.fileIdentifier)
+          .toLowerCase().replace(/\\/g, '/');
+        return words.every(word => haystack.includes(word.replace(/\\/g, '/')));
+      })
+    : projects;
+
   return (
     <SectionContainer flexBody>
       <SectionRow>
-        <ColumnStackLayout noMargin>
-          <ResponsiveLineStackLayout noMargin justifyContent="space-between">
-            <Text size="section-title" noMargin>
-              <Trans>Projects</Trans>
-            </Text>
-            <ResponsiveLineStackLayout noMargin>
+        <div className="loneforge-projects">
+          <header className="loneforge-projects-header">
+            <div className="loneforge-projects-heading">
+              <Text size="section-title" noMargin><Trans>Projects</Trans></Text>
+              <Text color="secondary" size="body2" noMargin><Trans>Start something new or pick up where you left off.</Trans></Text>
+            </div>
+            <div className="loneforge-projects-actions">
               <RaisedButton
                 primary
                 id="home-create-project-button"
@@ -117,26 +127,61 @@ export default function LocalProjectsSection({
                   onClick={onChooseProject}
                 />
               )}
-            </ResponsiveLineStackLayout>
-          </ResponsiveLineStackLayout>
-          {projects.length ? (
-            <ul className="loneforge-project-cards">
-              {projects.map(project => (
-                <LocalProjectCard
-                  key={project.fileMetadata.fileIdentifier}
-                  file={project.fileMetadata}
-                  onOpen={() => onOpenProject(project)}
-                  onDelete={() => onDeleteProject(project)}
-                  deletePending={deletePending}
-                />
-              ))}
-            </ul>
-          ) : (
-            <Text color="secondary" noMargin>
-              <Trans>No recent projects yet.</Trans>
-            </Text>
-          )}
-        </ColumnStackLayout>
+            </div>
+          </header>
+          <section aria-labelledby="loneforge-recent-projects-title">
+            <div className="loneforge-recents-header">
+              <h2 id="loneforge-recent-projects-title" style={{ margin: 0, fontSize: 16 }}>
+                <Trans>Recent projects</Trans>
+              </h2>
+              {!!projects.length && (
+                <I18n>
+                  {({ i18n }) => (
+                    <label className="loneforge-recents-search">
+                      <Search fontSize="small" aria-hidden="true" />
+                      <input
+                        id="loneforge-search-recent-projects"
+                        type="search"
+                        aria-label={i18n._(t`Search recent projects`)}
+                        placeholder={i18n._(t`Search recent projects`)}
+                        value={search}
+                        onChange={event => setSearch(event.currentTarget.value)}
+                      />
+                    </label>
+                  )}
+                </I18n>
+              )}
+            </div>
+            {visibleProjects.length > 0 && (
+              <ul className="loneforge-project-cards">
+                {visibleProjects.map(project => (
+                  <LocalProjectCard
+                    key={project.fileMetadata.fileIdentifier}
+                    file={project.fileMetadata}
+                    onOpen={() => onOpenProject(project)}
+                    onDelete={() => onDeleteProject(project)}
+                    deletePending={deletePending}
+                  />
+                ))}
+              </ul>
+            )}
+            {!visibleProjects.length && (
+              <div className="loneforge-recents-empty" role="status">
+                <Text size="sub-title" noMargin>
+                  {projects.length ? <Trans>No matching projects</Trans> : <Trans>No recent projects yet</Trans>}
+                </Text>
+                <Text size="body2" color="secondary" noMargin>
+                  {projects.length
+                    ? <Trans>Try another name or part of a folder path.</Trans>
+                    : <Trans>Create a project or open one from this computer. It will appear here next time.</Trans>}
+                </Text>
+                {!!projects.length && (
+                  <FlatButton label={<Trans>Clear search</Trans>} onClick={() => setSearch('')} />
+                )}
+              </div>
+            )}
+          </section>
+        </div>
       </SectionRow>
     </SectionContainer>
   );

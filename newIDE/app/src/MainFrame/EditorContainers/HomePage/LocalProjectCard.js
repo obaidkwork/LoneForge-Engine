@@ -1,9 +1,11 @@
 // @flow
 import * as React from 'react';
-import { t } from '@lingui/macro';
+import { Trans, t } from '@lingui/macro';
 import { I18n } from '@lingui/react';
 import IconButton from '../../../UI/IconButton';
 import Trash from '../../../UI/CustomSvgIcons/Trash';
+import Picture from '../../../UI/CustomSvgIcons/Picture';
+import ChevronArrowRight from '../../../UI/CustomSvgIcons/ChevronArrowRight';
 import { type FileMetadata } from '../../../ProjectsStorage';
 import optionalRequire from '../../../Utils/OptionalRequire';
 import './LocalProjectCard.css';
@@ -20,9 +22,21 @@ type Props = {|
 |};
 
 export default function LocalProjectCard({ file, onOpen, onDelete, deletePending }: Props): React.Node {
-  const { fileIdentifier, name } = file;
+  const { fileIdentifier, name, lastModifiedDate } = file;
   const displayName = name || (path ? path.basename(fileIdentifier) : fileIdentifier);
+  const folder = path ? path.dirname(fileIdentifier) : fileIdentifier;
+  const folderParts = folder.split(/[\\/]/).filter(Boolean);
+  const location = folderParts.length > 2
+    ? '…' + (path ? path.sep : '/') + folderParts.slice(-2).join(path ? path.sep : '/')
+    : folder;
+  const savedDate = typeof lastModifiedDate === 'number' && Number.isFinite(lastModifiedDate)
+    ? new Date(lastModifiedDate)
+    : null;
+  const dateLabel = savedDate && !Number.isNaN(savedDate.getTime())
+    ? new Intl.DateTimeFormat('en', { dateStyle: 'medium' }).format(savedDate)
+    : null;
   const nameId = React.useId();
+  const openId = React.useId();
   const [cover, setCover] = React.useState<?string>(null);
 
   React.useEffect(() => {
@@ -48,15 +62,17 @@ export default function LocalProjectCard({ file, onOpen, onDelete, deletePending
 
   return (
     <li className="loneforge-project-card">
-      <button className="loneforge-project-open" type="button" onClick={onOpen}>
+      <button
+        className="loneforge-project-open"
+        type="button"
+        aria-labelledby={openId + ' ' + nameId}
+        onClick={onOpen}
+      >
         <span className="loneforge-project-cover" aria-hidden="true">
           {cover ? (
             <img src={cover} alt="" onError={() => setCover(null)} />
           ) : (
-            <svg viewBox="0 0 32 32" width="32" height="32" fill="currentColor">
-              <path d="M4 6h24v20H4zM7 9v14h18V9z" fillRule="evenodd" />
-              <path d="M8 22l5-7 4 4 3-3 4 6zM17 11h4v4h-4z" />
-            </svg>
+            <Picture fontSize="small" />
           )}
         </span>
         <span className="loneforge-project-caption">
@@ -64,8 +80,13 @@ export default function LocalProjectCard({ file, onOpen, onDelete, deletePending
             {displayName}
           </strong>
           <span className="loneforge-project-path" title={fileIdentifier}>
-            {fileIdentifier}
+            {location}
           </span>
+          {dateLabel && <span className="loneforge-project-updated"><Trans>Saved</Trans>{' '}{dateLabel}</span>}
+        </span>
+        <span id={openId} className="loneforge-project-open-label">
+          <Trans>Open</Trans>
+          <ChevronArrowRight fontSize="small" aria-hidden="true" />
         </span>
       </button>
       <div className="loneforge-project-remove">
