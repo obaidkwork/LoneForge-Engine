@@ -4,12 +4,12 @@ import { I18n } from '@lingui/react';
 import { Trans } from '@lingui/macro';
 import Dialog from '../../UI/Dialog';
 import FlatButton from '../../UI/FlatButton';
-import { Tabs } from '../../UI/Tabs';
+import LocalExportFormats from './LocalExportFormats';
 import AuthenticatedUserContext from '../../Profile/AuthenticatedUserContext';
 import EventsFunctionsExtensionsContext from '../../EventsFunctionsExtensionsLoader/EventsFunctionsExtensionsContext';
 import type { GameAndBuildsManager } from '../../Utils/UseGameAndBuildsManager';
 import ExportLauncher from '../ShareDialog/ExportLauncher';
-import type { ShareDialogWithoutExportsProps } from '../ShareDialog';
+import type { ExporterKey, ShareDialogWithoutExportsProps } from '../ShareDialog';
 import { localManualExporters } from '.';
 
 // Manual exporters never register a game or start a hosted build.
@@ -31,13 +31,17 @@ export default function LocalExportDialog({
   onClose,
   onChangeSubscription,
 }: ShareDialogWithoutExportsProps): React.Node {
-  const [selectedIndex, setSelectedIndex] = React.useState(0);
+  const [selectedKey, setSelectedKey] = React.useState<ExporterKey>(() =>
+    localManualExporters.some(choice => choice.key === 'singlehtmlexport')
+      ? 'singlehtmlexport'
+      : 'webexport'
+  );
   const [exporting, setExporting] = React.useState(false);
   const authenticatedUser = React.useContext(AuthenticatedUserContext);
   const eventsFunctionsExtensionsState = React.useContext(
     EventsFunctionsExtensionsContext
   );
-  const exporter = localManualExporters[selectedIndex];
+  const exporter = localManualExporters.find(choice => choice.key === selectedKey);
   if (!project || !exporter) return null;
 
   return (
@@ -57,15 +61,11 @@ export default function LocalExportDialog({
       ]}
       flexColumnBody
     >
-      <Tabs
-        value={selectedIndex}
-        onChange={setSelectedIndex}
-        options={localManualExporters.map((choice, index) => ({
-          value: index,
-          disabled: exporting,
-          label: choice.tabName,
-          id: 'local-export-' + choice.key,
-        }))}
+      <LocalExportFormats
+        availableKeys={localManualExporters.map(choice => choice.key)}
+        selectedKey={selectedKey}
+        onSelect={setSelectedKey}
+        disabled={exporting}
       />
       <I18n>
         {({ i18n }) => (

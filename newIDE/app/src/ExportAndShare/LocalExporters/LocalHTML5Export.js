@@ -3,6 +3,8 @@ import { Trans, t } from '@lingui/macro';
 
 import React from 'react';
 import RaisedButton from '../../UI/RaisedButton';
+import Text from '../../UI/Text';
+import Folder from '../../UI/CustomSvgIcons/Folder';
 import { Column, Line } from '../../UI/Grid';
 import { findGDJS } from '../../GameEngineFinder/LocalGDJSFinder';
 import LocalFileSystem, { type UrlFileDescriptor } from './LocalFileSystem';
@@ -14,13 +16,8 @@ import {
   type ExportPipelineContext,
 } from '../ExportPipeline.flow';
 import optionalRequire from '../../Utils/OptionalRequire';
-import {
-  ExplanationHeader,
-  DoneFooter,
-  ExportFlow,
-} from '../GenericExporters/HTML5Export';
+import { ExportFlow } from '../GenericExporters/HTML5Export';
 import { downloadUrlsToLocalFiles } from '../../Utils/LocalFileDownloader';
-import DismissableTutorialMessage from '../../Hints/DismissableTutorialMessage';
 
 // It's important to use remote and not electron for folder actions,
 // otherwise they will be opened in the background.
@@ -66,15 +63,12 @@ export const localHTML5ExportPipeline: ExportPipeline<
 
   isNavigationDisabled: () => false,
 
-  renderTutorial: () => (
-    <DismissableTutorialMessage tutorialId="export-to-itch" />
-  ),
 
   renderHeader: ({ project, exportState, updateExportState, exportStep }) =>
     exportStep !== 'done' ? (
       <Column noMargin expand>
         <Line>
-          <ExplanationHeader />
+          <Text color="secondary"><Trans>Keep these files together when uploading your game to a web host.</Trans></Text>
         </Line>
         <Line>
           <LocalFolderPicker
@@ -176,15 +170,16 @@ export const localHTML5ExportPipeline: ExportPipeline<
     };
 
     return (
-      <DoneFooter
-        renderGameButton={() => (
-          <RaisedButton
-            primary
-            onClick={() => openExportFolder()}
-            label={<Trans>Open the exported game folder</Trans>}
-          />
-        )}
-      />
+      <Column noMargin alignItems="center">
+        <Text size="sub-title"><Trans>HTML5 folder ready</Trans></Text>
+        <Text size="body2" color="secondary"><Trans>Upload the whole folder, not just index.html.</Trans></Text>
+        <RaisedButton
+          primary
+          icon={<Folder />}
+          onClick={openExportFolder}
+          label={<Trans>Open export folder</Trans>}
+        />
+      </Column>
     );
   },
 };
