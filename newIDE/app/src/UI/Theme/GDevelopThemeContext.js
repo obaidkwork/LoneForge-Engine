@@ -1,10 +1,10 @@
 // @flow
 import * as React from 'react';
 import { type GDevelopTheme } from '.';
-import DefaultLightTheme from './DefaultLightTheme';
+import LoneForgeLightTheme from './LoneForgeLightTheme';
 
 const GDevelopThemeContext: React.Context<any> = React.createContext<GDevelopTheme>(
-  DefaultLightTheme.gdevelopTheme
+  LoneForgeLightTheme.gdevelopTheme
 );
 
 export default GDevelopThemeContext;

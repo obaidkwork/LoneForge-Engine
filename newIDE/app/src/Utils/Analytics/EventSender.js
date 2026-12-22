@@ -604,6 +604,21 @@ export const sendHelpSearch = (searchText: string) => {
   });
 };
 
+export type GameCrashPlace =
+  | 'preview'
+  | 'in-game-editor-2d'
+  | 'in-game-editor-3d';
+
+/**
+ * Sent when a preview or the in-game editor crashes, at most once per day
+ * and per place, to count the users impacted without an event per crash.
+ */
+// LoneForge does not transmit game crash analytics.
+export const sendGameCrashed = (_event: {|
+  place: GameCrashPlace,
+  message: string,
+|}) => {};
+
 export const sendErrorMessage = (
   message: string,
   type:
