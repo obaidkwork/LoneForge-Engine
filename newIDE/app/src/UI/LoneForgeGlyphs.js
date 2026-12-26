@@ -78,3 +78,119 @@ export const getInstructionGlyphSrc = (
   });
   return glyph(matches ? matches[1] : fallback);
 };
+
+// Only replace exact bundled behavior metadata pairs. Project-defined and
+// catalog artwork stays untouched, as does the metadata used for serialization.
+const builtinBehaviorGlyphs: { [string]: [string, string] } = {
+  'AnimatableCapability::AnimatableBehavior': [
+    'res/actions/animation24.png',
+    'animation',
+  ],
+  'EffectCapability::EffectBehavior': [
+    'res/actions/effect_black.svg',
+    'palette',
+  ],
+  'FlippableCapability::FlippableBehavior': ['res/actions/flipX24.png', 'flip'],
+  'OpacityCapability::OpacityBehavior': [
+    'res/actions/opacity24.png',
+    'opacity',
+  ],
+  'ResizableCapability::ResizableBehavior': [
+    'res/actions/scale24_black.png',
+    'scale',
+  ],
+  'ScalableCapability::ScalableBehavior': [
+    'res/actions/scale24_black.png',
+    'scale',
+  ],
+  'TextContainerCapability::TextContainerBehavior': [
+    'res/conditions/text24_black.png',
+    'text',
+  ],
+  'AnchorBehavior::AnchorBehavior': [
+    'CppPlatform/Extensions/AnchorIcon.png',
+    'anchor',
+  ],
+  'DestroyOutsideBehavior::DestroyOutside': [
+    'CppPlatform/Extensions/destroyoutsideicon.png',
+    'trash',
+  ],
+  'DraggableBehavior::Draggable': [
+    'CppPlatform/Extensions/draggableicon.png',
+    'drag',
+  ],
+  'PathfindingBehavior::PathfindingBehavior': [
+    'CppPlatform/Extensions/pathfinding-character.svg',
+    'path',
+  ],
+  'PathfindingBehavior::PathfindingObstacleBehavior': [
+    'CppPlatform/Extensions/pathfinding-obstacle.svg',
+    'wall',
+  ],
+  'PhysicsBehavior::PhysicsBehavior': [
+    'res/physics-deprecated32.png',
+    'physics',
+  ],
+  'PlatformBehavior::PlatformerObjectBehavior': [
+    'CppPlatform/Extensions/platformerobjecticon.png',
+    'run',
+  ],
+  'PlatformBehavior::PlatformBehavior': [
+    'CppPlatform/Extensions/platformicon.png',
+    'platform',
+  ],
+  'TopDownMovementBehavior::TopDownMovementBehavior': [
+    'CppPlatform/Extensions/topdownmovementicon.png',
+    'direction',
+  ],
+  'Scene3D::Base3DBehavior': ['res/conditions/3d_box.svg', 'cube'],
+  'InterfaceElement::InterfaceElement': [
+    'res/conditions/surObjet24.png',
+    'interface',
+  ],
+  'Lighting::LightObstacleBehavior': [
+    'CppPlatform/Extensions/lightObstacleIcon32.png',
+    'light',
+  ],
+  'NavMeshPathfinding::NavMeshCharacterBehavior': [
+    'JsPlatform/Extensions/nav-mesh-character.svg',
+    'path',
+  ],
+  'NavMeshPathfinding::NavMeshObstacleBehavior': [
+    'JsPlatform/Extensions/nav-mesh-obstacle.svg',
+    'wall',
+  ],
+  'Physics2::Physics2Behavior': ['res/physics32.png', 'physics'],
+  'Physics3D::Physics3DBehavior': [
+    'JsPlatform/Extensions/physics3d.svg',
+    'physics',
+  ],
+  'Physics3D::PhysicsCharacter3D': [
+    'JsPlatform/Extensions/physics_character3d.svg',
+    'run',
+  ],
+  'Physics3D::PhysicsCar3D': ['JsPlatform/Extensions/physics_car3d.svg', 'car'],
+  'SaveState::SaveConfiguration': ['res/actions/saveUp.svg', 'save'],
+  'TileMap::TileMapBehavior': ['JsPlatform/Extensions/tile_map.svg', 'tiles'],
+  'Tween::TweenBehavior': [
+    'JsPlatform/Extensions/tween_behavior32.png',
+    'animation',
+  ],
+};
+
+export const getBehaviorGlyphSrc = (
+  type: string,
+  originalSrc: string,
+  isProjectBehavior: boolean = false
+): string => {
+  if (
+    isProjectBehavior ||
+    !Object.prototype.hasOwnProperty.call(builtinBehaviorGlyphs, type)
+  )
+    return originalSrc;
+  const [expectedSrc, icon] = builtinBehaviorGlyphs[type];
+  return originalSrc === expectedSrc ? glyph(icon) : originalSrc;
+};
+
+export const isLoneForgeGlyphSrc = (src: string): boolean =>
+  src.startsWith('res/loneforge-glyphs/');

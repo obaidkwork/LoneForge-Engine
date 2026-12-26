@@ -15,7 +15,7 @@ const getFunctionIconUrl = (functionType: string | null): string => {
     case 'ExpressionAndCondition':
       return 'res/functions/expression_black.svg';
     default:
-      return 'res/functions/function.svg';
+      return 'res/functions/function_black.svg';
   }
 };
 

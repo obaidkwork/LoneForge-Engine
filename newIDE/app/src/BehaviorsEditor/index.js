@@ -1,4 +1,5 @@
 // @flow
+import { getBehaviorGlyphSrc } from '../UI/LoneForgeGlyphs';
 import { Trans } from '@lingui/macro';
 import { t } from '@lingui/macro';
 import { type I18n as I18nType } from '@lingui/core';
@@ -183,7 +184,11 @@ const BehaviorConfigurationEditor = React.forwardRef<
     const enabledTutorialIds = tutorialIds.filter(
       tutorialId => !values.hiddenTutorialHints[tutorialId]
     );
-    const iconUrl = behaviorMetadata.getIconFilename();
+    const iconUrl = getBehaviorGlyphSrc(
+      behaviorTypeName,
+      behaviorMetadata.getIconFilename(),
+      project.hasEventsBasedBehavior(behaviorTypeName)
+    );
     const isSynchronizedOverNetwork = behaviors[0].isSynchronizedOverNetwork();
 
     return (

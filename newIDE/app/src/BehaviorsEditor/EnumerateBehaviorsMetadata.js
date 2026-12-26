@@ -1,4 +1,5 @@
 // @flow
+import { getBehaviorGlyphSrc } from '../UI/LoneForgeGlyphs';
 import { mapFor } from '../Utils/MapFor';
 import flatten from 'lodash/flatten';
 import { shouldHideExtension } from '../Version';
@@ -50,7 +51,11 @@ export const enumerateBehaviorsMetadata = (
           defaultName: behaviorMetadata.getDefaultName(),
           fullName: behaviorMetadata.getFullName(),
           description: behaviorMetadata.getDescription(),
-          previewIconUrl: behaviorMetadata.getIconFilename(),
+          previewIconUrl: getBehaviorGlyphSrc(
+            behaviorType,
+            behaviorMetadata.getIconFilename(),
+            project.hasEventsBasedBehavior(behaviorType)
+          ),
           objectType: behaviorMetadata.getObjectType(),
           category: extension.getCategory(),
           tags: extension.getTags().toJSArray(),

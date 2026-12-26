@@ -1,4 +1,5 @@
 // @flow
+import { getBehaviorGlyphSrc } from '../UI/LoneForgeGlyphs';
 import * as React from 'react';
 import { Trans, t } from '@lingui/macro';
 import { type UnsavedChanges } from '../MainFrame/UnsavedChangesContext';
@@ -444,7 +445,11 @@ export const CompactObjectGroupPropertiesEditor: React.ComponentType<{
                           gd.JsPlatform.get(),
                           behaviorTypeName
                         );
-                        const iconUrl = behaviorMetadata.getIconFilename();
+                        const iconUrl = getBehaviorGlyphSrc(
+                          behaviorTypeName,
+                          behaviorMetadata.getIconFilename(),
+                          project.hasEventsBasedBehavior(behaviorTypeName)
+                        );
                         const CompactBehaviorComponent = CompactBehaviorsEditorService.getEditor(
                           behaviorTypeName
                         );

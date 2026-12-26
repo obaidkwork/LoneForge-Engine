@@ -1,4 +1,5 @@
 // @flow
+import { getBehaviorGlyphSrc } from '../../UI/LoneForgeGlyphs';
 import * as React from 'react';
 import { Trans } from '@lingui/macro';
 import { type I18n as I18nType } from '@lingui/core';
@@ -436,7 +437,11 @@ export const CompactInstancePropertiesEditor = ({
                       gd.JsPlatform.get(),
                       behaviorTypeName
                     );
-                    const iconUrl = behaviorMetadata.getIconFilename();
+                    const iconUrl = getBehaviorGlyphSrc(
+                      behaviorTypeName,
+                      behaviorMetadata.getIconFilename(),
+                      project.hasEventsBasedBehavior(behaviorTypeName)
+                    );
                     const CompactInstanceBehaviorComponent = CompactInstanceBehaviorsEditorService.getEditor(
                       behaviorTypeName
                     );

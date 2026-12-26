@@ -1,4 +1,5 @@
 // @flow
+import { getBehaviorGlyphSrc } from '../UI/LoneForgeGlyphs';
 import { Trans, t } from '@lingui/macro';
 import React from 'react';
 import TextField from '../UI/TextField';
@@ -176,7 +177,11 @@ const ScenePropertiesDialog = ({
       const tutorialIds = getBehaviorTutorialIds(behaviorTypeName);
       // TODO Make this a functional component to use PreferencesContext
       const enabledTutorialIds: Array<string> = [];
-      const iconUrl = behaviorMetadata.getIconFilename();
+      const iconUrl = getBehaviorGlyphSrc(
+        behaviorTypeName,
+        behaviorMetadata.getIconFilename(),
+        project.hasEventsBasedBehavior(behaviorTypeName)
+      );
 
       return (
         !isEmpty && (

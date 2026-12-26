@@ -8,7 +8,7 @@ LoneForge is based on **GDevelop v5.7.290** (upstream commit 44a4bb6120f1501efd8
 
 Local projects, preview, and exports do not require an account. The public community asset and extension catalogs remain intentionally online. Upstream attribution stays in About and in the source license notices.
 
-[Preview.5](https://github.com/obaidkwork/LoneForge-Engine/releases/tag/v0.1.0-preview.5) is the current private Windows prerelease. Preview.6 adds the upstream update, recent-project search, clearer export choices, and subtle UI motion that respects reduced-motion settings. Its Windows installer requires separate validation before release.
+[Preview.6](https://github.com/obaidkwork/LoneForge-Engine/releases/tag/v0.1.0-preview.6) is the current private Windows prerelease, with a validated branded installer and clean-install and upgrade checks. It adds the upstream update, recent-project search, clearer export choices, and subtle UI motion that respects reduced-motion settings. The next source-only change replaces remaining bundled behavior and extension-editor symbols with filled Phosphor glyphs; custom and community artwork and serialized behavior metadata remain unchanged. Dark and Light picker and attached-behavior checks passed on Obaid-VM, along with 40 focused tests. These icon changes are not included in the existing Preview.6 download.
 
 ## Planned direction
 

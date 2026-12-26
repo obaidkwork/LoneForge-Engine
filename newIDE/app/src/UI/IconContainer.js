@@ -1,6 +1,8 @@
 // @flow
+import { isLoneForgeGlyphSrc } from './LoneForgeGlyphs';
 import * as React from 'react';
 import { CorsAwareImage } from './CorsAwareImage';
+import GDevelopThemeContext from './Theme/GDevelopThemeContext';
 
 export const iconWithBackgroundStyle = {
   background: 'linear-gradient(45deg, #FFFFFF33, #FFFFFF)',
@@ -31,11 +33,17 @@ export const IconContainer = ({
   size,
 }: Props): React.MixedElement => {
   const padding = size > 24 ? 4 : 2;
+  const theme = React.useContext(GDevelopThemeContext);
+  const isGlyph = isLoneForgeGlyphSrc(src);
   return (
     <span style={styles.iconBackground}>
       <CorsAwareImage
         style={{
-          ...styles.icon,
+          ...(isGlyph
+            ? {
+                filter: theme.palette.type === 'dark' ? 'invert(1)' : undefined,
+              }
+            : styles.icon),
           padding,
           width: size - 2 * padding,
           height: size - 2 * padding,

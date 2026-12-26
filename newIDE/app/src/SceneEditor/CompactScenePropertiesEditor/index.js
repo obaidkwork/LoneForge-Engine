@@ -1,4 +1,5 @@
 // @flow
+import { getBehaviorGlyphSrc } from '../../UI/LoneForgeGlyphs';
 import { type I18n as I18nType } from '@lingui/core';
 import * as React from 'react';
 import { type UnsavedChanges } from '../../MainFrame/UnsavedChangesContext';
@@ -243,7 +244,11 @@ export const CompactScenePropertiesEditor = ({
                       gd.JsPlatform.get(),
                       behaviorTypeName
                     );
-                    const iconUrl = behaviorMetadata.getIconFilename();
+                    const iconUrl = getBehaviorGlyphSrc(
+                      behaviorTypeName,
+                      behaviorMetadata.getIconFilename(),
+                      project.hasEventsBasedBehavior(behaviorTypeName)
+                    );
 
                     const isEmpty =
                       propertiesMapToSchema({

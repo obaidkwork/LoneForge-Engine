@@ -93,7 +93,7 @@ export const getFunctionIconUrl = (
 ): string => {
   switch (functionType) {
     default:
-      return 'res/functions/function.svg';
+      return 'res/functions/function_black.svg';
     case gd.EventsFunction.Action:
     case gd.EventsFunction.ActionWithOperator:
       switch (functionName) {
