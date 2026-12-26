@@ -1,4 +1,5 @@
 // @flow
+import { getObjectThumbnailGlyphSrc } from '../UI/LoneForgeGlyphs';
 import RenderedUnknownInstance from './Renderers/RenderedUnknownInstance';
 import RenderedSpriteInstance from './Renderers/RenderedSpriteInstance';
 import RenderedTiledSpriteInstance from './Renderers/RenderedTiledSpriteInstance';
@@ -60,25 +61,28 @@ const ObjectsRenderingService = {
     objectConfiguration: gdObjectConfiguration
   ): any {
     const objectType = objectConfiguration.getType();
-    if (this.renderers.hasOwnProperty(objectType))
-      return this.renderers[objectType].getThumbnail(
+    const isProjectObject = project.hasEventsBasedObject(objectType);
+    if (Object.prototype.hasOwnProperty.call(this.renderers, objectType)) {
+      const thumbnail = this.renderers[objectType].getThumbnail(
         project,
         ResourcesLoader,
         objectConfiguration
       );
-    else if (project.hasEventsBasedObject(objectType)) {
+      return getObjectThumbnailGlyphSrc(objectType, thumbnail, isProjectObject);
+    }
+    if (isProjectObject) {
       return RenderedCustomObjectInstance.getThumbnail(
         project,
         ResourcesLoader,
         objectConfiguration
       );
-    } else {
-      return this.renderers['unknownObjectType'].getThumbnail(
-        project,
-        ResourcesLoader,
-        objectConfiguration
-      );
     }
+    const thumbnail = this.renderers.unknownObjectType.getThumbnail(
+      project,
+      ResourcesLoader,
+      objectConfiguration
+    );
+    return getObjectThumbnailGlyphSrc(objectType, thumbnail);
   },
   // $FlowFixMe[missing-this-annot]
   createNewUnknownInstanceRenderer: function(

@@ -4,34 +4,109 @@
 const glyph = (name: string): string =>
   `res/loneforge-glyphs/${name}_black.svg`;
 
+// Exact built-in object types: project-authored objects keep their own artwork.
 const objectTypeGlyphs: { [string]: string } = {
   Sprite: 'sprite',
-  TiledSpriteObject: 'tiles',
-  PanelSpriteObject: 'panel',
-  TileMap: 'tiles',
-  TextObject: 'text',
-  BBText: 'text',
-  BitmapText: 'text',
-  TextInput: 'textinput',
-  TextEntryObject: 'textinput',
-  ParticleSystem: 'particles',
-  PrimitiveDrawing: 'shape',
-  Video: 'video',
-  Lighting: 'light',
-  '3D': 'cube',
-  Scene3D: 'cube',
-  Spine: 'animation',
+  'TiledSpriteObject::TiledSprite': 'tiles',
+  'PanelSpriteObject::PanelSprite': 'panel',
+  'TextObject::Text': 'text',
+  'BBText::BBText': 'text',
+  'BitmapText::BitmapTextObject': 'text',
+  'TextInput::TextInputObject': 'textinput',
+  'TextEntryObject::TextEntry': 'textinput',
+  'ParticleSystem::ParticleEmitter': 'particles',
+  'PrimitiveDrawing::Drawer': 'shape',
+  'Video::VideoObject': 'video',
+  'Lighting::LightObject': 'light',
+  'Scene3D::Cube3DObject': 'cube',
+  'Scene3D::Model3DObject': 'cube',
+  'TileMap::TileMap': 'tiles',
+  'TileMap::SimpleTileMap': 'tiles',
+  'TileMap::CollisionMask': 'collision',
+  'SpineObject::SpineObject': 'animation',
 };
 
 export const getObjectTypeGlyphSrc = (
   type: string,
-  originalSrc: string
+  originalSrc: string,
+  isProjectObject: boolean = false
 ): string => {
-  const [namespace] = type.split('::');
-  if (!Object.prototype.hasOwnProperty.call(objectTypeGlyphs, namespace)) {
+  if (
+    isProjectObject ||
+    !Object.prototype.hasOwnProperty.call(objectTypeGlyphs, type)
+  )
     return originalSrc;
+  return glyph(objectTypeGlyphs[type]);
+};
+
+// The instance renderer can return a project image or generated model preview.
+// Replace only exact stock thumbnails for the corresponding built-in object,
+// never arbitrary paths, actual textures, or an events-based object's artwork.
+const objectStockThumbnails: { [string]: Array<string> } = {
+  Sprite: ['res/unknown32.png', ''],
+  'TiledSpriteObject::TiledSprite': ['res/unknown32.png', ''],
+  'PanelSpriteObject::PanelSprite': ['res/unknown32.png', ''],
+  'TextObject::Text': ['CppPlatform/Extensions/texticon24.png'],
+  'BBText::BBText': ['JsPlatform/Extensions/bbcode24.png'],
+  'BitmapText::BitmapTextObject': ['JsPlatform/Extensions/bitmapfont24.png'],
+  'TextInput::TextInputObject': ['JsPlatform/Extensions/text_input.svg'],
+  'TextEntryObject::TextEntry': ['CppPlatform/Extensions/textentry.png'],
+  'ParticleSystem::ParticleEmitter': [
+    'CppPlatform/Extensions/particleSystemicon.png',
+  ],
+  'PrimitiveDrawing::Drawer': [
+    'CppPlatform/Extensions/primitivedrawingicon.png',
+  ],
+  'Video::VideoObject': ['JsPlatform/Extensions/videoicon24.png'],
+  'Lighting::LightObject': ['CppPlatform/Extensions/lightIcon32.png'],
+  'Scene3D::Cube3DObject': ['JsPlatform/Extensions/3d_box.svg'],
+  'Scene3D::Model3DObject': ['JsPlatform/Extensions/3d_model.svg'],
+  'TileMap::TileMap': ['JsPlatform/Extensions/tile_map.svg'],
+  'TileMap::SimpleTileMap': ['res/unknown32.png', ''],
+  'TileMap::CollisionMask': [
+    'JsPlatform/Extensions/tile_map_collision_mask24.svg',
+  ],
+  'SpineObject::SpineObject': ['JsPlatform/Extensions/spine.svg'],
+};
+
+export const getObjectThumbnailGlyphSrc = (
+  type: string,
+  originalSrc: ?string,
+  isProjectObject: boolean = false
+): ?string => {
+  if (isProjectObject) return originalSrc;
+  if (
+    originalSrc != null &&
+    Object.prototype.hasOwnProperty.call(objectStockThumbnails, type) &&
+    objectStockThumbnails[type].includes(originalSrc)
+  )
+    return glyph(objectTypeGlyphs[type]);
+  if (originalSrc === 'res/unknown32.png') return glyph('unknown');
+  return originalSrc;
+};
+
+export const getResourceTypeGlyphSrc = (kind: string): string => {
+  switch (kind) {
+    case 'audio':
+      return glyph('audio');
+    case 'video':
+      return glyph('video');
+    case 'font':
+    case 'bitmapFont':
+      return glyph('text');
+    case 'model3D':
+      return glyph('cube');
+    case 'javascript':
+      return glyph('code');
+    case 'json':
+    case 'tilemap':
+    case 'tileset':
+    case 'atlas':
+    case 'spine':
+      return glyph('file');
+    default:
+      return glyph('unknown');
   }
-  return glyph(objectTypeGlyphs[namespace]);
 };
 
 type InstructionKind = 'condition' | 'action' | 'expression' | 'folder';

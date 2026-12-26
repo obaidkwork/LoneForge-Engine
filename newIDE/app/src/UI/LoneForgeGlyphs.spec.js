@@ -7,6 +7,8 @@ import {
   getBehaviorGlyphSrc,
   getInstructionGlyphSrc,
   getObjectTypeGlyphSrc,
+  getObjectThumbnailGlyphSrc,
+  getResourceTypeGlyphSrc,
 } from './LoneForgeGlyphs';
 
 describe('LoneForge editor glyphs', () => {
@@ -252,4 +254,111 @@ it('adds a native behavior and preserves it through project serialization', () =
     project.delete();
     reloaded.delete();
   }
+});
+
+describe('LoneForge objects and resources panels', () => {
+  it.each([
+    ['Sprite', 'res/unknown32.png', 'sprite'],
+    ['Sprite', '', 'sprite'],
+    ['TiledSpriteObject::TiledSprite', 'res/unknown32.png', 'tiles'],
+    ['TiledSpriteObject::TiledSprite', '', 'tiles'],
+    ['PanelSpriteObject::PanelSprite', 'res/unknown32.png', 'panel'],
+    ['PanelSpriteObject::PanelSprite', '', 'panel'],
+    ['TextObject::Text', 'CppPlatform/Extensions/texticon24.png', 'text'],
+    ['BBText::BBText', 'JsPlatform/Extensions/bbcode24.png', 'text'],
+    [
+      'BitmapText::BitmapTextObject',
+      'JsPlatform/Extensions/bitmapfont24.png',
+      'text',
+    ],
+    [
+      'TextInput::TextInputObject',
+      'JsPlatform/Extensions/text_input.svg',
+      'textinput',
+    ],
+    [
+      'TextEntryObject::TextEntry',
+      'CppPlatform/Extensions/textentry.png',
+      'textinput',
+    ],
+    [
+      'ParticleSystem::ParticleEmitter',
+      'CppPlatform/Extensions/particleSystemicon.png',
+      'particles',
+    ],
+    [
+      'PrimitiveDrawing::Drawer',
+      'CppPlatform/Extensions/primitivedrawingicon.png',
+      'shape',
+    ],
+    ['Video::VideoObject', 'JsPlatform/Extensions/videoicon24.png', 'video'],
+    [
+      'Lighting::LightObject',
+      'CppPlatform/Extensions/lightIcon32.png',
+      'light',
+    ],
+    ['Scene3D::Cube3DObject', 'JsPlatform/Extensions/3d_box.svg', 'cube'],
+    ['Scene3D::Model3DObject', 'JsPlatform/Extensions/3d_model.svg', 'cube'],
+    ['TileMap::TileMap', 'JsPlatform/Extensions/tile_map.svg', 'tiles'],
+    ['TileMap::SimpleTileMap', 'res/unknown32.png', 'tiles'],
+    ['TileMap::SimpleTileMap', '', 'tiles'],
+    [
+      'TileMap::CollisionMask',
+      'JsPlatform/Extensions/tile_map_collision_mask24.svg',
+      'collision',
+    ],
+    [
+      'SpineObject::SpineObject',
+      'JsPlatform/Extensions/spine.svg',
+      'animation',
+    ],
+  ])('skins only the stock thumbnail for %s (%s)', (type, src, name) => {
+    expect(getObjectThumbnailGlyphSrc(type, src)).toBe(
+      `res/loneforge-glyphs/${name}_black.svg`
+    );
+    expect(getObjectThumbnailGlyphSrc(type, src, true)).toBe(src);
+  });
+  it('preserves existing resource artwork, generated model previews and custom types', () => {
+    for (const src of [
+      'file:///C:/Game/assets/player.png',
+      'blob:local-model-preview',
+      'data:image/png;base64,fixture',
+      'https://example.invalid/custom.svg',
+    ]) {
+      expect(getObjectThumbnailGlyphSrc('Sprite', src)).toBe(src);
+      expect(getObjectThumbnailGlyphSrc('Scene3D::Model3DObject', src)).toBe(
+        src
+      );
+      expect(getObjectThumbnailGlyphSrc('Community::Widget', src)).toBe(src);
+    }
+    expect(getObjectTypeGlyphSrc('Scene3D::Custom', 'community.svg')).toBe(
+      'community.svg'
+    );
+    expect(
+      getObjectTypeGlyphSrc('Scene3D::Cube3DObject', 'custom.svg', true)
+    ).toBe('custom.svg');
+    expect(
+      getObjectThumbnailGlyphSrc(
+        'Community::Widget',
+        'CppPlatform/Extensions/texticon24.png'
+      )
+    ).toBe('CppPlatform/Extensions/texticon24.png');
+    expect(getObjectThumbnailGlyphSrc('Missing', 'res/unknown32.png')).toBe(
+      'res/loneforge-glyphs/unknown_black.svg'
+    );
+  });
+  it.each([
+    ['audio', 'audio'],
+    ['video', 'video'],
+    ['font', 'text'],
+    ['bitmapFont', 'text'],
+    ['model3D', 'cube'],
+    ['json', 'file'],
+    ['tilemap', 'file'],
+    ['javascript', 'code'],
+  ])('uses filled stock resource icons for %s', (kind, name) => {
+    expect(getResourceTypeGlyphSrc(kind)).toBe(
+      `res/loneforge-glyphs/${name}_black.svg`
+    );
+  });
 });

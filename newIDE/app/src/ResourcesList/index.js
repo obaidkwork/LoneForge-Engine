@@ -1,4 +1,5 @@
 // @flow
+import { getResourceTypeGlyphSrc } from '../UI/LoneForgeGlyphs';
 import { I18n } from '@lingui/react';
 import { type I18n as I18nType } from '@lingui/core';
 import { Trans, t } from '@lingui/macro';
@@ -102,31 +103,8 @@ const getResolvedLocalFolderPath = (
   return resolvedPath;
 };
 
-export const getDefaultResourceThumbnail = (resource: gdResource): string => {
-  switch (resource.getKind()) {
-    case 'audio':
-      return 'res/actions/music24.png';
-    case 'json':
-    case 'tilemap':
-    case 'tileset':
-    case 'spine':
-      return 'res/actions/fichier24.png';
-    case 'video':
-      return 'JsPlatform/Extensions/videoicon24.png';
-    case 'font':
-      return 'res/actions/font24.png';
-    // $FlowFixMe[invalid-compare]
-    case 'bitmapFont':
-      return 'JsPlatform/Extensions/bitmapfont32.png';
-    case 'model3D':
-      return 'JsPlatform/Extensions/3d_model.svg';
-    // $FlowFixMe[invalid-compare]
-    case 'javascript':
-      return 'res/javascript.svg';
-    default:
-      return 'res/unknown32.png';
-  }
-};
+export const getDefaultResourceThumbnail = (resource: gdResource): string =>
+  getResourceTypeGlyphSrc(resource.getKind());
 
 export type ResourcesListInterface = {|
   forceUpdateList: () => void,

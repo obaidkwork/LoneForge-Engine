@@ -1,6 +1,6 @@
 // @flow
 import React from 'react';
-import MUIDragHandleIcon from '@material-ui/icons/DragHandle';
+import MUIDragHandleIcon from './CustomSvgIcons/DragHandle';
 
 const styles = {
   handle: {
@@ -11,7 +11,7 @@ const styles = {
     display: 'flex',
     opacity: 0.4,
   },
-  handleColor: '#DDD',
+  handleColor: 'currentColor',
 };
 
 type Props = {|

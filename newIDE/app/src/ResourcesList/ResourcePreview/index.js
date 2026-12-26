@@ -3,7 +3,7 @@ import * as React from 'react';
 import ResourcesLoader from '../../ResourcesLoader';
 import ImagePreview, { isProjectImageResourceSmooth } from './ImagePreview';
 import GenericIconPreview from './GenericIconPreview';
-import FontDownload from '@material-ui/icons/FontDownload';
+import FontDownload from '../../UI/CustomSvgIcons/Font';
 import File from '../../UI/CustomSvgIcons/File';
 import Video from '../../UI/CustomSvgIcons/Video';
 import Model3DPreview from './Model3DPreview';

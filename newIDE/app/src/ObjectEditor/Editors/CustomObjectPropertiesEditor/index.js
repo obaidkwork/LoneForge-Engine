@@ -1,4 +1,5 @@
 // @flow
+import { getObjectTypeGlyphSrc } from '../../../UI/LoneForgeGlyphs';
 import { Trans } from '@lingui/macro';
 import { t } from '@lingui/macro';
 import { I18n } from '@lingui/react';
@@ -645,7 +646,13 @@ const CustomObjectPropertiesEditor = (props: Props): React.Node => {
                                 gd.JsPlatform.get(),
                                 childObjectConfiguration.getType()
                               );
-                              const iconUrl = objectMetadata.getIconFilename();
+                              const iconUrl = getObjectTypeGlyphSrc(
+                                childObjectConfiguration.getType(),
+                                objectMetadata.getIconFilename(),
+                                project.hasEventsBasedObject(
+                                  childObjectConfiguration.getType()
+                                )
+                              );
                               const tutorialIds = getObjectTutorialIds(
                                 childObjectConfiguration.getType()
                               );

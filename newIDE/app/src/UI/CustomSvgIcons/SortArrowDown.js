@@ -1,11 +1,9 @@
-import React from 'react';
-import SvgIcon from '@material-ui/core/SvgIcon';
+import createPhosphorIcon from './createPhosphorIcon';
 
-export default React.memo(props => (
-  <SvgIcon {...props} width="12" height="12" viewBox="0 0 12 12" fill="none">
-    <path
-      d="M5.99996 2C6.20707 2 6.37496 2.16789 6.37496 2.375V8.68848L8.35348 6.61621C8.49642 6.46646 8.73393 6.4607 8.88375 6.60352C9.0335 6.74646 9.03926 6.98397 8.89644 7.13379L6.27144 9.88379C6.20068 9.95792 6.10244 10 5.99996 10C5.89748 10 5.79924 9.95792 5.72848 9.88379L3.10348 7.13379C2.96066 6.98397 2.96642 6.74646 3.11617 6.60352C3.26599 6.46069 3.5035 6.46646 3.64644 6.61621L5.62496 8.68848V2.375C5.62496 2.16789 5.79285 2 5.99996 2Z"
-      fill="currentColor"
-    />
-  </SvgIcon>
-));
+export default createPhosphorIcon('SortArrowDown', 'arrow-down', [
+  [
+    'M205.66,149.66l-72,72a8,8,0,0,1-11.32,0l-72-72A8,8,0,0,1,56,136h64V40a8,8,0,0,1,16,0v96h64a8,8,0,0,1,5.66,13.66Z',
+    null,
+    null,
+  ],
+]);
