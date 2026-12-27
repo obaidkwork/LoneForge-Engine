@@ -150,11 +150,8 @@ import { type ResourceExternalEditor } from '../ResourcesList/ResourceExternalEd
 import { type JsExtensionsLoader } from '../JsExtensionsLoader';
 import EventsFunctionsExtensionsContext from '../EventsFunctionsExtensionsLoader/EventsFunctionsExtensionsContext';
 import optionalRequire from '../Utils/OptionalRequire';
-import {
-  getElectronUpdateNotificationTitle,
-  getElectronUpdateNotificationBody,
-  type ElectronUpdateStatus,
-} from './UpdaterTools';
+import { type ElectronUpdateStatus } from './UpdaterTools';
+import LoneForgeUpdateDialog, { openLoneForgeUpdates } from './LoneForgeUpdateDialog';
 import ChangelogDialogContainer from './Changelog/ChangelogDialogContainer';
 import { type MessageDescriptor } from '../Utils/i18n/MessageDescriptor.flow';
 import { type ShowConfirmDeleteDialogOptions } from '../UI/Alert/AlertContext';
@@ -327,7 +324,6 @@ import { useAutomatedRegularInGameEditorRestart } from '../EmbeddedGame/UseAutom
 import isUserTyping from '../KeyboardShortcuts/IsUserTyping';
 
 const electron = optionalRequire('electron');
-const ipcRendererForUpdates = electron ? electron.ipcRenderer : null;
 
 const GD_STARTUP_TIMES = global.GD_STARTUP_TIMES || [];
 
@@ -5798,40 +5794,23 @@ const MainFrame = (props: Props): React.MixedElement => {
     [getStorageProvider]
   );
 
-  const setElectronUpdateStatus = (updateStatus: ElectronUpdateStatus) => {
-    setState(state => ({ ...state, updateStatus }));
-
-    if (updateStatus.status === 'update-downloaded') {
-      // Update is ready: offer a one-click restart instead of a generic notification.
-      const version = updateStatus.info && updateStatus.info.version;
-      const restartNotification = new window.Notification(
-        version
-          ? i18n._(t`GDevelop update ready (${version})`)
-          : i18n._(t`GDevelop update ready`),
-        { body: i18n._(t`Click to restart and install the update now.`) }
-      );
-      restartNotification.onclick = () => {
-        if (ipcRendererForUpdates)
-          ipcRendererForUpdates.send('updates-install-and-quit');
-      };
-    } else {
-      const notificationTitle = getElectronUpdateNotificationTitle(
-        updateStatus,
-        i18n
-      );
-      const notificationBody = getElectronUpdateNotificationBody(
-        updateStatus,
-        i18n,
-        preferences.values.autoDownloadUpdates
-      );
-      if (notificationTitle) {
-        const notification = new window.Notification(notificationTitle, {
-          body: notificationBody,
+  const lastReadyNotification = React.useRef<?string>(null);
+  const setElectronUpdateStatus = (nextStatus: ElectronUpdateStatus) => {
+    setState(state => ({ ...state, updateStatus: nextStatus }));
+    // A notification opens the review dialog, never installs or quits.
+    const version = nextStatus.info && nextStatus.info.version;
+    if (nextStatus.status === 'update-downloaded' && !nextStatus.explicit && version &&
+        lastReadyNotification.current !== version) {
+      lastReadyNotification.current = version;
+      try {
+        const notification = new window.Notification('LoneForge update ready (' + version + ')', {
+          body: 'The verified update has been downloaded. Review release notes and install when ready.',
         });
-        notification.onclick = () => openAboutDialog(true);
-      }
+        notification.onclick = () => openLoneForgeUpdates(false);
+      } catch (_) {}
     }
   };
+
 
   const openTemplateFromTutorial = React.useCallback(
     async (tutorialId: string) => {
@@ -6888,6 +6867,7 @@ const MainFrame = (props: Props): React.MixedElement => {
           language={props.i18n.language}
           hasUnsavedChanges={hasUnsavedChanges}
         />
+        {!Window.isRunningCommandFromCli() && <LoneForgeUpdateDialog updateStatus={updateStatus} />}
         {!Window.isRunningCommandFromCli() && <ChangelogDialogContainer />}
         {selectedInAppTutorialInfo && (
           <StartInAppTutorialDialog

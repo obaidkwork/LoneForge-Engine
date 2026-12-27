@@ -8,7 +8,9 @@ LoneForge is based on **GDevelop v5.7.290** (upstream commit 44a4bb6120f1501efd8
 
 Local projects, preview, and exports do not require an account. The public community asset and extension catalogs remain intentionally online. Upstream attribution stays in About and in the source license notices.
 
-[Preview.6](https://github.com/obaidkwork/LoneForge-Engine/releases/tag/v0.1.0-preview.6) is the current private Windows prerelease, with a validated branded installer and clean-install and upgrade checks. It adds the upstream update, recent-project search, clearer export choices, and subtle UI motion that respects reduced-motion settings. The next source-only change replaces remaining bundled behavior and extension-editor symbols with filled Phosphor glyphs; custom and community artwork and serialized behavior metadata remain unchanged. Dark and Light picker and attached-behavior checks passed on Obaid-VM, along with 40 focused tests. The follow-up panel pass also replaces stock object thumbnails, resource icons, layer-lighting controls, variable type icons, and remaining general panel controls. Sprite images, project-authored objects, and generated model previews remain intact. These icon changes are not included in the existing Preview.6 download.
+[Preview.7](https://github.com/obaidkwork/LoneForge-Engine/releases/tag/v0.1.0-preview.7) is the current public Windows prerelease. It updates built-in behavior and extension-editor symbols, stock object thumbnails, resource icons, layer-lighting controls, variable types and other panel controls to filled Phosphor glyphs while preserving actual project and community artwork. Clean install, Preview.6 upgrade, Dark and Light editor checks and project/artwork preservation passed.
+
+The next source version adds a LoneForge-only GitHub Releases updater: automatic checksum-verified Windows downloads, a manual Check for Updates button, and installation only after choosing Install Update. Existing Preview.7 installations need to install the first updater-enabled release manually.
 
 ## Planned direction
 

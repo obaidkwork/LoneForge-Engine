@@ -9,6 +9,8 @@ import VerticalTabButton, {
   verticalTabButtonSize,
 } from '../../../UI/VerticalTabButton';
 import Preferences from '../../../UI/CustomSvgIcons/Preferences';
+import UpdateIcon from '../../../UI/CustomSvgIcons/Update';
+import { openLoneForgeUpdates } from '../../LoneForgeUpdateDialog';
 import SquaredInfo from '../../../UI/CustomSvgIcons/SquaredInfo';
 import GDevelopThemeContext from '../../../UI/Theme/GDevelopThemeContext';
 import Paper from '../../../UI/Paper';
@@ -105,6 +107,12 @@ const HomePageMenuBar = ({
     id: string,
     onClick: () => void,
   }[] = [
+    {
+      label: <Trans>Check for Updates</Trans>,
+      id: 'check-for-updates',
+      onClick: () => openLoneForgeUpdates(true),
+      getIcon: ({color, fontSize}) => <UpdateIcon fontSize={fontSize} color={color} />,
+    },
     {
       label: <Trans>Preferences</Trans>,
       id: 'settings',
@@ -215,7 +223,7 @@ const HomePageMenuBar = ({
         ))}
       </Column>
 
-      <div style={styles.bottomButtonsContainer}>
+      <div style={{...styles.bottomButtonsContainer,borderTop: `1px solid ${gdevelopTheme.home.separator.color}`,paddingTop: 8}}>
         <Column>
           {largeScreenOnlyButtons.map(({ label, getIcon, onClick, id }) => (
             <VerticalTabButton
@@ -226,6 +234,7 @@ const HomePageMenuBar = ({
               isActive={false}
               hideLabel={isMobileOrSmallScreen}
               id={id}
+              ariaLabel={id === "check-for-updates" ? "Check for Updates" : undefined}
             />
           ))}
         </Column>

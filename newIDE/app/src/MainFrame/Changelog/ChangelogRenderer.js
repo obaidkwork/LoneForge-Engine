@@ -31,7 +31,7 @@ const ChangelogRenderer = ({
   currentReleaseName,
 }: Props): React.Node => {
   const openReleaseNote = () =>
-    Window.openExternalURL('https://github.com/4ian/GDevelop/releases');
+    Window.openExternalURL('https://github.com/obaidkwork/LoneForge-Engine/releases');
 
   if (error) {
     return (
@@ -48,7 +48,7 @@ const ChangelogRenderer = ({
         <Line>
           <EmptyMessage>
             <Trans>
-              Unable to load the information about the latest GDevelop releases.
+              Unable to load the information about the latest LoneForge releases.
               Verify your internet connection or retry later.
             </Trans>
           </EmptyMessage>
@@ -75,7 +75,7 @@ const ChangelogRenderer = ({
     <Column noMargin>
       {currentVersionHasBreakingChange && (
         <AlertMessage kind="warning">
-          This version of GDevelop has a breaking change. Please make sure to
+          This version of LoneForge Engine has a breaking change. Please make sure to
           read the changes below to understand if any change or adaptation must
           be made to your project.
         </AlertMessage>

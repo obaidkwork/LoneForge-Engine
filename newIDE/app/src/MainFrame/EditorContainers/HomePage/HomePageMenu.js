@@ -13,6 +13,8 @@ import ControllerIcon from '../../../UI/CustomSvgIcons/Controller';
 import BookLeafIcon from '../../../UI/CustomSvgIcons/BookLeaf';
 import StoreIcon from '../../../UI/CustomSvgIcons/Store';
 import Preferences from '../../../UI/CustomSvgIcons/Preferences';
+import UpdateIcon from '../../../UI/CustomSvgIcons/Update';
+import { openLoneForgeUpdates } from '../../LoneForgeUpdateDialog';
 import SquaredInfo from '../../../UI/CustomSvgIcons/SquaredInfo';
 import GDevelopThemeContext from '../../../UI/Theme/GDevelopThemeContext';
 import HomePageMenuBar from './HomePageMenuBar';
@@ -160,6 +162,12 @@ export const HomePageMenu = ({
     onClick: () => void,
   }[] = [
     {
+      label: <Trans>Check for Updates</Trans>,
+      id: 'check-for-updates',
+      onClick: () => openLoneForgeUpdates(true),
+      getIcon: ({color, fontSize}) => <UpdateIcon fontSize={fontSize} color={color} />,
+    },
+    {
       label: <Trans>Preferences</Trans>,
       id: 'settings',
       onClick: onOpenPreferences,
@@ -230,13 +238,14 @@ export const HomePageMenu = ({
                 ))}
               </Column>
             </div>
-            <div style={styles.drawerBottomButtonsContainer}>
+            <div style={{...styles.drawerBottomButtonsContainer,borderTop: `1px solid ${gdevelopTheme.home.separator.color}`,paddingTop: 8}}>
               <Column noMargin>
                 {buttons.map(({ label, getIcon, onClick, id }) => (
                   <VerticalTabButton
                     key={id}
                     label={label}
-                    onClick={onClick}
+                    id={id + "-drawer"}
+                    onClick={() => { setIsHomePageMenuDrawerOpen(false); onClick(); }}
                     getIcon={getIcon}
                     isActive={false}
                   />

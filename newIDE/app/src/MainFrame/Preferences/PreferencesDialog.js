@@ -408,7 +408,6 @@ const PreferencesDialog = ({
   const {
     values,
     setThemeName,
-    setAutoDownloadUpdates,
     showAllAlertMessages,
     showAllTutorialHints,
     showAllAnnouncements,
@@ -789,15 +788,6 @@ const PreferencesDialog = ({
       case 'updates':
         return {
           settings: [
-            {
-              id: 'auto-download-updates',
-              label: i18n._(t`Auto download and install updates (recommended)`),
-              renderControl: () =>
-                renderToggle(
-                  values.autoDownloadUpdates,
-                  setAutoDownloadUpdates
-                ),
-            },
             {
               id: 'auto-display-changelog',
               label: i18n._(

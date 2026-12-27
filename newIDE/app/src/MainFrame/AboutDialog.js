@@ -1,5 +1,5 @@
 // @flow
-import { releaseUpdatesEnabled } from '../Utils/LoneForgeEdition';
+import { openLoneForgeUpdates } from './LoneForgeUpdateDialog';
 import { Trans } from '@lingui/macro';
 
 import React from 'react';
@@ -11,11 +11,7 @@ import { Tabs } from '../UI/Tabs';
 import { Column, Line } from '../UI/Grid';
 import Window from '../Utils/Window';
 import Text from '../UI/Text';
-import PreferencesContext from './Preferences/PreferencesContext';
 import {
-  getElectronUpdateStatusLabel,
-  getElectronUpdateButtonLabel,
-  canDownloadElectronUpdate,
   type ElectronUpdateStatus,
   useServiceWorkerUpdateStatus,
   getServiceWorkerStatusLabel,
@@ -23,6 +19,7 @@ import {
 import Changelog from './Changelog';
 import {
   getIDEVersion,
+  getLoneForgeVersion,
   getGDCoreVersion,
   getIDEVersionWithHash,
 } from '../Version';
@@ -262,7 +259,7 @@ const AboutDialog = ({ onClose, updateStatus }: Props) => {
   }, []);
 
   const openReleaseNote = () =>
-    Window.openExternalURL('https://github.com/4ian/GDevelop/releases');
+    Window.openExternalURL('https://github.com/obaidkwork/LoneForge-Engine/releases');
 
   const openLink = React.useCallback((link: string) => {
     if (!link) return;
@@ -271,16 +268,6 @@ const AboutDialog = ({ onClose, updateStatus }: Props) => {
   }, []);
 
   const [currentTab, setCurrentTab] = React.useState<TabName>('about');
-
-  const { checkUpdates } = React.useContext(PreferencesContext);
-
-  // Electron update status
-  const electronUpdateStatusString = getElectronUpdateStatusLabel(
-    updateStatus.status
-  );
-  const electronUpdateButtonLabel = getElectronUpdateButtonLabel(
-    updateStatus.status
-  );
 
   // Web-app (service-worker) update status
   const serviceWorkerUpdateStatus = useServiceWorkerUpdateStatus();
@@ -319,7 +306,7 @@ const AboutDialog = ({ onClose, updateStatus }: Props) => {
             onChange={setCurrentTab}
             options={[
               { value: 'about', label: <Trans>About LoneForge Engine</Trans> },
-              { value: 'changelog', label: <Trans>Upstream release notes</Trans> },
+              { value: 'changelog', label: <Trans>LoneForge release notes</Trans> },
               { value: 'contributors', label: <Trans>Upstream credits</Trans> },
             ]}
           />
@@ -337,6 +324,9 @@ const AboutDialog = ({ onClose, updateStatus }: Props) => {
                 </Trans>
               </Text>
               <Text allowSelection>
+                <Trans>LoneForge version:</Trans> {getLoneForgeVersion()}
+              </Text>
+              <Text allowSelection>
                 <Trans>Upstream version:</Trans> {getIDEVersion()}{' '}
                 (editor full version: {getIDEVersionWithHash()}, core version:{' '}
                 {getGDCoreVersion()})
@@ -344,36 +334,11 @@ const AboutDialog = ({ onClose, updateStatus }: Props) => {
               <Text size="sub-title">
                 <Trans>Updates</Trans>
               </Text>
-              {!!electron && !releaseUpdatesEnabled ? (
+              {!!electron && (
                 <ColumnStackLayout noMargin>
-                  <Text>
-                    <Trans>Automatic updates are not configured for this build.</Trans>
-                  </Text>
-                  <FlatButton
-                    label={<Trans>LoneForge releases</Trans>}
-                    onClick={() =>
-                      Window.openExternalURL(
-                        'https://github.com/obaidkwork/LoneForge-Engine/releases'
-                      )
-                    }
-                  />
+                  <Text>{updateStatus.status === 'update-downloaded' ? 'Update ready to install.' : updateStatus.message || 'Check for a new LoneForge release.'}</Text>
+                  <FlatButton label={<Trans>Check for Updates</Trans>} onClick={() => { onClose(); openLoneForgeUpdates(true); }} />
                 </ColumnStackLayout>
-              ) : !!electron && electronUpdateStatusString ? (
-                <ColumnStackLayout noMargin>
-                  <Text>{electronUpdateStatusString}</Text>
-                  <FlatButton
-                    label={electronUpdateButtonLabel}
-                    onClick={() =>
-                      checkUpdates(
-                        canDownloadElectronUpdate(updateStatus.status)
-                      )
-                    }
-                  />
-                </ColumnStackLayout>
-              ) : (
-                <Text>
-                  <Trans>No information about available updates.</Trans>
-                </Text>
               )}
               {!electron && (
                 <Text>

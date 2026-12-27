@@ -3,5 +3,5 @@
 // The optional community catalog is separate from hosted editor services.
 export const hostedEditorServicesEnabled: boolean = false;
 
-// The private pre-release has no authenticated release feed yet.
-export const releaseUpdatesEnabled: boolean = false;
+// The public LoneForge release feed is handled by the Windows native updater.
+export const releaseUpdatesEnabled: boolean = true;

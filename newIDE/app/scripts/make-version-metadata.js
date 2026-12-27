@@ -42,6 +42,7 @@ const writeFile = object => {
 
 writeFile({
   version,
+  loneforgeVersion: electronAppPackageJson.loneforgeVersion,
   gitHash,
   versionWithHash: [version, gitHash].join('-'),
 }).then(

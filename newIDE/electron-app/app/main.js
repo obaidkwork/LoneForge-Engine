@@ -11,7 +11,7 @@ const protocol = electron.protocol;
 const isDev = require('electron-is-dev');
 const ipcMain = electron.ipcMain;
 const { registerStagedGameExport } = require('./PortableWindowsExport');
-const autoUpdater = require('electron-updater').autoUpdater;
+const { LoneForgeReleaseUpdater } = require('./LoneForgeReleaseUpdater.cjs');
 const log = require('electron-log');
 const axios = require('axios');
 const { uploadLocalFile } = require('./LocalFileUploader');
@@ -103,9 +103,6 @@ log.info('LoneForge Engine starting...');
 // on Linux: ~/.config/<app name>/log.log
 // on OS X: ~/Library/Logs/<app name>/log.log
 // on Windows: %USERPROFILE%\AppData\Roaming\<app name>\log.log
-autoUpdater.logger = log;
-autoUpdater.logger.transports.file.level = 'info';
-autoUpdater.autoDownload = false;
 
 // Keep a global reference of the window objects, if you don't, the windows will
 // be closed automatically when the JavaScript object is garbage collected.
@@ -964,103 +961,50 @@ app.on('ready', async function() {
     closeAllConnections(windowId);
   });
 
-  // Track whether the current update check was triggered explicitly by the user,
-  // so that errors are only surfaced to the user for manual checks.
-  let isExplicitUpdateCheck = false;
-  // Enable only after configuring and testing a LoneForge release feed.
-  const releaseUpdateFeedConfigured = false;
-
-  ipcMain.on('updates-check-and-download', (event, { explicit } = {}) => {
-    if (!releaseUpdateFeedConfigured) return;
-    // This will immediately download an update, then install when the
-    // app quits.
-    isExplicitUpdateCheck = !!explicit;
-    log.info('Starting check for updates (with auto-download if any)');
-    autoUpdater.autoDownload = true;
-    autoUpdater.checkForUpdatesAndNotify().catch(err => {
-      log.error('Error checking for updates:', err);
-    });
-  });
-
-  ipcMain.on('updates-check', (event, { explicit } = {}) => {
-    if (!releaseUpdateFeedConfigured) return;
-    isExplicitUpdateCheck = !!explicit;
-    log.info('Starting check for updates (without auto-download)');
-    autoUpdater.autoDownload = false;
-    autoUpdater.checkForUpdates().catch(err => {
-      log.error('Error checking for updates:', err);
-    });
-  });
-
-  ipcMain.on('updates-install-and-quit', () => {
-    if (!releaseUpdateFeedConfigured) return;
-    autoUpdater.quitAndInstall();
-  });
+  // LoneForge uses the verified public release assets and the branded Setup wizard.
+  // Install is never triggered by quitting, notifications, or a downloaded update.
+  const releaseUpdateFeedConfigured =
+    app.isPackaged && process.platform === 'win32' && process.arch === 'x64' &&
+    !args['disable-update-check'] && !args['run-command'];
 
   function sendUpdateStatus(status) {
-    log.info(status);
     mainWindows.forEach(window => {
-      if (!window.isDestroyed()) {
-        window.webContents.send('update-status', status);
-      }
+      if (!window.isDestroyed()) window.webContents.send('update-status', status);
     });
   }
-  autoUpdater.on('checking-for-update', () => {
-    sendUpdateStatus({
-      message: 'Checking for update...',
-      status: 'checking-for-update',
-    });
+
+  const updater = new LoneForgeReleaseUpdater({
+    installedVersion: require('./package.json').loneforgeVersion,
+    cacheDir: path.join(app.getPath('userData'), 'loneforge-updates'),
+    notify: sendUpdateStatus,
+    fetchImpl: (...args) => electron.net.fetch(...args),
+    log,
   });
-  autoUpdater.on('update-available', info => {
-    sendUpdateStatus({
-      message: 'Update available.',
-      status: 'update-available',
-      info,
-    });
-  });
-  autoUpdater.on('update-not-available', info => {
-    sendUpdateStatus({
-      message: 'Update not available.',
-      status: 'update-not-available',
-    });
-  });
-  autoUpdater.on('error', err => {
-    if (isExplicitUpdateCheck) {
-      sendUpdateStatus({
-        message: 'Error in auto-updater. ' + err,
-        status: 'error',
-        err,
-      });
-    } else {
-      log.error('Background update check failed:', err);
+  const checkForLoneForgeUpdate = (event, { explicit } = {}) => {
+    if (!isEditorExportFrame(event)) return;
+    if (!releaseUpdateFeedConfigured) {
+      if (explicit) sendUpdateStatus({status:'error',message:'Updates are unavailable in this development or unsupported build.',explicit:true});
+      return;
     }
+    updater.check({explicit:!!explicit}).catch(error => log.warn('Update check failed', error));
+  };
+  ipcMain.on('updates-check-and-download', checkForLoneForgeUpdate);
+  ipcMain.on('updates-check', checkForLoneForgeUpdate);
+  ipcMain.handle('loneforge-update-state', event => {
+    if (!isEditorExportFrame(event)) return null;
+    return releaseUpdateFeedConfigured ? updater.status : {
+      status:'error',message:'Updates are unavailable in this development or unsupported build.',
+      installedVersion:require('./package.json').loneforgeVersion,
+    };
   });
-  autoUpdater.on('download-progress', progressObj => {
-    let logMessage = 'Download speed: ' + progressObj.bytesPerSecond;
-    logMessage = logMessage + ' - Downloaded ' + progressObj.percent + '%';
-    logMessage =
-      logMessage +
-      ' (' +
-      progressObj.transferred +
-      '/' +
-      progressObj.total +
-      ')';
-    sendUpdateStatus({
-      message: logMessage,
-      status: 'download-progress',
-      bytesPerSecond: progressObj.bytesPerSecond,
-      percent: progressObj.percent,
-      transferred: progressObj.transferred,
-      total: progressObj.total,
-    });
+  ipcMain.handle('loneforge-install-update', async event => {
+    if (!releaseUpdateFeedConfigured || !isEditorExportFrame(event)) return {ok:false,error:'Updates unavailable.'};
+    const result = await updater.install();
+    // Normal quit respects editor close/unsaved project confirmation.
+    if (result.ok) setTimeout(() => app.quit(), 250);
+    return result;
   });
-  autoUpdater.on('update-downloaded', info => {
-    sendUpdateStatus({
-      message: 'Update downloaded',
-      status: 'update-downloaded',
-      info,
-    });
-  });
+
 
   setUpDiscordRichPresence(ipcMain);
 

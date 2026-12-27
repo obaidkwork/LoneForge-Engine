@@ -3,6 +3,7 @@ import { isMultiplayerExtension } from '../Utils/SinglePlayerProject';
 import VersionMetadata from './VersionMetadata';
 import semverGreaterThan from 'semver/functions/gt';
 
+export const getLoneForgeVersion = (): string => VersionMetadata.loneforgeVersion || "0.1.0-preview.7";
 export const getIDEVersion = (): string => VersionMetadata.version;
 export const getIDEVersionWithHash = (): string =>
   VersionMetadata.versionWithHash;

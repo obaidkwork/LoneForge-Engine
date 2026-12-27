@@ -15,7 +15,10 @@ export type ElectronUpdateStatus = {
     | 'download-progress'
     | 'update-downloaded'
     | 'unknown',
-  info?: {| version?: string |},
+  info?: {| version?: string, releaseNotes?: string, releaseUrl?: string |},
+  installedVersion?: string,
+  explicit?: boolean,
+  percent?: number,
 };
 
 export const getElectronUpdateNotificationTitle = (
@@ -38,15 +41,15 @@ export const getElectronUpdateNotificationBody = (
     if (autoDownloadUpdates) {
       return version
         ? i18n._(
-            t`Version ${version} is available and will be downloaded and installed automatically.`
+            t`Version ${version} is available and will be downloaded automatically. Install when you are ready.`
           )
-        : i18n._(t`It will be downloaded and installed automatically.`);
+        : i18n._(t`It will be downloaded automatically. Install when you are ready.`);
     } else {
       return version
         ? i18n._(
-            t`Version ${version} is available. Open About to download and install it.`
+            t`Version ${version} is available. Open Check for Updates to review and install it.`
           )
-        : i18n._(t`Open About to download and install it.`);
+        : i18n._(t`Open Check for Updates to review and install it.`);
     }
   }
 
@@ -68,7 +71,7 @@ export const getElectronUpdateStatusLabel = (
   if (status === 'update-downloaded')
     return (
       <Trans>
-        A new update will be installed after you quit and relaunch GDevelop
+        LoneForge update downloaded. Install when you are ready.
       </Trans>
     );
   return '';
@@ -76,8 +79,8 @@ export const getElectronUpdateStatusLabel = (
 
 export const getElectronUpdateButtonLabel = (status: string): React.Node => {
   if (status === 'update-available')
-    return <Trans>Update GDevelop to latest version</Trans>;
-  return <Trans>Check again for new updates</Trans>;
+    return <Trans>Check for LoneForge updates</Trans>;
+  return <Trans>Check for Updates</Trans>;
 };
 
 export const canDownloadElectronUpdate = (status: string): boolean => {
@@ -136,7 +139,7 @@ export const getServiceWorkerStatusLabel = (
   } else if (status === 'update-ready') {
     return (
       <Trans>
-        An update is ready to be installed. Close ALL GDevelop apps or tabs in
+        An update is ready to be installed. Close ALL LoneForge apps or tabs in
         your browser, then open it again.
       </Trans>
     );

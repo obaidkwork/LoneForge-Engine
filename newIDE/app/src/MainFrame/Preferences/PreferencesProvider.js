@@ -11,7 +11,7 @@ import PreferencesContext, {
   type ResourcesListViewMode,
 } from './PreferencesContext';
 import optionalRequire from '../../Utils/OptionalRequire';
-import { getIDEVersion } from '../../Version';
+import { getLoneForgeVersion } from '../../Version';
 import {
   type PreferencesValues,
   type EditorMosaicName,
@@ -875,15 +875,11 @@ export default class PreferencesProvider extends React.Component<Props, State> {
     const { disableCheckForUpdates } = this.props;
     if (!ipcRenderer || disableCheckForUpdates) return;
 
-    if (!!forceDownload || this.state.values.autoDownloadUpdates) {
-      ipcRenderer.send('updates-check-and-download', { explicit: !!explicit });
-    } else {
-      ipcRenderer.send('updates-check', { explicit: !!explicit });
-    }
+    ipcRenderer.send('updates-check-and-download', { explicit: !!explicit });
   }
 
   _verifyIfIsNewVersion(): any {
-    const currentVersion = getIDEVersion();
+    const currentVersion = getLoneForgeVersion();
     const { lastLaunchedVersion } = this.state.values;
     if (lastLaunchedVersion === currentVersion) {
       // This is not a new version
@@ -902,7 +898,7 @@ export default class PreferencesProvider extends React.Component<Props, State> {
     );
 
     if (lastLaunchedVersion === undefined) {
-      // This is the first time GDevelop is launched, don't
+      // This is the first time LoneForge Engine is launched, don't
       // warn about this version being new.
       return false;
     }

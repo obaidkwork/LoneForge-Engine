@@ -35,6 +35,7 @@ type Props = {|
   getIcon: ({ color: string, fontSize: 'inherit' | 'small' }) => React.Node,
   isActive: boolean,
   hideLabel?: boolean,
+  ariaLabel?: string,
   id?: string,
 |};
 
@@ -44,6 +45,7 @@ const VerticalTabButton = ({
   onClick,
   isActive,
   hideLabel,
+  ariaLabel,
   id,
 }: Props): React.Node => {
   return (
@@ -58,6 +60,8 @@ const VerticalTabButton = ({
       onClick={onClick}
       color={isActive ? 'primary' : 'default'}
       id={id}
+      aria-label={ariaLabel}
+      title={ariaLabel}
       disableElevation
     >
       <div
