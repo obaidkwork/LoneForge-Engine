@@ -250,6 +250,7 @@ export function ClosableTab({
   return (
     <React.Fragment>
       <span
+        className={active ? "lf-glass-active-tab" : undefined}
         id={id}
         style={{
           flexShrink: 0, // Tabs are never resized to fit in flex container

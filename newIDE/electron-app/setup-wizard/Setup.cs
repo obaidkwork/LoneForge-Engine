@@ -37,7 +37,7 @@ internal sealed class Setup
     private bool suppressScopeEvents;
     private FontFamily light;
     private FontFamily bold;
-    private readonly Brush amber = new SolidColorBrush(Color.FromRgb(251,160,42));
+    private readonly Brush amber, amberSelection, amberEdge;
     private readonly Brush muted = new SolidColorBrush(Color.FromRgb(196,190,183));
     private static Assembly Assets { get { return Assembly.GetExecutingAssembly(); } }
 
@@ -72,6 +72,9 @@ internal sealed class Setup
         imagePath = Assets.Location;
         temp = CreatePrivateScratch(elevated);
         using (var source = Resource("Setup.xaml")) window = (Window)XamlReader.Load(source);
+        amber = (Brush)window.FindResource("AmberBrush");
+        amberSelection = (Brush)window.FindResource("AmberGlassSelection");
+        amberEdge = (Brush)window.FindResource("AmberGlassEdge");
         window.Closed += delegate { RemoveScratchFiles(); };
         window.Closing += delegate(object sender, CancelEventArgs e) { e.Cancel = busy; };
         var title = Find<Border>("TitleBar");
@@ -239,14 +242,14 @@ internal sealed class Setup
             marker.HorizontalAlignment = HorizontalAlignment.Center;
             marker.VerticalAlignment = VerticalAlignment.Center;
             panel.Children.Add(new Border { CornerRadius = new CornerRadius(4), BorderThickness = new Thickness(1),
-                BorderBrush = new SolidColorBrush(Color.FromRgb(91,83,74)), Width = 22, Height = 22,
+                BorderBrush = isActive || i < value ? amberEdge : new SolidColorBrush(Color.FromRgb(91,83,74)), Width = 22, Height = 22,
                 Child = marker, Margin = new Thickness(0,0,8,0) });
             var label = Text(labels[i], isActive ? amber : muted, 12, isActive);
             label.VerticalAlignment = VerticalAlignment.Center;
             panel.Children.Add(label);
             rail.Children.Add(new Border { Child = panel, CornerRadius = new CornerRadius(4), Padding = new Thickness(5,3,4,3),
                 Margin = new Thickness(0,0,0,4), Background = isActive
-                    ? new SolidColorBrush(Color.FromRgb(50,39,25)) : Brushes.Transparent });
+                    ? amberSelection : Brushes.Transparent });
         }
         Set("ScopePanel", value == 0); Set("FolderPanel", value == 1);
         Set("ProgressPanel", value == 2); Set("FinishPanel", value == 3);

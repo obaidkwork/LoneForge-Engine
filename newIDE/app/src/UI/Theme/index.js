@@ -17,6 +17,7 @@ import './Global/Mosaic.css';
 import './Global/Table.css';
 import './Global/Font.css';
 import './Global/LoneForgeSkin.css';
+import './Global/LoneForgeGlass.css';
 
 import { loadPreferencesFromLocalStorage } from '../../MainFrame/Preferences/PreferencesProvider';
 

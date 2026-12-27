@@ -107,6 +107,7 @@ const LoneForgeUpdateDialog = ({
         <FlatButton
           key="check"
           id="loneforge-update-check-again"
+            primary
           label={<Trans>Check for Updates</Trans>}
           disabled={isBusy || installing}
           onClick={check}

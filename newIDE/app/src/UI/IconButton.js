@@ -124,6 +124,7 @@ const IconButton: React.ComponentType<{
     <MUIIconButton
       {...otherProps}
       classes={classes}
+      className={[otherProps.className, selected ? "lf-glass-selected-icon" : null].filter(Boolean).join(" ")}
       style={style}
       color={selected ? 'inherit' : color || 'secondary'}
       ref={ref}

@@ -72,10 +72,13 @@
 }
 
 .slider.checked {
-  background-color: var(--theme-switch-toggled-track-color);
+  background-color: transparent;
+  background-image: var(--lf-glass-outline), var(--lf-glass-line);
 }
 .handle.checked {
-  background-color: var(--theme-switch-toggled-thumb-color);
+  background-color: transparent;
+  background-image: var(--lf-glass-line);
+  box-shadow: var(--lf-glass-soft-rim);
 }
 
 .slider.disabled {
@@ -84,3 +87,5 @@
 .handle.disabled {
   background-color: var(--theme-switch-disabled-thumb-color);
 }
+
+.slider.disabled, .handle.disabled { background-image: none; box-shadow: none; }

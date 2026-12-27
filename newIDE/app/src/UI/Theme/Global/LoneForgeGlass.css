@@ -1,0 +1,190 @@
+/* Approved LoneForge Amber Glass (Preview 03).
+ * Theme accent paints only: no blanket filters, user thumbnails, canvas or image recolouring.
+ * Keep semantic palette colors as valid colors for canvas/contrast calculations.
+ */
+.LoneForgeDarkTheme {
+  --lf-glass-fill: radial-gradient(ellipse at 12% 0%, rgba(255,227,187,.28), transparent 48%),
+    linear-gradient(112deg, rgba(255,220,177,.08), rgba(255,210,135,.03) 42%, rgba(255,249,224,.24) 50%, rgba(255,250,225,.025) 58%, transparent 79%),
+    linear-gradient(180deg, rgba(251,160,42,.45), rgba(255,154,31,.69) 43%, rgba(239,117,7,.40));
+  --lf-glass-fill-hover: radial-gradient(ellipse at 12% 0%, rgba(255,227,187,.36), transparent 50%),
+    linear-gradient(112deg, rgba(255,220,177,.08), transparent 42%, rgba(255,249,224,.28) 50%, transparent 60%),
+    linear-gradient(180deg, rgba(251,160,42,.52), rgba(255,154,31,.77) 43%, rgba(239,117,7,.48));
+  --lf-glass-outline: radial-gradient(ellipse at 10% 5%, #ffdc972e, transparent 51%),
+    linear-gradient(115deg, #fba02a20, transparent 44%, #fff3d319 52%, transparent 68%),
+    linear-gradient(180deg,#fba02a25,#fba02a14 75%,#fba02a1c);
+  --lf-glass-selection: linear-gradient(115deg, #fba02a22, #fff2ce0d 48%, #fba02a12),
+    linear-gradient(180deg, #fba02a1e, #fba02a0b);
+  --lf-glass-line: linear-gradient(180deg,#ffdda5 0%,#fba02a 44%,#c86d1b 100%);
+  --lf-glass-edge: #ffb34fc9;
+  --lf-glass-edge-strong: #ffbf67;
+  --lf-glass-fill-text: #251606;
+  --lf-glass-outline-text: #ffba62;
+  --lf-glass-inner: inset 0 1px 0 #ffe0aeae, inset 0 -1px 1px #b85c155c,
+    inset 1px 0 0 #ffc26566, inset -1px 0 0 #fff3;
+  --lf-glass-rim: inset 0 0 0 1px var(--lf-glass-edge), var(--lf-glass-inner);
+  --lf-glass-soft-rim: inset 0 0 0 1px #ffb34f76, inset 0 1px 0 #ffe0ae30;
+  --lf-glass-button-shadow: 0 3px 8px #0003, var(--lf-glass-rim);
+  --lf-glass-icon-paint: url(#lf-amber-icon-dark);
+}
+.LoneForgeLightTheme {
+  --lf-glass-fill: radial-gradient(ellipse at 15% 0%, #fff5e385, transparent 48%),
+    linear-gradient(112deg,#fff0cd30, #fff0cd10 41%, #fff6df90 50%, #fff5d717 60%, transparent 78%),
+    linear-gradient(180deg,#fba02a58,#fb982176 45%,#e480164a);
+  --lf-glass-fill-hover: radial-gradient(ellipse at 15% 0%, #fff5e39c, transparent 48%),
+    linear-gradient(112deg,#fff0cd35, transparent 41%, #fff6dfa0 50%, transparent 64%),
+    linear-gradient(180deg,#fba02a6b,#fb98218b 45%,#e4801659);
+  --lf-glass-outline: radial-gradient(ellipse at 10% 5%,#ffffff7c,transparent 48%),
+    linear-gradient(115deg,#fba02a18,transparent 44%,#fff8e34e 52%,transparent 68%),
+    linear-gradient(180deg,#fba02a28,#fffaf015 75%,#fba02a2a);
+  --lf-glass-selection: linear-gradient(115deg,#fba02a21,#ffffff48 48%,#fba02a13),
+    linear-gradient(180deg,#fba02a21,#fba02a0f);
+  --lf-glass-line: linear-gradient(180deg,#ffc678 0%,#e88a20 43%,#aa5b13 100%);
+  --lf-glass-edge: #dc8a2ddd;
+  --lf-glass-edge-strong: #a45a0a;
+  --lf-glass-fill-text: #532a04;
+  --lf-glass-outline-text: #7b4004;
+  --lf-glass-inner: inset 0 1px 0 #fff5e5f2, inset 0 -1px 0 #cc873442,
+    inset 1px 0 0 #fff8e7bb, inset -1px 0 0 #fff9;
+  --lf-glass-rim: inset 0 0 0 1px var(--lf-glass-edge), var(--lf-glass-inner);
+  --lf-glass-soft-rim: inset 0 0 0 1px #d58c3777, inset 0 1px 0 #fff9;
+  --lf-glass-button-shadow: 0 3px 8px #98601d24, var(--lf-glass-rim);
+  --lf-glass-icon-paint: url(#lf-amber-icon-light);
+}
+
+/* Filled primary and amber-secondary chrome. Do not convert disabled controls. */
+:is(.LoneForgeDarkTheme,.LoneForgeLightTheme)
+  :is(.MuiButton-containedPrimary,.MuiButton-containedSecondary,.MuiChip-colorPrimary:not(.MuiChip-outlined),.MuiChip-colorSecondary:not(.MuiChip-outlined),.lf-glass-primary):not(.Mui-disabled):not(:disabled) {
+  background-color: transparent !important;
+  background-image: var(--lf-glass-fill) !important;
+  color: var(--lf-glass-fill-text) !important;
+  box-shadow: var(--lf-glass-button-shadow) !important;
+}
+/* Backdrop blur only modest, small interactive surfaces; not a filter over panels. */
+:is(.LoneForgeDarkTheme,.LoneForgeLightTheme)
+  :is(.MuiButton-containedPrimary,.MuiButton-containedSecondary,.MuiButton-outlinedPrimary,.MuiButton-outlinedSecondary,.lf-glass-primary,.lf-glass-outline):not(.Mui-disabled):not(:disabled) {
+  backdrop-filter: blur(8px) saturate(1.25);
+}
+:is(.LoneForgeDarkTheme,.LoneForgeLightTheme)
+  :is(.MuiButton-containedPrimary,.MuiButton-containedSecondary,.lf-glass-primary):not(.Mui-disabled):not(:disabled):hover {
+  background-image: var(--lf-glass-fill-hover) !important;
+}
+:is(.LoneForgeDarkTheme,.LoneForgeLightTheme)
+  :is(.MuiButton-containedPrimary,.MuiButton-containedSecondary,.lf-glass-primary):not(.Mui-disabled):not(:disabled):active {
+  box-shadow: var(--lf-glass-rim) !important;
+}
+:is(.LoneForgeDarkTheme,.LoneForgeLightTheme)
+  :is(.MuiButton-outlinedPrimary,.MuiButton-outlinedSecondary,.MuiChip-outlinedPrimary,.MuiChip-outlinedSecondary,.lf-glass-outline):not(.Mui-disabled):not(:disabled) {
+  background-color: transparent !important;
+  background-image: var(--lf-glass-outline) !important;
+  border-color: var(--lf-glass-edge) !important;
+  color: var(--lf-glass-outline-text) !important;
+  box-shadow: var(--lf-glass-inner) !important;
+}
+:is(.LoneForgeDarkTheme,.LoneForgeLightTheme)
+  :is(.MuiButton-outlinedPrimary,.MuiButton-outlinedSecondary,.lf-glass-outline):not(.Mui-disabled):not(:disabled):hover {
+  background-image: var(--lf-glass-selection), var(--lf-glass-outline) !important;
+  border-color: var(--lf-glass-edge-strong) !important;
+}
+:is(.LoneForgeDarkTheme,.LoneForgeLightTheme)
+  :is(.MuiButton-textPrimary,.MuiButton-textSecondary):not(.Mui-disabled):hover {
+  background-color: transparent;
+  background-image: var(--lf-glass-outline);
+}
+:is(.LoneForgeDarkTheme,.LoneForgeLightTheme)
+  :is(.MuiButton-containedPrimary,.MuiButton-containedSecondary,.MuiButton-outlinedPrimary,.MuiButton-outlinedSecondary,.lf-glass-primary,.lf-glass-outline):is(:focus-visible,.Mui-focusVisible):not(.Mui-disabled) {
+  outline: 2px solid var(--lf-glass-edge-strong); outline-offset: 2px;
+}
+
+/* Thin borders and indicators use the same material without increasing their size. */
+:is(.LoneForgeDarkTheme,.LoneForgeLightTheme)
+  :is(.MuiTabs-indicator,.MuiLinearProgress-barColorPrimary,.MuiLinearProgress-barColorSecondary,.MuiSlider-colorPrimary .MuiSlider-track,.MuiSlider-colorSecondary .MuiSlider-track,.mosaic-split-line) {
+  background-image: var(--lf-glass-line) !important;
+}
+:is(.LoneForgeDarkTheme,.LoneForgeLightTheme) :is(.MuiSlider-colorPrimary,.MuiSlider-colorSecondary) .MuiSlider-thumb {
+  background-image: var(--lf-glass-line) !important;
+  box-shadow: var(--lf-glass-soft-rim);
+}
+:is(.LoneForgeDarkTheme,.LoneForgeLightTheme) progress::-webkit-progress-bar {
+  border-radius: 4px; background-color: var(--theme-surface-alternate-canvas-background-color);
+}
+:is(.LoneForgeDarkTheme,.LoneForgeLightTheme) progress::-webkit-progress-value {
+  background: var(--lf-glass-line); box-shadow: var(--lf-glass-inner); border-radius: 4px;
+}
+:is(.LoneForgeDarkTheme,.LoneForgeLightTheme) .MuiInput-underline.Mui-focused::after {
+  border-image: var(--lf-glass-line) 1;
+}
+:is(.LoneForgeDarkTheme,.LoneForgeLightTheme) .MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline {
+  border-color: var(--lf-glass-edge-strong); box-shadow: var(--lf-glass-soft-rim);
+}
+:is(.LoneForgeDarkTheme,.LoneForgeLightTheme) .MuiTab-root.Mui-selected {
+  background-color: transparent !important; background-image: var(--lf-glass-selection);
+}
+:is(.LoneForgeDarkTheme,.LoneForgeLightTheme) .lf-glass-active-tab {
+  background-image: var(--lf-glass-selection); border-color: var(--lf-glass-edge-strong) !important;
+  box-shadow: var(--lf-glass-soft-rim);
+}
+:is(.LoneForgeDarkTheme,.LoneForgeLightTheme) :is(.MuiMenuItem-root.Mui-selected,.MuiListItem-root.Mui-selected) {
+  background-color: transparent; background-image: var(--lf-glass-selection);
+}
+:is(.LoneForgeDarkTheme,.LoneForgeLightTheme) .lf-glass-selected-icon .MuiIconButton-label {
+  background-color: transparent !important; background-image: var(--lf-glass-selection);
+  box-shadow: var(--lf-glass-soft-rim);
+}
+:is(.LoneForgeDarkTheme,.LoneForgeLightTheme) .MuiIconButton-colorSecondary:not(.Mui-disabled):hover {
+  background-image: var(--lf-glass-outline);
+}
+:is(.LoneForgeDarkTheme,.LoneForgeLightTheme)
+  :is(.MuiSwitch-colorPrimary,.MuiSwitch-colorSecondary).Mui-checked:not(.Mui-disabled) .MuiSwitch-thumb {
+  background-image: var(--lf-glass-line); box-shadow: var(--lf-glass-soft-rim);
+}
+:is(.LoneForgeDarkTheme,.LoneForgeLightTheme)
+  :is(.MuiSwitch-colorPrimary,.MuiSwitch-colorSecondary).Mui-checked:not(.Mui-disabled) + .MuiSwitch-track {
+  background-image: var(--lf-glass-outline), var(--lf-glass-line); opacity: .65;
+}
+
+/* Gradient paint is limited to theme-accent icon semantics. Small labels retain
+   their legible orange foreground, and project SVGs/artwork are never targeted. */
+:is(.LoneForgeDarkTheme,.LoneForgeLightTheme)
+  :is(.MuiSvgIcon-colorPrimary,.MuiSvgIcon-colorSecondary,
+      .MuiIconButton-colorPrimary:not(.Mui-disabled) > .MuiIconButton-label > .MuiSvgIcon-root,
+      .MuiIconButton-colorSecondary:not(.Mui-disabled) > .MuiIconButton-label > .MuiSvgIcon-root,
+      .lf-glass-selected-icon:not(.Mui-disabled) .MuiSvgIcon-root,
+      .MuiButton-textPrimary:not(.Mui-disabled) .MuiSvgIcon-root,
+      .MuiButton-textSecondary:not(.Mui-disabled) .MuiSvgIcon-root,
+      .MuiButton-outlinedPrimary:not(.Mui-disabled) .MuiSvgIcon-root,
+      .MuiButton-outlinedSecondary:not(.Mui-disabled) .MuiSvgIcon-root,
+      .MuiCheckbox-colorPrimary.Mui-checked:not(.Mui-disabled) .MuiSvgIcon-root,
+      .MuiCheckbox-colorSecondary.Mui-checked:not(.Mui-disabled) .MuiSvgIcon-root,
+      .MuiRadio-colorPrimary.Mui-checked:not(.Mui-disabled) .MuiSvgIcon-root,
+      .MuiRadio-colorSecondary.Mui-checked:not(.Mui-disabled) .MuiSvgIcon-root,
+      .lf-glass-accent-icon .MuiSvgIcon-root) {
+  fill: var(--lf-glass-icon-paint) !important;
+}
+:is(.LoneForgeDarkTheme,.LoneForgeLightTheme)
+  :is(.MuiButton-containedPrimary,.MuiButton-containedSecondary,.lf-glass-primary) .MuiSvgIcon-root {
+  fill: currentColor !important;
+}
+:is(.LoneForgeDarkTheme,.LoneForgeLightTheme) .loneforge-project-card:focus-within {
+  border-color: var(--lf-glass-edge-strong); box-shadow: var(--lf-glass-soft-rim);
+}
+:is(.LoneForgeDarkTheme,.LoneForgeLightTheme) .loneforge-project-open:hover {
+  background: var(--lf-glass-selection);
+}
+@media (forced-colors:active) {
+  :is(.LoneForgeDarkTheme,.LoneForgeLightTheme) { --lf-glass-fill: none; --lf-glass-fill-hover: none;
+    --lf-glass-outline: none; --lf-glass-selection: none; --lf-glass-line: none;
+    --lf-glass-inner: none; --lf-glass-rim: none; --lf-glass-soft-rim: none;
+    --lf-glass-button-shadow: none; --lf-glass-fill-text: ButtonText; --lf-glass-outline-text: ButtonText;
+    --lf-glass-edge: ButtonText; --lf-glass-edge-strong: Highlight; --lf-glass-icon-paint: currentColor; }
+}
+
+:is(.LoneForgeDarkTheme,.LoneForgeLightTheme)
+  :is(.MuiCircularProgress-colorPrimary,.MuiCircularProgress-colorSecondary) circle {
+  stroke: var(--lf-glass-icon-paint);
+}
+:is(.LoneForgeDarkTheme,.LoneForgeLightTheme) .lf-glass-selected-icon .MuiSvgIcon-root,
+:is(.LoneForgeDarkTheme,.LoneForgeLightTheme) svg[data-phosphor-icon].lf-glass-accent-icon {
+  fill: var(--lf-glass-icon-paint) !important;
+}
+/* Semantic accent labels use a readable high-contrast shade rather than
+   transparent text; the accent glyphs, fills, rims and indicators carry glass. */

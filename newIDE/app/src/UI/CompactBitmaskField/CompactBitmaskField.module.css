@@ -43,7 +43,9 @@
 }
 
 .bit.enabled {
-  background-color: var(--theme-primary-color);
+  background-color: transparent;
+  background-image: var(--lf-glass-fill);
+  box-shadow: var(--lf-glass-rim);
   color: var(--theme-primary-text-contrast-color);
 }
 

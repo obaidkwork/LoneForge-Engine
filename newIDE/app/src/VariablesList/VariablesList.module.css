@@ -50,7 +50,8 @@
 }
 
 .row.selected {
-  background-color: var(--theme-selection-background-color);
+  background-color: transparent;
+  background-image: var(--lf-glass-selection);
   color: var(--theme-selection-color);
 }
 

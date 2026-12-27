@@ -8,6 +8,7 @@ import { getFullTheme } from '.';
 import { create } from 'jss';
 import rtl from 'jss-rtl';
 import GDevelopThemeContext from './GDevelopThemeContext';
+import { useLoneForgeAccentPaint } from './LoneForgeAccentPaint';
 import PreferencesContext from '../../MainFrame/Preferences/PreferencesContext';
 import { useResponsiveWindowSize } from '../Responsive/ResponsiveWindowMeasurer';
 import PortalContainerContext from '../PortalContainerContext';
@@ -137,6 +138,7 @@ export const FullThemeProvider = ({
   const { themeName, language } = values;
   const { isMobile } = useResponsiveWindowSize();
   const portalContainer = React.useContext(PortalContainerContext);
+  useLoneForgeAccentPaint(portalContainer);
 
   const themeNameToUse = forcedThemeName || themeName;
 

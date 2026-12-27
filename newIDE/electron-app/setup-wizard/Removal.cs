@@ -25,7 +25,8 @@ internal sealed class Removal
     readonly string target;
     readonly string temp;
     readonly FontFamily light, bold;
-    readonly Brush amber = ColorBrush("#FBA02A"), muted = ColorBrush("#C4C0BB");
+    readonly Brush amber, amberSelection, amberEdge;
+    readonly Brush muted = ColorBrush("#C4C0BB");
     bool busy;
     int step;
     static Assembly Self { get { return Assembly.GetExecutingAssembly(); } }
@@ -109,6 +110,9 @@ internal sealed class Removal
                 .Replace("Installation complete", "Uninstall complete");
             window = (Window)XamlReader.Parse(markup);
         }
+        amber = (Brush)window.FindResource("AmberBrush");
+        amberSelection = (Brush)window.FindResource("AmberGlassSelection");
+        amberEdge = (Brush)window.FindResource("AmberGlassEdge");
         Find<Image>("Logo").Source = Bitmap("Logo.png");
         window.Icon = Find<Image>("TitleIcon").Source = Bitmap("Mark.png");
         var glyph = Find<System.Windows.Shapes.Path>("SuccessGlyph");
@@ -181,9 +185,9 @@ internal sealed class Removal
         content.Children.Add(top); content.Children.Add(bottom);
         return new Border { CornerRadius=new CornerRadius(4), Margin=new Thickness(0,0,0,8),
             Padding=new Thickness(11,8,11,8), Child=content,
-            BorderBrush=highlight ? amber : ColorBrush("#4E4943"),
+            BorderBrush=highlight ? amberEdge : ColorBrush("#4E4943"),
             BorderThickness=highlight ? new Thickness(2,0,0,0) : new Thickness(1),
-            Background=ColorBrush(highlight ? "#29231C" : "#252421") };
+            Background=highlight ? amberSelection : ColorBrush("#252421") };
     }
     void Show(int value)
     {
@@ -206,12 +210,12 @@ internal sealed class Removal
             badge.HorizontalAlignment=HorizontalAlignment.Center; badge.VerticalAlignment=VerticalAlignment.Center;
             var row = new StackPanel { Orientation=Orientation.Horizontal };
             row.Children.Add(new Border { Child=badge, Width=22, Height=22, BorderThickness=new Thickness(1),
-                BorderBrush=ColorBrush("#5B534A"), CornerRadius=new CornerRadius(4), Margin=new Thickness(0,0,8,0) });
+                BorderBrush=i <= value ? amberEdge : ColorBrush("#5B534A"), CornerRadius=new CornerRadius(4), Margin=new Thickness(0,0,8,0) });
             var name = Text(labels[i], 12, active ? amber : muted, active);
             name.VerticalAlignment=VerticalAlignment.Center;
             row.Children.Add(name);
             rail.Children.Add(new Border { Child=row, CornerRadius=new CornerRadius(4), Padding=new Thickness(5,3,4,3),
-                Margin=new Thickness(0,0,0,4), Background=active ? ColorBrush("#322719") : Brushes.Transparent });
+                Margin=new Thickness(0,0,0,4), Background=active ? amberSelection : Brushes.Transparent });
         }
         var content = Find<StackPanel>("ScopePanel");
         content.Children.Clear();

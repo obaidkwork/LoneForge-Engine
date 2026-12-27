@@ -133,6 +133,7 @@ function ItemRow<Item>({
   );
 
   const itemStyle = {
+    backgroundImage: selected && errorStatus === "" ? "var(--lf-glass-selection)" : undefined,
     backgroundColor: selected
       ? errorStatus === ''
         ? gdevelopTheme.listItem.selectedBackgroundColor

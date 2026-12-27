@@ -24,7 +24,7 @@
 }
 
 .gd-events-sheet .move-handle:hover {
-  background-color: var(--event-sheet-rst-move-handle-hover-background-color);
+  background: var(--lf-glass-line);
 }
 
 .gd-events-sheet .ai-generated-event-move-handle {
@@ -66,6 +66,7 @@
 .gd-events-sheet .selectable.selected {
   background-color: var(--event-sheet-selectable-background-color);
   border: var(--event-sheet-selectable-selected-border) !important;
+  box-shadow: var(--lf-glass-soft-rim);
 }
 
 .gd-events-sheet .selectable.ready-to-drag {
@@ -87,6 +88,7 @@
 
 .gd-events-sheet .large-selectable.large-selected {
   border: var(--event-sheet-selectable-selected-border) !important;
+  box-shadow: var(--lf-glass-soft-rim);
   border-radius: 0;
 }
 
@@ -295,18 +297,18 @@
   .rst__rowSearchMatch
   .conditions-container {
   outline: none;
-  background-color: var(--event-sheet-events-highlighted-background-color);
+  background: var(--lf-glass-selection);
 }
 .gd-events-sheet .with-search-results .rst__rowSearchMatch .actions-container {
   outline: none;
-  background-color: var(--event-sheet-events-highlighted-background-color);
+  background: var(--lf-glass-selection);
 }
 .gd-events-sheet
   .with-search-results
   .rst__rowSearchMatch
   .local-variables-container {
   outline: none;
-  background-color: var(--event-sheet-events-highlighted-background-color);
+  background: var(--lf-glass-selection);
 }
 
 .gd-events-sheet .with-search-results .rst__rowSearchFocus .move-handle {

@@ -49,7 +49,9 @@ const useStyles = makeStyles(theme => ({
   },
   selected: {
     borderColor: theme.palette.primary.main,
-    backgroundColor: theme.palette.action.selected,
+    backgroundColor: "transparent",
+    backgroundImage: "var(--lf-glass-selection)",
+    boxShadow: "var(--lf-glass-soft-rim)",
   },
   top: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 4 },
   icon: { display: 'inline-flex', color: theme.palette.text.secondary, '& svg': { fontSize: 19 } },
@@ -126,7 +128,7 @@ export default function LocalExportFormats({ availableKeys, selectedKey, onSelec
         <span className={'loneforge-export-card ' + classes.card + (selected ? ' ' + classes.selected : '')}>
           <span className={classes.top} aria-hidden="true">
             <span className={classes.icon}>{icon}</span>
-            {selected && <span className={classes.check}><Check /></span>}
+            {selected && <span className={classes.check + " lf-glass-accent-icon"}><Check /></span>}
           </span>
           <span className={classes.labelText} id={id + '-name'}>{title}</span>
           <span className={classes.detail} id={id + '-detail'}>{detail}</span>

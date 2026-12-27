@@ -91,7 +91,9 @@
 }
 
 .row.kept::before {
-  background-color: var(--theme-primary-color);
+  background-color: transparent;
+  background-image: var(--lf-glass-fill);
+  box-shadow: var(--lf-glass-rim);
 }
 
 .row.withProblem::before {

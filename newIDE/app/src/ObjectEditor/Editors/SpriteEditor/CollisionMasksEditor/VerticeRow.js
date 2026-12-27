@@ -35,6 +35,7 @@ const VerticeRow = ({
   return (
     <TableRow
       style={{
+        backgroundImage: props.selected ? "var(--lf-glass-selection)" : undefined,
         backgroundColor: props.selected
           ? gdevelopTheme.listItem.selectedBackgroundColor
           : gdevelopTheme.list.itemsBackgroundColor,

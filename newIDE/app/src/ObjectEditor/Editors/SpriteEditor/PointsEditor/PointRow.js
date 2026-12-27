@@ -34,6 +34,7 @@ const PointRow = ({ pointX, pointY, ...props }: Props): React.Node => {
   return (
     <TableRow
       style={{
+        backgroundImage: props.selected ? "var(--lf-glass-selection)" : undefined,
         backgroundColor: props.selected
           ? gdevelopTheme.listItem.selectedBackgroundColor
           : gdevelopTheme.list.itemsBackgroundColor,
