@@ -51,9 +51,9 @@
   --lf-glass-icon-paint: url(#lf-amber-icon-light);
 }
 
-/* Filled primary and amber-secondary chrome. Do not convert disabled controls. */
+/* MUI nested providers append a numeric suffix to generated classes (e.g. MuiButton-containedPrimary-81). Match the full class token or the suffixed token, including inside docked panels and Home. Filled primary and amber-secondary chrome. Do not convert disabled controls. */
 :is(.LoneForgeDarkTheme,.LoneForgeLightTheme)
-  :is(.MuiButton-containedPrimary,.MuiButton-containedSecondary,.MuiChip-colorPrimary:not(.MuiChip-outlined),.MuiChip-colorSecondary:not(.MuiChip-outlined),.lf-glass-primary):not(.Mui-disabled):not(:disabled) {
+  :is(:is(.MuiButton-containedPrimary,[class^="MuiButton-containedPrimary-"],[class*=" MuiButton-containedPrimary-"]),:is(.MuiButton-containedSecondary,[class^="MuiButton-containedSecondary-"],[class*=" MuiButton-containedSecondary-"]),:is(.MuiChip-colorPrimary,[class^="MuiChip-colorPrimary-"],[class*=" MuiChip-colorPrimary-"]):not(:is(.MuiChip-outlined,[class^="MuiChip-outlined-"],[class*=" MuiChip-outlined-"])),:is(.MuiChip-colorSecondary,[class^="MuiChip-colorSecondary-"],[class*=" MuiChip-colorSecondary-"]):not(:is(.MuiChip-outlined,[class^="MuiChip-outlined-"],[class*=" MuiChip-outlined-"])),.lf-glass-primary):not(.Mui-disabled):not(:disabled) {
   background-color: transparent !important;
   background-image: var(--lf-glass-fill) !important;
   color: var(--lf-glass-fill-text) !important;
@@ -61,19 +61,19 @@
 }
 /* Backdrop blur only modest, small interactive surfaces; not a filter over panels. */
 :is(.LoneForgeDarkTheme,.LoneForgeLightTheme)
-  :is(.MuiButton-containedPrimary,.MuiButton-containedSecondary,.MuiButton-outlinedPrimary,.MuiButton-outlinedSecondary,.lf-glass-primary,.lf-glass-outline):not(.Mui-disabled):not(:disabled) {
+  :is(:is(.MuiButton-containedPrimary,[class^="MuiButton-containedPrimary-"],[class*=" MuiButton-containedPrimary-"]),:is(.MuiButton-containedSecondary,[class^="MuiButton-containedSecondary-"],[class*=" MuiButton-containedSecondary-"]),:is(.MuiButton-outlinedPrimary,[class^="MuiButton-outlinedPrimary-"],[class*=" MuiButton-outlinedPrimary-"]),:is(.MuiButton-outlinedSecondary,[class^="MuiButton-outlinedSecondary-"],[class*=" MuiButton-outlinedSecondary-"]),.lf-glass-primary,.lf-glass-outline):not(.Mui-disabled):not(:disabled) {
   backdrop-filter: blur(8px) saturate(1.25);
 }
 :is(.LoneForgeDarkTheme,.LoneForgeLightTheme)
-  :is(.MuiButton-containedPrimary,.MuiButton-containedSecondary,.lf-glass-primary):not(.Mui-disabled):not(:disabled):hover {
+  :is(:is(.MuiButton-containedPrimary,[class^="MuiButton-containedPrimary-"],[class*=" MuiButton-containedPrimary-"]),:is(.MuiButton-containedSecondary,[class^="MuiButton-containedSecondary-"],[class*=" MuiButton-containedSecondary-"]),.lf-glass-primary):not(.Mui-disabled):not(:disabled):hover {
   background-image: var(--lf-glass-fill-hover) !important;
 }
 :is(.LoneForgeDarkTheme,.LoneForgeLightTheme)
-  :is(.MuiButton-containedPrimary,.MuiButton-containedSecondary,.lf-glass-primary):not(.Mui-disabled):not(:disabled):active {
+  :is(:is(.MuiButton-containedPrimary,[class^="MuiButton-containedPrimary-"],[class*=" MuiButton-containedPrimary-"]),:is(.MuiButton-containedSecondary,[class^="MuiButton-containedSecondary-"],[class*=" MuiButton-containedSecondary-"]),.lf-glass-primary):not(.Mui-disabled):not(:disabled):active {
   box-shadow: var(--lf-glass-rim) !important;
 }
 :is(.LoneForgeDarkTheme,.LoneForgeLightTheme)
-  :is(.MuiButton-outlinedPrimary,.MuiButton-outlinedSecondary,.MuiChip-outlinedPrimary,.MuiChip-outlinedSecondary,.lf-glass-outline):not(.Mui-disabled):not(:disabled) {
+  :is(:is(.MuiButton-outlinedPrimary,[class^="MuiButton-outlinedPrimary-"],[class*=" MuiButton-outlinedPrimary-"]),:is(.MuiButton-outlinedSecondary,[class^="MuiButton-outlinedSecondary-"],[class*=" MuiButton-outlinedSecondary-"]),:is(.MuiChip-outlinedPrimary,[class^="MuiChip-outlinedPrimary-"],[class*=" MuiChip-outlinedPrimary-"]),:is(.MuiChip-outlinedSecondary,[class^="MuiChip-outlinedSecondary-"],[class*=" MuiChip-outlinedSecondary-"]),.lf-glass-outline):not(.Mui-disabled):not(:disabled) {
   background-color: transparent !important;
   background-image: var(--lf-glass-outline) !important;
   border-color: var(--lf-glass-edge) !important;
@@ -81,26 +81,26 @@
   box-shadow: var(--lf-glass-inner) !important;
 }
 :is(.LoneForgeDarkTheme,.LoneForgeLightTheme)
-  :is(.MuiButton-outlinedPrimary,.MuiButton-outlinedSecondary,.lf-glass-outline):not(.Mui-disabled):not(:disabled):hover {
+  :is(:is(.MuiButton-outlinedPrimary,[class^="MuiButton-outlinedPrimary-"],[class*=" MuiButton-outlinedPrimary-"]),:is(.MuiButton-outlinedSecondary,[class^="MuiButton-outlinedSecondary-"],[class*=" MuiButton-outlinedSecondary-"]),.lf-glass-outline):not(.Mui-disabled):not(:disabled):hover {
   background-image: var(--lf-glass-selection), var(--lf-glass-outline) !important;
   border-color: var(--lf-glass-edge-strong) !important;
 }
 :is(.LoneForgeDarkTheme,.LoneForgeLightTheme)
-  :is(.MuiButton-textPrimary,.MuiButton-textSecondary):not(.Mui-disabled):hover {
+  :is(:is(.MuiButton-textPrimary,[class^="MuiButton-textPrimary-"],[class*=" MuiButton-textPrimary-"]),:is(.MuiButton-textSecondary,[class^="MuiButton-textSecondary-"],[class*=" MuiButton-textSecondary-"])):not(.Mui-disabled):hover {
   background-color: transparent;
   background-image: var(--lf-glass-outline);
 }
 :is(.LoneForgeDarkTheme,.LoneForgeLightTheme)
-  :is(.MuiButton-containedPrimary,.MuiButton-containedSecondary,.MuiButton-outlinedPrimary,.MuiButton-outlinedSecondary,.lf-glass-primary,.lf-glass-outline):is(:focus-visible,.Mui-focusVisible):not(.Mui-disabled) {
+  :is(:is(.MuiButton-containedPrimary,[class^="MuiButton-containedPrimary-"],[class*=" MuiButton-containedPrimary-"]),:is(.MuiButton-containedSecondary,[class^="MuiButton-containedSecondary-"],[class*=" MuiButton-containedSecondary-"]),:is(.MuiButton-outlinedPrimary,[class^="MuiButton-outlinedPrimary-"],[class*=" MuiButton-outlinedPrimary-"]),:is(.MuiButton-outlinedSecondary,[class^="MuiButton-outlinedSecondary-"],[class*=" MuiButton-outlinedSecondary-"]),.lf-glass-primary,.lf-glass-outline):is(:focus-visible,.Mui-focusVisible):not(.Mui-disabled) {
   outline: 2px solid var(--lf-glass-edge-strong); outline-offset: 2px;
 }
 
 /* Thin borders and indicators use the same material without increasing their size. */
 :is(.LoneForgeDarkTheme,.LoneForgeLightTheme)
-  :is(.MuiTabs-indicator,.MuiLinearProgress-barColorPrimary,.MuiLinearProgress-barColorSecondary,.MuiSlider-colorPrimary .MuiSlider-track,.MuiSlider-colorSecondary .MuiSlider-track,.mosaic-split-line) {
+  :is(:is(.MuiTabs-indicator,[class^="MuiTabs-indicator-"],[class*=" MuiTabs-indicator-"]),:is(.MuiLinearProgress-barColorPrimary,[class^="MuiLinearProgress-barColorPrimary-"],[class*=" MuiLinearProgress-barColorPrimary-"]),:is(.MuiLinearProgress-barColorSecondary,[class^="MuiLinearProgress-barColorSecondary-"],[class*=" MuiLinearProgress-barColorSecondary-"]),:is(.MuiSlider-colorPrimary,[class^="MuiSlider-colorPrimary-"],[class*=" MuiSlider-colorPrimary-"]) :is(.MuiSlider-track,[class^="MuiSlider-track-"],[class*=" MuiSlider-track-"]),:is(.MuiSlider-colorSecondary,[class^="MuiSlider-colorSecondary-"],[class*=" MuiSlider-colorSecondary-"]) :is(.MuiSlider-track,[class^="MuiSlider-track-"],[class*=" MuiSlider-track-"]),.mosaic-split-line) {
   background-image: var(--lf-glass-line) !important;
 }
-:is(.LoneForgeDarkTheme,.LoneForgeLightTheme) :is(.MuiSlider-colorPrimary,.MuiSlider-colorSecondary) .MuiSlider-thumb {
+:is(.LoneForgeDarkTheme,.LoneForgeLightTheme) :is(:is(.MuiSlider-colorPrimary,[class^="MuiSlider-colorPrimary-"],[class*=" MuiSlider-colorPrimary-"]),:is(.MuiSlider-colorSecondary,[class^="MuiSlider-colorSecondary-"],[class*=" MuiSlider-colorSecondary-"])) :is(.MuiSlider-thumb,[class^="MuiSlider-thumb-"],[class*=" MuiSlider-thumb-"]) {
   background-image: var(--lf-glass-line) !important;
   box-shadow: var(--lf-glass-soft-rim);
 }
@@ -110,58 +110,58 @@
 :is(.LoneForgeDarkTheme,.LoneForgeLightTheme) progress::-webkit-progress-value {
   background: var(--lf-glass-line); box-shadow: var(--lf-glass-inner); border-radius: 4px;
 }
-:is(.LoneForgeDarkTheme,.LoneForgeLightTheme) .MuiInput-underline.Mui-focused::after {
+:is(.LoneForgeDarkTheme,.LoneForgeLightTheme) :is(.MuiInput-underline,[class^="MuiInput-underline-"],[class*=" MuiInput-underline-"]).Mui-focused::after {
   border-image: var(--lf-glass-line) 1;
 }
-:is(.LoneForgeDarkTheme,.LoneForgeLightTheme) .MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline {
+:is(.LoneForgeDarkTheme,.LoneForgeLightTheme) :is(.MuiOutlinedInput-root,[class^="MuiOutlinedInput-root-"],[class*=" MuiOutlinedInput-root-"]).Mui-focused :is(.MuiOutlinedInput-notchedOutline,[class^="MuiOutlinedInput-notchedOutline-"],[class*=" MuiOutlinedInput-notchedOutline-"]) {
   border-color: var(--lf-glass-edge-strong); box-shadow: var(--lf-glass-soft-rim);
 }
-:is(.LoneForgeDarkTheme,.LoneForgeLightTheme) .MuiTab-root.Mui-selected {
+:is(.LoneForgeDarkTheme,.LoneForgeLightTheme) :is(.MuiTab-root,[class^="MuiTab-root-"],[class*=" MuiTab-root-"]).Mui-selected {
   background-color: transparent !important; background-image: var(--lf-glass-selection);
 }
 :is(.LoneForgeDarkTheme,.LoneForgeLightTheme) .lf-glass-active-tab {
   background-image: var(--lf-glass-selection); border-color: var(--lf-glass-edge-strong) !important;
   box-shadow: var(--lf-glass-soft-rim);
 }
-:is(.LoneForgeDarkTheme,.LoneForgeLightTheme) :is(.MuiMenuItem-root.Mui-selected,.MuiListItem-root.Mui-selected) {
+:is(.LoneForgeDarkTheme,.LoneForgeLightTheme) :is(:is(.MuiMenuItem-root,[class^="MuiMenuItem-root-"],[class*=" MuiMenuItem-root-"]).Mui-selected,:is(.MuiListItem-root,[class^="MuiListItem-root-"],[class*=" MuiListItem-root-"]).Mui-selected) {
   background-color: transparent; background-image: var(--lf-glass-selection);
 }
-:is(.LoneForgeDarkTheme,.LoneForgeLightTheme) .lf-glass-selected-icon .MuiIconButton-label {
+:is(.LoneForgeDarkTheme,.LoneForgeLightTheme) .lf-glass-selected-icon :is(.MuiIconButton-label,[class^="MuiIconButton-label-"],[class*=" MuiIconButton-label-"]) {
   background-color: transparent !important; background-image: var(--lf-glass-selection);
   box-shadow: var(--lf-glass-soft-rim);
 }
-:is(.LoneForgeDarkTheme,.LoneForgeLightTheme) .MuiIconButton-colorSecondary:not(.Mui-disabled):hover {
+:is(.LoneForgeDarkTheme,.LoneForgeLightTheme) :is(.MuiIconButton-colorSecondary,[class^="MuiIconButton-colorSecondary-"],[class*=" MuiIconButton-colorSecondary-"]):not(.Mui-disabled):hover {
   background-image: var(--lf-glass-outline);
 }
 :is(.LoneForgeDarkTheme,.LoneForgeLightTheme)
-  :is(.MuiSwitch-colorPrimary,.MuiSwitch-colorSecondary).Mui-checked:not(.Mui-disabled) .MuiSwitch-thumb {
+  :is(:is(.MuiSwitch-colorPrimary,[class^="MuiSwitch-colorPrimary-"],[class*=" MuiSwitch-colorPrimary-"]),:is(.MuiSwitch-colorSecondary,[class^="MuiSwitch-colorSecondary-"],[class*=" MuiSwitch-colorSecondary-"])).Mui-checked:not(.Mui-disabled) :is(.MuiSwitch-thumb,[class^="MuiSwitch-thumb-"],[class*=" MuiSwitch-thumb-"]) {
   background-image: var(--lf-glass-line); box-shadow: var(--lf-glass-soft-rim);
 }
 :is(.LoneForgeDarkTheme,.LoneForgeLightTheme)
-  :is(.MuiSwitch-colorPrimary,.MuiSwitch-colorSecondary).Mui-checked:not(.Mui-disabled) + .MuiSwitch-track {
+  :is(:is(.MuiSwitch-colorPrimary,[class^="MuiSwitch-colorPrimary-"],[class*=" MuiSwitch-colorPrimary-"]),:is(.MuiSwitch-colorSecondary,[class^="MuiSwitch-colorSecondary-"],[class*=" MuiSwitch-colorSecondary-"])).Mui-checked:not(.Mui-disabled) + :is(.MuiSwitch-track,[class^="MuiSwitch-track-"],[class*=" MuiSwitch-track-"]) {
   background-image: var(--lf-glass-outline), var(--lf-glass-line); opacity: .65;
 }
 
 /* Gradient paint is limited to theme-accent icon semantics. Small labels retain
    their legible orange foreground, and project SVGs/artwork are never targeted. */
 :is(.LoneForgeDarkTheme,.LoneForgeLightTheme)
-  :is(.MuiSvgIcon-colorPrimary,.MuiSvgIcon-colorSecondary,
-      .MuiIconButton-colorPrimary:not(.Mui-disabled) > .MuiIconButton-label > .MuiSvgIcon-root,
-      .MuiIconButton-colorSecondary:not(.Mui-disabled) > .MuiIconButton-label > .MuiSvgIcon-root,
-      .lf-glass-selected-icon:not(.Mui-disabled) .MuiSvgIcon-root,
-      .MuiButton-textPrimary:not(.Mui-disabled) .MuiSvgIcon-root,
-      .MuiButton-textSecondary:not(.Mui-disabled) .MuiSvgIcon-root,
-      .MuiButton-outlinedPrimary:not(.Mui-disabled) .MuiSvgIcon-root,
-      .MuiButton-outlinedSecondary:not(.Mui-disabled) .MuiSvgIcon-root,
-      .MuiCheckbox-colorPrimary.Mui-checked:not(.Mui-disabled) .MuiSvgIcon-root,
-      .MuiCheckbox-colorSecondary.Mui-checked:not(.Mui-disabled) .MuiSvgIcon-root,
-      .MuiRadio-colorPrimary.Mui-checked:not(.Mui-disabled) .MuiSvgIcon-root,
-      .MuiRadio-colorSecondary.Mui-checked:not(.Mui-disabled) .MuiSvgIcon-root,
-      .lf-glass-accent-icon .MuiSvgIcon-root) {
+  :is(:is(.MuiSvgIcon-colorPrimary,[class^="MuiSvgIcon-colorPrimary-"],[class*=" MuiSvgIcon-colorPrimary-"]),:is(.MuiSvgIcon-colorSecondary,[class^="MuiSvgIcon-colorSecondary-"],[class*=" MuiSvgIcon-colorSecondary-"]),
+      :is(.MuiIconButton-colorPrimary,[class^="MuiIconButton-colorPrimary-"],[class*=" MuiIconButton-colorPrimary-"]):not(.Mui-disabled) > :is(.MuiIconButton-label,[class^="MuiIconButton-label-"],[class*=" MuiIconButton-label-"]) > :is(.MuiSvgIcon-root,[class^="MuiSvgIcon-root-"],[class*=" MuiSvgIcon-root-"]),
+      :is(.MuiIconButton-colorSecondary,[class^="MuiIconButton-colorSecondary-"],[class*=" MuiIconButton-colorSecondary-"]):not(.Mui-disabled) > :is(.MuiIconButton-label,[class^="MuiIconButton-label-"],[class*=" MuiIconButton-label-"]) > :is(.MuiSvgIcon-root,[class^="MuiSvgIcon-root-"],[class*=" MuiSvgIcon-root-"]),
+      .lf-glass-selected-icon:not(.Mui-disabled) :is(.MuiSvgIcon-root,[class^="MuiSvgIcon-root-"],[class*=" MuiSvgIcon-root-"]),
+      :is(.MuiButton-textPrimary,[class^="MuiButton-textPrimary-"],[class*=" MuiButton-textPrimary-"]):not(.Mui-disabled) :is(.MuiSvgIcon-root,[class^="MuiSvgIcon-root-"],[class*=" MuiSvgIcon-root-"]),
+      :is(.MuiButton-textSecondary,[class^="MuiButton-textSecondary-"],[class*=" MuiButton-textSecondary-"]):not(.Mui-disabled) :is(.MuiSvgIcon-root,[class^="MuiSvgIcon-root-"],[class*=" MuiSvgIcon-root-"]),
+      :is(.MuiButton-outlinedPrimary,[class^="MuiButton-outlinedPrimary-"],[class*=" MuiButton-outlinedPrimary-"]):not(.Mui-disabled) :is(.MuiSvgIcon-root,[class^="MuiSvgIcon-root-"],[class*=" MuiSvgIcon-root-"]),
+      :is(.MuiButton-outlinedSecondary,[class^="MuiButton-outlinedSecondary-"],[class*=" MuiButton-outlinedSecondary-"]):not(.Mui-disabled) :is(.MuiSvgIcon-root,[class^="MuiSvgIcon-root-"],[class*=" MuiSvgIcon-root-"]),
+      :is(.MuiCheckbox-colorPrimary,[class^="MuiCheckbox-colorPrimary-"],[class*=" MuiCheckbox-colorPrimary-"]).Mui-checked:not(.Mui-disabled) :is(.MuiSvgIcon-root,[class^="MuiSvgIcon-root-"],[class*=" MuiSvgIcon-root-"]),
+      :is(.MuiCheckbox-colorSecondary,[class^="MuiCheckbox-colorSecondary-"],[class*=" MuiCheckbox-colorSecondary-"]).Mui-checked:not(.Mui-disabled) :is(.MuiSvgIcon-root,[class^="MuiSvgIcon-root-"],[class*=" MuiSvgIcon-root-"]),
+      :is(.MuiRadio-colorPrimary,[class^="MuiRadio-colorPrimary-"],[class*=" MuiRadio-colorPrimary-"]).Mui-checked:not(.Mui-disabled) :is(.MuiSvgIcon-root,[class^="MuiSvgIcon-root-"],[class*=" MuiSvgIcon-root-"]),
+      :is(.MuiRadio-colorSecondary,[class^="MuiRadio-colorSecondary-"],[class*=" MuiRadio-colorSecondary-"]).Mui-checked:not(.Mui-disabled) :is(.MuiSvgIcon-root,[class^="MuiSvgIcon-root-"],[class*=" MuiSvgIcon-root-"]),
+      .lf-glass-accent-icon :is(.MuiSvgIcon-root,[class^="MuiSvgIcon-root-"],[class*=" MuiSvgIcon-root-"])) {
   fill: var(--lf-glass-icon-paint) !important;
 }
 :is(.LoneForgeDarkTheme,.LoneForgeLightTheme)
-  :is(.MuiButton-containedPrimary,.MuiButton-containedSecondary,.lf-glass-primary) .MuiSvgIcon-root {
+  :is(:is(.MuiButton-containedPrimary,[class^="MuiButton-containedPrimary-"],[class*=" MuiButton-containedPrimary-"]),:is(.MuiButton-containedSecondary,[class^="MuiButton-containedSecondary-"],[class*=" MuiButton-containedSecondary-"]),.lf-glass-primary) :is(.MuiSvgIcon-root,[class^="MuiSvgIcon-root-"],[class*=" MuiSvgIcon-root-"]) {
   fill: currentColor !important;
 }
 :is(.LoneForgeDarkTheme,.LoneForgeLightTheme) .loneforge-project-card:focus-within {
@@ -179,10 +179,10 @@
 }
 
 :is(.LoneForgeDarkTheme,.LoneForgeLightTheme)
-  :is(.MuiCircularProgress-colorPrimary,.MuiCircularProgress-colorSecondary) circle {
+  :is(:is(.MuiCircularProgress-colorPrimary,[class^="MuiCircularProgress-colorPrimary-"],[class*=" MuiCircularProgress-colorPrimary-"]),:is(.MuiCircularProgress-colorSecondary,[class^="MuiCircularProgress-colorSecondary-"],[class*=" MuiCircularProgress-colorSecondary-"])) circle {
   stroke: var(--lf-glass-icon-paint);
 }
-:is(.LoneForgeDarkTheme,.LoneForgeLightTheme) .lf-glass-selected-icon .MuiSvgIcon-root,
+:is(.LoneForgeDarkTheme,.LoneForgeLightTheme) .lf-glass-selected-icon :is(.MuiSvgIcon-root,[class^="MuiSvgIcon-root-"],[class*=" MuiSvgIcon-root-"]),
 :is(.LoneForgeDarkTheme,.LoneForgeLightTheme) svg[data-phosphor-icon].lf-glass-accent-icon {
   fill: var(--lf-glass-icon-paint) !important;
 }
