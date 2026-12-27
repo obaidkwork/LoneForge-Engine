@@ -8,10 +8,17 @@ import { useLongTouch } from '../Utils/UseLongTouch';
 import { LONG_PRESS_DELAY_ON_HELD_ITEM } from './DragAndDrop/TouchDragDelay';
 import GDevelopThemeContext from './Theme/GDevelopThemeContext';
 import { dataObjectToProps, type HTMLDataset } from '../Utils/HTMLDataset';
-import Cross from './CustomSvgIcons/Cross';
+import createPhosphorIcon from './CustomSvgIcons/createPhosphorIcon';
+import classes from './ClosableTabs.module.css';
 import useForceUpdate from '../Utils/UseForceUpdate';
 
 const WINDOW_NON_DRAGGABLE_PART_CLASS_NAME = 'title-bar-non-draggable-part';
+
+// The compact tab-dismiss control uses the filled path of Phosphor's bold X,
+// rather than the boxed X used for general panels, to avoid visual clutter.
+const TabCloseIcon = createPhosphorIcon('TabCloseIcon', 'x', [
+  ['M208.49,191.51a12,12,0,0,1-17,17L128,145,64.49,208.49a12,12,0,0,1-17-17L111,128,47.51,64.49a12,12,0,0,1,17-17L128,111l63.51-63.52a12,12,0,0,1,17,17L145,128Z'],
+]);
 
 const styles = {
   tabContentContainer: {
@@ -21,25 +28,6 @@ const styles = {
     minHeight: 0,
     display: 'flex',
     flex: 1,
-  },
-  tabLabel: {
-    overflow: 'hidden',
-    textOverflow: 'ellipsis',
-    whiteSpace: 'nowrap',
-    fontSize: '15px', // Same as in Mosaic.css (for mosaic-window-title)
-  },
-  tabIcon: {
-    marginLeft: 4,
-    marginRight: 4,
-    display: 'flex',
-  },
-  tabLabelAndIcon: {
-    display: 'flex',
-    alignItems: 'center',
-  },
-  closeButton: {
-    marginRight: 5,
-    marginLeft: 5,
   },
 };
 
@@ -97,7 +85,8 @@ export const ClosableTabs = ({
     flexWrap: 'nowrap', // Single line of tab...
     overflowX: 'overlay', // ...scroll horizontally if needed
     overflowY: 'hidden', // ...never scroll vertically (useful on Safari)
-    marginTop: 7, // Chosen to align with the size of controls in the titlebar.
+    marginTop: 3, // Inset the tabs above and below the title-bar row.
+    paddingBottom: 3,
   };
 
   const onScroll = React.useCallback((event: WheelEvent) => {
@@ -122,7 +111,7 @@ export const ClosableTabs = ({
   return (
     <div
       ref={containerRef}
-      className="almost-invisible-scrollbar"
+      className={`almost-invisible-scrollbar ${classes.strip}`}
       style={tabItemContainerStyle}
       onWheel={onScroll}
     >
@@ -226,9 +215,6 @@ export function ClosableTab({
   );
 
   const gdevelopTheme = React.useContext(GDevelopThemeContext);
-  const textColor = active
-    ? gdevelopTheme.closableTabs.selectedTextColor
-    : gdevelopTheme.closableTabs.textColor;
 
   const brightness =
     gdevelopTheme.palette.type === 'dark'
@@ -240,48 +226,35 @@ export function ClosableTab({
       : 0.224;
 
   const labelMaxWidth = Math.max(
-    0.1, // No negative max-width, which would actually not enforce any max width.
+    0.1, // Avoid a negative max-width when many tabs are open.
     (maxWidth || 320) -
-    20 /* Close button */ -
-    32 /* Icon */ -
-      9 /* Extra margins */
+      (closable ? 28 : 0) -
+      (icon || renderCustomIcon ? 26 : 0) -
+      16 // Button padding, border and spacing between tabs.
   );
 
   return (
     <React.Fragment>
       <span
-        className={active ? "lf-glass-active-tab" : undefined}
         id={id}
+        // Keep title-bar window dragging disabled for the actual tab, even
+        // when the tab is active and styled with the glass material.
+        className={`${WINDOW_NON_DRAGGABLE_PART_CLASS_NAME} ${classes.tab} ${active ? classes.active : ''}`}
+        data-lf-editor-tab="true"
+        data-lf-tab-active={active ? 'true' : 'false'}
         style={{
-          flexShrink: 0, // Tabs are never resized to fit in flex container
-          position: 'relative',
-          display: 'inline-block',
-          marginRight: 2,
-          // Leave some space when scrolled into view to let the user understand
-          // that there are more tabs.
-          scrollMarginRight: 20,
-          scrollMarginLeft: 20,
-          // Style:
-          borderTopRightRadius: 0,
-          borderTopLeftRadius: 0,
-          borderTop: '1px solid black',
-          borderRight: '1px solid black',
-          borderLeft: '1px solid black',
-          borderBottom: active ? '2px solid' : '2px solid transparent',
-          borderColor: active
-            ? gdevelopTheme.closableTabs.selectedBorderColor
-            : gdevelopTheme.closableTabs.backgroundColor,
-          backgroundColor: !active
-            ? gdevelopTheme.closableTabs.backgroundColor
-            : gdevelopTheme.closableTabs.selectedBackgroundColor,
+          '--lf-tab-fallback-rest': gdevelopTheme.closableTabs.backgroundColor,
+          '--lf-tab-fallback-active': gdevelopTheme.closableTabs.selectedBackgroundColor,
+          '--lf-tab-fallback-text': gdevelopTheme.closableTabs.textColor,
+          '--lf-tab-fallback-selected-text': gdevelopTheme.closableTabs.selectedTextColor,
+          '--lf-tab-fallback-accent': gdevelopTheme.closableTabs.selectedBorderColor,
         }}
-        // A tab lives in the top bar, which has the ability to drag the app window.
-        // Ensure the tab does not have this ability, as it can be dragged itself.
-        className={WINDOW_NON_DRAGGABLE_PART_CLASS_NAME}
         onMouseEnter={() => onHover(true, { isLabelTruncated })}
         onMouseLeave={() => onHover(false, { isLabelTruncated })}
       >
         <ButtonBase
+          className={classes.tabButton}
+          aria-pressed={active}
           onClick={onClick}
           onAuxClick={closable ? closeOnMiddleClick : undefined}
           onContextMenu={openContextMenu}
@@ -295,25 +268,22 @@ export function ClosableTab({
           disableTouchRipple
         >
           <span
+            className={classes.labelAndIcon}
             style={{
-              ...styles.tabLabelAndIcon,
-              height: gdevelopTheme.closableTabs.height,
-              color: textColor,
+              height: gdevelopTheme.closableTabs.height - 2,
               fontFamily: gdevelopTheme.closableTabs.fontFamily,
             }}
           >
             {icon || renderCustomIcon ? (
-              <span style={styles.tabIcon}>
+              <span className={classes.tabIcon}>
                 {renderCustomIcon ? renderCustomIcon(brightness) : icon}
               </span>
             ) : null}
             {label && (
               <span
                 ref={spanLabelRef}
-                style={{
-                  ...styles.tabLabel,
-                  maxWidth: labelMaxWidth,
-                }}
+                className={classes.tabLabel}
+                style={{ maxWidth: labelMaxWidth }}
               >
                 {label}
               </span>
@@ -322,20 +292,16 @@ export function ClosableTab({
         </ButtonBase>
         {closable && (
           <ButtonBase
+            id={id ? `${id}-close-button` : undefined}
+            aria-label={typeof label === 'string' ? `Close ${label}` : 'Close tab'}
+            className={classes.closeButton}
             onClick={onClose}
             onAuxClick={closeOnMiddleClick}
             onContextMenu={openContextMenu}
             {...longTouchForContextMenuProps}
             focusRipple
           >
-            <Cross
-              style={{
-                ...styles.closeButton,
-                width: gdevelopTheme.closableTabs.height / 2,
-                height: gdevelopTheme.closableTabs.height,
-              }}
-              htmlColor={textColor}
-            />
+            <TabCloseIcon />
           </ButtonBase>
         )}
       </span>

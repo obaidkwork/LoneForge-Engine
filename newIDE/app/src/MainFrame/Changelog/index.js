@@ -7,7 +7,8 @@ import Text from '../../UI/Text';
 import PlaceholderLoader from '../../UI/PlaceholderLoader';
 import FlatButton from '../../UI/FlatButton';
 import Window from '../../Utils/Window';
-import { getLoneForgeVersion } from '../../Version';
+import { getIDEVersion, getLoneForgeVersion } from '../../Version';
+import { getIntegratedEngineNotes } from './IntegratedEngineNotes';
 
 const RELEASE_URL = 'https://github.com/obaidkwork/LoneForge-Engine/releases';
 const API_URL =
@@ -63,29 +64,26 @@ const Changelog = ({ onUpdated, currentOnly }: Props): React.Node => {
     },
     [onUpdated]
   );
-  if (failed)
-    return (
-      <Column>
+  const current = getLoneForgeVersion();
+  const items = releases
+    ? currentOnly
+      ? releases.filter(r => r.name === current)
+      : releases
+    : [];
+  const engineNotes = getIntegratedEngineNotes(getIDEVersion());
+
+  return (
+    <Column noMargin>
+      {failed && (
         <Text>
           <Trans>
             Unable to load LoneForge release notes. Check your internet
             connection or try again later.
           </Trans>
         </Text>
-        <FlatButton
-          label={<Trans>See LoneForge release notes online</Trans>}
-          onClick={() => Window.openExternalURL(RELEASE_URL)}
-        />
-      </Column>
-    );
-  if (!releases) return <PlaceholderLoader />;
-  const current = getLoneForgeVersion();
-  const items = currentOnly
-    ? releases.filter(r => r.name === current)
-    : releases;
-  return (
-    <Column noMargin>
-      {!items.length && (
+      )}
+      {!failed && !releases && <PlaceholderLoader />}
+      {!!releases && !items.length && (
         <Text>
           <Trans>
             No release notes have been published for this LoneForge version yet.
@@ -120,6 +118,37 @@ const Changelog = ({ onUpdated, currentOnly }: Props): React.Node => {
           </ReactMarkdown>
         </React.Fragment>
       ))}
+      {engineNotes && (
+        <section aria-label="Integrated engine improvements">
+          <Text size="sub-title">
+            <Trans>LoneForge engine improvements</Trans>
+          </Text>
+          <Text>
+            <Trans>
+              These engine features and fixes were included in LoneForge starting
+              with version {engineNotes.firstLoneForgeVersion}. They are adapted
+              from the upstream GDevelop {engineNotes.upstreamVersion} release
+              notes and are available here even when offline.
+            </Trans>
+          </Text>
+          {engineNotes.sections.map(section => (
+            <React.Fragment key={section.title}>
+              <Text size="sub-title">{section.title}</Text>
+              <ul>
+                {section.bullets.map(bullet => (
+                  <Text key={bullet} displayAsListItem>
+                    {bullet}
+                  </Text>
+                ))}
+              </ul>
+            </React.Fragment>
+          ))}
+          <FlatButton
+            label={<Trans>View original upstream release notes</Trans>}
+            onClick={() => Window.openExternalURL(engineNotes.source)}
+          />
+        </section>
+      )}
       <FlatButton
         label={<Trans>See all LoneForge release notes</Trans>}
         onClick={() => Window.openExternalURL(RELEASE_URL)}

@@ -7,7 +7,7 @@ const glyph = (name: string): string =>
 // Exact built-in object types: project-authored objects keep their own artwork.
 const objectTypeGlyphs: { [string]: string } = {
   Sprite: 'sprite',
-  'TiledSpriteObject::TiledSprite': 'tiles',
+  'TiledSpriteObject::TiledSprite': 'tiled-sprite',
   'PanelSpriteObject::PanelSprite': 'panel',
   'TextObject::Text': 'text',
   'BBText::BBText': 'text',

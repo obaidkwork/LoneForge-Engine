@@ -39,7 +39,7 @@ type DraggableEditorTabsProps = {|
 export const getTabId = (editorTab: EditorTab): string =>
   `tab-${editorTab.key.replace(/\s/g, '-')}`;
 
-const homeTabApproximateWidth = 35;
+const homeTabApproximateWidth = 38;
 
 const styles = {
   tabContainer: {

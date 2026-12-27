@@ -14,7 +14,7 @@ import {
 describe('LoneForge editor glyphs', () => {
   it.each([
     ['Sprite', 'sprite'],
-    ['TiledSpriteObject::TiledSprite', 'tiles'],
+    ['TiledSpriteObject::TiledSprite', 'tiled-sprite'],
     ['PanelSpriteObject::PanelSprite', 'panel'],
     ['TextObject::Text', 'text'],
     ['ParticleSystem::ParticleEmitter', 'particles'],
@@ -23,6 +23,13 @@ describe('LoneForge editor glyphs', () => {
     expect(getObjectTypeGlyphSrc(type, 'legacy.png')).toBe(
       `res/loneforge-glyphs/${glyph}_black.svg`
     );
+  });
+
+  it('gives tiled sprites a different filled illustration than tile maps', () => {
+    expect(getObjectTypeGlyphSrc('TiledSpriteObject::TiledSprite', ''))
+      .toBe('res/loneforge-glyphs/tiled-sprite_black.svg');
+    expect(getObjectTypeGlyphSrc('TileMap::TileMap', ''))
+      .toBe('res/loneforge-glyphs/tiles_black.svg');
   });
 
   it('preserves third-party object artwork', () => {
@@ -260,8 +267,8 @@ describe('LoneForge objects and resources panels', () => {
   it.each([
     ['Sprite', 'res/unknown32.png', 'sprite'],
     ['Sprite', '', 'sprite'],
-    ['TiledSpriteObject::TiledSprite', 'res/unknown32.png', 'tiles'],
-    ['TiledSpriteObject::TiledSprite', '', 'tiles'],
+    ['TiledSpriteObject::TiledSprite', 'res/unknown32.png', 'tiled-sprite'],
+    ['TiledSpriteObject::TiledSprite', '', 'tiled-sprite'],
     ['PanelSpriteObject::PanelSprite', 'res/unknown32.png', 'panel'],
     ['PanelSpriteObject::PanelSprite', '', 'panel'],
     ['TextObject::Text', 'CppPlatform/Extensions/texticon24.png', 'text'],

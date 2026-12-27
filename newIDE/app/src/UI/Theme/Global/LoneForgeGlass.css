@@ -15,6 +15,8 @@
   --lf-glass-selection: linear-gradient(115deg, #fba02a22, #fff2ce0d 48%, #fba02a12),
     linear-gradient(180deg, #fba02a1e, #fba02a0b);
   --lf-glass-line: linear-gradient(180deg,#ffdda5 0%,#fba02a 44%,#c86d1b 100%);
+  --lf-glass-switch-track: linear-gradient(180deg, #ffbd6245, #c1782638);
+  --lf-glass-switch-thumb: linear-gradient(180deg, #ffe1b2, #fba02a 52%, #e48a28);
   --lf-glass-edge: #ffb34fc9;
   --lf-glass-edge-strong: #ffbf67;
   --lf-glass-fill-text: #251606;
@@ -24,7 +26,7 @@
   --lf-glass-rim: inset 0 0 0 1px var(--lf-glass-edge), var(--lf-glass-inner);
   --lf-glass-soft-rim: inset 0 0 0 1px #ffb34f76, inset 0 1px 0 #ffe0ae30;
   --lf-glass-button-shadow: 0 3px 8px #0003, var(--lf-glass-rim);
-  --lf-glass-icon-paint: url(#lf-amber-icon-dark);
+  --lf-glass-icon-paint: currentColor;
 }
 .LoneForgeLightTheme {
   --lf-glass-fill: radial-gradient(ellipse at 15% 0%, #fff5e385, transparent 48%),
@@ -39,6 +41,8 @@
   --lf-glass-selection: linear-gradient(115deg,#fba02a21,#ffffff48 48%,#fba02a13),
     linear-gradient(180deg,#fba02a21,#fba02a0f);
   --lf-glass-line: linear-gradient(180deg,#ffc678 0%,#e88a20 43%,#aa5b13 100%);
+  --lf-glass-switch-track: linear-gradient(180deg, #ffdca3a3, #dfac7366);
+  --lf-glass-switch-thumb: linear-gradient(180deg, #b96e19, #8a4a00);
   --lf-glass-edge: #dc8a2ddd;
   --lf-glass-edge-strong: #a45a0a;
   --lf-glass-fill-text: #532a04;
@@ -48,7 +52,7 @@
   --lf-glass-rim: inset 0 0 0 1px var(--lf-glass-edge), var(--lf-glass-inner);
   --lf-glass-soft-rim: inset 0 0 0 1px #d58c3777, inset 0 1px 0 #fff9;
   --lf-glass-button-shadow: 0 3px 8px #98601d24, var(--lf-glass-rim);
-  --lf-glass-icon-paint: url(#lf-amber-icon-light);
+  --lf-glass-icon-paint: currentColor;
 }
 
 /* MUI nested providers append a numeric suffix to generated classes (e.g. MuiButton-containedPrimary-81). Match the full class token or the suffixed token, including inside docked panels and Home. Filled primary and amber-secondary chrome. Do not convert disabled controls. */
@@ -135,35 +139,14 @@
 }
 :is(.LoneForgeDarkTheme,.LoneForgeLightTheme)
   :is(:is(.MuiSwitch-colorPrimary,[class^="MuiSwitch-colorPrimary-"],[class*=" MuiSwitch-colorPrimary-"]),:is(.MuiSwitch-colorSecondary,[class^="MuiSwitch-colorSecondary-"],[class*=" MuiSwitch-colorSecondary-"])).Mui-checked:not(.Mui-disabled) :is(.MuiSwitch-thumb,[class^="MuiSwitch-thumb-"],[class*=" MuiSwitch-thumb-"]) {
-  background-image: var(--lf-glass-line); box-shadow: var(--lf-glass-soft-rim);
+  background-image: var(--lf-glass-switch-thumb); box-shadow: var(--lf-glass-soft-rim), 0 1px 2px #0005;
 }
 :is(.LoneForgeDarkTheme,.LoneForgeLightTheme)
   :is(:is(.MuiSwitch-colorPrimary,[class^="MuiSwitch-colorPrimary-"],[class*=" MuiSwitch-colorPrimary-"]),:is(.MuiSwitch-colorSecondary,[class^="MuiSwitch-colorSecondary-"],[class*=" MuiSwitch-colorSecondary-"])).Mui-checked:not(.Mui-disabled) + :is(.MuiSwitch-track,[class^="MuiSwitch-track-"],[class*=" MuiSwitch-track-"]) {
-  background-image: var(--lf-glass-outline), var(--lf-glass-line); opacity: .65;
+  background-image: var(--lf-glass-switch-track); opacity: .65;
 }
 
-/* Gradient paint is limited to theme-accent icon semantics. Small labels retain
-   their legible orange foreground, and project SVGs/artwork are never targeted. */
-:is(.LoneForgeDarkTheme,.LoneForgeLightTheme)
-  :is(:is(.MuiSvgIcon-colorPrimary,[class^="MuiSvgIcon-colorPrimary-"],[class*=" MuiSvgIcon-colorPrimary-"]),:is(.MuiSvgIcon-colorSecondary,[class^="MuiSvgIcon-colorSecondary-"],[class*=" MuiSvgIcon-colorSecondary-"]),
-      :is(.MuiIconButton-colorPrimary,[class^="MuiIconButton-colorPrimary-"],[class*=" MuiIconButton-colorPrimary-"]):not(.Mui-disabled) > :is(.MuiIconButton-label,[class^="MuiIconButton-label-"],[class*=" MuiIconButton-label-"]) > :is(.MuiSvgIcon-root,[class^="MuiSvgIcon-root-"],[class*=" MuiSvgIcon-root-"]),
-      :is(.MuiIconButton-colorSecondary,[class^="MuiIconButton-colorSecondary-"],[class*=" MuiIconButton-colorSecondary-"]):not(.Mui-disabled) > :is(.MuiIconButton-label,[class^="MuiIconButton-label-"],[class*=" MuiIconButton-label-"]) > :is(.MuiSvgIcon-root,[class^="MuiSvgIcon-root-"],[class*=" MuiSvgIcon-root-"]),
-      .lf-glass-selected-icon:not(.Mui-disabled) :is(.MuiSvgIcon-root,[class^="MuiSvgIcon-root-"],[class*=" MuiSvgIcon-root-"]),
-      :is(.MuiButton-textPrimary,[class^="MuiButton-textPrimary-"],[class*=" MuiButton-textPrimary-"]):not(.Mui-disabled) :is(.MuiSvgIcon-root,[class^="MuiSvgIcon-root-"],[class*=" MuiSvgIcon-root-"]),
-      :is(.MuiButton-textSecondary,[class^="MuiButton-textSecondary-"],[class*=" MuiButton-textSecondary-"]):not(.Mui-disabled) :is(.MuiSvgIcon-root,[class^="MuiSvgIcon-root-"],[class*=" MuiSvgIcon-root-"]),
-      :is(.MuiButton-outlinedPrimary,[class^="MuiButton-outlinedPrimary-"],[class*=" MuiButton-outlinedPrimary-"]):not(.Mui-disabled) :is(.MuiSvgIcon-root,[class^="MuiSvgIcon-root-"],[class*=" MuiSvgIcon-root-"]),
-      :is(.MuiButton-outlinedSecondary,[class^="MuiButton-outlinedSecondary-"],[class*=" MuiButton-outlinedSecondary-"]):not(.Mui-disabled) :is(.MuiSvgIcon-root,[class^="MuiSvgIcon-root-"],[class*=" MuiSvgIcon-root-"]),
-      :is(.MuiCheckbox-colorPrimary,[class^="MuiCheckbox-colorPrimary-"],[class*=" MuiCheckbox-colorPrimary-"]).Mui-checked:not(.Mui-disabled) :is(.MuiSvgIcon-root,[class^="MuiSvgIcon-root-"],[class*=" MuiSvgIcon-root-"]),
-      :is(.MuiCheckbox-colorSecondary,[class^="MuiCheckbox-colorSecondary-"],[class*=" MuiCheckbox-colorSecondary-"]).Mui-checked:not(.Mui-disabled) :is(.MuiSvgIcon-root,[class^="MuiSvgIcon-root-"],[class*=" MuiSvgIcon-root-"]),
-      :is(.MuiRadio-colorPrimary,[class^="MuiRadio-colorPrimary-"],[class*=" MuiRadio-colorPrimary-"]).Mui-checked:not(.Mui-disabled) :is(.MuiSvgIcon-root,[class^="MuiSvgIcon-root-"],[class*=" MuiSvgIcon-root-"]),
-      :is(.MuiRadio-colorSecondary,[class^="MuiRadio-colorSecondary-"],[class*=" MuiRadio-colorSecondary-"]).Mui-checked:not(.Mui-disabled) :is(.MuiSvgIcon-root,[class^="MuiSvgIcon-root-"],[class*=" MuiSvgIcon-root-"]),
-      .lf-glass-accent-icon :is(.MuiSvgIcon-root,[class^="MuiSvgIcon-root-"],[class*=" MuiSvgIcon-root-"])) {
-  fill: var(--lf-glass-icon-paint) !important;
-}
-:is(.LoneForgeDarkTheme,.LoneForgeLightTheme)
-  :is(:is(.MuiButton-containedPrimary,[class^="MuiButton-containedPrimary-"],[class*=" MuiButton-containedPrimary-"]),:is(.MuiButton-containedSecondary,[class^="MuiButton-containedSecondary-"],[class*=" MuiButton-containedSecondary-"]),.lf-glass-primary) :is(.MuiSvgIcon-root,[class^="MuiSvgIcon-root-"],[class*=" MuiSvgIcon-root-"]) {
-  fill: currentColor !important;
-}
+/* Preserve SVGs original paint semantics. Small glyphs use the theme currentColor so external CSS never references an unresolved SVG paint server. Glass stays on the enclosing control, selection rim, and indicators. */
 :is(.LoneForgeDarkTheme,.LoneForgeLightTheme) .loneforge-project-card:focus-within {
   border-color: var(--lf-glass-edge-strong); box-shadow: var(--lf-glass-soft-rim);
 }
@@ -172,19 +155,8 @@
 }
 @media (forced-colors:active) {
   :is(.LoneForgeDarkTheme,.LoneForgeLightTheme) { --lf-glass-fill: none; --lf-glass-fill-hover: none;
-    --lf-glass-outline: none; --lf-glass-selection: none; --lf-glass-line: none;
+    --lf-glass-outline: none; --lf-glass-selection: none; --lf-glass-line: none; --lf-glass-switch-track: none; --lf-glass-switch-thumb: none;
     --lf-glass-inner: none; --lf-glass-rim: none; --lf-glass-soft-rim: none;
     --lf-glass-button-shadow: none; --lf-glass-fill-text: ButtonText; --lf-glass-outline-text: ButtonText;
     --lf-glass-edge: ButtonText; --lf-glass-edge-strong: Highlight; --lf-glass-icon-paint: currentColor; }
 }
-
-:is(.LoneForgeDarkTheme,.LoneForgeLightTheme)
-  :is(:is(.MuiCircularProgress-colorPrimary,[class^="MuiCircularProgress-colorPrimary-"],[class*=" MuiCircularProgress-colorPrimary-"]),:is(.MuiCircularProgress-colorSecondary,[class^="MuiCircularProgress-colorSecondary-"],[class*=" MuiCircularProgress-colorSecondary-"])) circle {
-  stroke: var(--lf-glass-icon-paint);
-}
-:is(.LoneForgeDarkTheme,.LoneForgeLightTheme) .lf-glass-selected-icon :is(.MuiSvgIcon-root,[class^="MuiSvgIcon-root-"],[class*=" MuiSvgIcon-root-"]),
-:is(.LoneForgeDarkTheme,.LoneForgeLightTheme) svg[data-phosphor-icon].lf-glass-accent-icon {
-  fill: var(--lf-glass-icon-paint) !important;
-}
-/* Semantic accent labels use a readable high-contrast shade rather than
-   transparent text; the accent glyphs, fills, rims and indicators carry glass. */

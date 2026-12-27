@@ -1,0 +1,157 @@
+/* Compact document tabs. Keep geometry independent from the active/hover state,
+ * so tab reordering, overflow and title-bar dragging retain their hit areas. */
+.strip {
+  align-items: center;
+  min-width: 0;
+}
+
+.tab {
+  --lf-tab-rest-bg: var(--lf-tab-fallback-rest, #efeeeb);
+  --lf-tab-active-bg: var(--lf-tab-fallback-active, #fff);
+  --lf-tab-rest-text: var(--lf-tab-fallback-text, #5e5b56);
+  --lf-tab-active-text: var(--lf-tab-fallback-selected-text, #202020);
+  --lf-tab-rest-border: var(--lf-tab-fallback-rest, #efeeeb);
+  --lf-tab-hover-border: var(--lf-tab-fallback-accent, #fba02a);
+  --lf-tab-active-border: var(--lf-tab-fallback-accent, #fba02a);
+  --lf-tab-hover-bg: var(--lf-tab-active-bg);
+  --lf-tab-hover-text: var(--lf-tab-active-text);
+  --lf-tab-close-hover: rgb(128 128 128 / 18%);
+  --lf-tab-active-indicator: var(--lf-glass-line, #fba02a);
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  margin-right: 4px;
+  box-sizing: border-box;
+  scroll-margin-inline: 20px;
+  color: var(--lf-tab-rest-text);
+  background-color: var(--lf-tab-rest-bg);
+  border: 1px solid var(--lf-tab-rest-border);
+  border-radius: 4px;
+  transition: background-color 120ms ease, border-color 120ms ease,
+    color 120ms ease, box-shadow 120ms ease;
+}
+
+:global(.LoneForgeDarkTheme) .tab {
+  --lf-tab-rest-bg: #242424;
+  --lf-tab-rest-text: #c5c3bf;
+  --lf-tab-rest-border: #3b3a38;
+  --lf-tab-hover-bg: #302c27;
+  --lf-tab-hover-text: #f5f2ec;
+  --lf-tab-hover-border: #62523e;
+  --lf-tab-active-bg: #30281e;
+  --lf-tab-active-text: #ffe4b6;
+  --lf-tab-active-border: #a86d31;
+  --lf-tab-close-hover: #ffffff17;
+}
+
+:global(.LoneForgeLightTheme) .tab {
+  --lf-tab-rest-bg: #f5f3f0;
+  --lf-tab-rest-text: #5a5751;
+  --lf-tab-rest-border: #dcd7d0;
+  --lf-tab-hover-bg: #fff9f1;
+  --lf-tab-hover-text: #332d24;
+  --lf-tab-hover-border: #bea176;
+  --lf-tab-active-bg: #fff3e2;
+  --lf-tab-active-text: #673c09;
+  --lf-tab-active-border: #d99549;
+  --lf-tab-close-hover: #70400013;
+}
+
+.tab:hover,
+.tab:focus-within {
+  color: var(--lf-tab-hover-text);
+  background-color: var(--lf-tab-hover-bg);
+  border-color: var(--lf-tab-hover-border);
+}
+
+.tab.active {
+  color: var(--lf-tab-active-text);
+  background-color: var(--lf-tab-active-bg);
+  background-image: var(--lf-glass-selection, none);
+  border-color: var(--lf-tab-active-border);
+  box-shadow: var(--lf-glass-soft-rim, inset 0 1px 0 #ffffff22);
+}
+
+/* The narrow, inset amber line anchors the active document without an angular,
+ * full-strength orange outline. Absolute positioning avoids height changes. */
+.active::after {
+  content: '';
+  position: absolute;
+  height: 2px;
+  inset-inline: 5px;
+  bottom: 0;
+  border-radius: 2px;
+  background: var(--lf-tab-active-indicator);
+  pointer-events: none;
+}
+
+.tab .tabButton {
+  flex: 1;
+  min-width: 0;
+  padding: 0 7px;
+  color: inherit;
+  border-radius: 3px;
+}
+
+.labelAndIcon {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.tabLabel {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 14px;
+}
+
+.tabIcon {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+}
+
+.tabIcon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.tab .closeButton {
+  width: 23px;
+  height: 24px;
+  flex-shrink: 0;
+  margin-inline: 0 2px;
+  padding: 0;
+  border-radius: 3px;
+  color: inherit;
+}
+
+.closeButton svg {
+  width: 14px;
+  height: 14px;
+}
+
+.tab .closeButton:hover {
+  background-color: var(--lf-tab-close-hover);
+}
+
+.tab .tabButton:focus-visible,
+.tab .closeButton:focus-visible {
+  outline: 2px solid var(--lf-tab-active-border);
+  outline-offset: -2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tab {
+    transition: none;
+  }
+}

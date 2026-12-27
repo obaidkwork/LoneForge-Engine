@@ -5,7 +5,10 @@ import AddEvent from './AddEvent';
 import AddSubEvent from './AddSubEvent';
 import Events from './Events';
 import Floppy from './Floppy';
+import Grid from './Grid';
 import Grid2d from './Grid2d';
+import ObjectGroup from './ObjectGroup';
+import Object2d from './Object2d';
 import Grid3d from './Grid3d';
 import Home from './Home';
 import Preview from './Preview';
@@ -28,7 +31,10 @@ describe('LoneForge filled icons', () => {
     Home,
     Floppy,
     Preview,
+    Grid,
     Grid2d,
+    ObjectGroup,
+    Object2d,
     Grid3d,
     Events,
     AddEvent,
@@ -63,6 +69,15 @@ describe('LoneForge filled icons', () => {
     const svg = renderToStaticMarkup(<ChevronArrowRight viewBox="2 2 12 12" />);
     expect(svg).toContain('viewBox="0 0 256 256"');
     expect(svg).not.toContain('2 2 12 12');
+  });
+
+  test('keeps the grid, 2D and object groups controls visually distinct', () => {
+    const variants = [Grid, Grid2d, ObjectGroup].map(Icon =>
+      renderToStaticMarkup(<Icon />).match(/ d="[^"]+"/g).join('')
+    );
+    expect(new Set(variants).size).toBe(variants.length);
+    expect(renderToStaticMarkup(<Grid />)).toContain('data-phosphor-icon="grid-nine"');
+    expect(renderToStaticMarkup(<ObjectGroup />)).toContain('data-phosphor-icon="bounding-box"');
   });
 
   test('keeps the add-event actions visually distinct', () => {
