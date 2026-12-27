@@ -8,9 +8,9 @@ LoneForge is based on **GDevelop v5.7.290** (upstream commit 44a4bb6120f1501efd8
 
 Local projects, preview, and exports do not require an account. The public community asset and extension catalogs remain intentionally online. Upstream attribution stays in About and in the source license notices.
 
-[Preview.8](https://github.com/obaidkwork/LoneForge-Engine/releases/tag/v0.1.0-preview.8) is the current public Windows prerelease. It brings orange-tinted glass to the Dark and Light editor themes, installer and uninstaller while retaining the upstream layout and Phosphor icon system. The exact packaged build passed both themes, updater checks and a Preview.7 upgrade preserving the test project, artwork and Light theme.
+[Preview.9](https://github.com/obaidkwork/LoneForge-Engine/releases/tag/v0.1.0-preview.9) is the current public Windows prerelease. It replaces the old empty-sprite logo in both editor and real-time renderer, restores visible icons and switches, distinguishes the Object Groups, Edit Grid and Tiled Sprite glyphs, polishes document tabs, and includes attributable integrated upstream engine notes in What's New. The native Dark and Light regressions and disposable Preview.8 upgrade passed with project, artwork and saved theme preserved.
 
-[Download the Windows x64 installer ZIP](https://github.com/obaidkwork/LoneForge-Engine/releases/download/v0.1.0-preview.8/LoneForge-Engine-v0.1.0-preview.8-Windows-x64.zip). Preview.7 and earlier need to install this release manually once. Preview.8 introduces the LoneForge-only GitHub Releases updater: automatic checksum-verified Windows downloads, a manual Check for Updates button above Preferences, and installation only after choosing Install Update. The installer is unsigned and this is a prerelease, not a stable release.
+[Download the Windows x64 installer ZIP](https://github.com/obaidkwork/LoneForge-Engine/releases/download/v0.1.0-preview.9/LoneForge-Engine-v0.1.0-preview.9-Windows-x64.zip). Preview.8 and later can automatically download newer verified LoneForge releases and install only after choosing Install Update. Earlier previews require a manual installation. The installer is unsigned; this remains a prerelease, not a stable release.
 
 ## Planned direction
 
