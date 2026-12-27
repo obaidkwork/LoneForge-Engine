@@ -8,9 +8,9 @@ LoneForge is based on **GDevelop v5.7.290** (upstream commit 44a4bb6120f1501efd8
 
 Local projects, preview, and exports do not require an account. The public community asset and extension catalogs remain intentionally online. Upstream attribution stays in About and in the source license notices.
 
-[Preview.7](https://github.com/obaidkwork/LoneForge-Engine/releases/tag/v0.1.0-preview.7) is the current public Windows prerelease. It updates built-in behavior and extension-editor symbols, stock object thumbnails, resource icons, layer-lighting controls, variable types and other panel controls to filled Phosphor glyphs while preserving actual project and community artwork. Clean install, Preview.6 upgrade, Dark and Light editor checks and project/artwork preservation passed.
+[Preview.8](https://github.com/obaidkwork/LoneForge-Engine/releases/tag/v0.1.0-preview.8) is the current public Windows prerelease. It brings orange-tinted glass to the Dark and Light editor themes, installer and uninstaller while retaining the upstream layout and Phosphor icon system. The exact packaged build passed both themes, updater checks and a Preview.7 upgrade preserving the test project, artwork and Light theme.
 
-The next source version adds a LoneForge-only GitHub Releases updater: automatic checksum-verified Windows downloads, a manual Check for Updates button, and installation only after choosing Install Update. Existing Preview.7 installations need to install the first updater-enabled release manually.
+[Download the Windows x64 installer ZIP](https://github.com/obaidkwork/LoneForge-Engine/releases/download/v0.1.0-preview.8/LoneForge-Engine-v0.1.0-preview.8-Windows-x64.zip). Preview.7 and earlier need to install this release manually once. Preview.8 introduces the LoneForge-only GitHub Releases updater: automatic checksum-verified Windows downloads, a manual Check for Updates button above Preferences, and installation only after choosing Install Update. The installer is unsigned and this is a prerelease, not a stable release.
 
 ## Planned direction
 
