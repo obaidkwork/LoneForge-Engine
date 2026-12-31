@@ -2,6 +2,8 @@
 
 LoneForge Engine is a Windows-first game editor fork of [GDevelop](https://github.com/4ian/GDevelop), focused on offline, single-player development.
 
+**Official website:** [engine.loneforge.games](https://engine.loneforge.games/) · [GitHub Releases](https://github.com/obaidkwork/LoneForge-Engine/releases)
+
 ## Current status
 
 LoneForge is based on **GDevelop v5.7.290** (upstream commit 44a4bb6120f1501efd8540518d428a0139fad88c). The scratch Windows build opened Stillwarm, switched between real-time 2D and 3D, and supported resizing and docking panels. Both Single HTML File and Portable Windows exports completed an offline playthrough with no outbound requests.
